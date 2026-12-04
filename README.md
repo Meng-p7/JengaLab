@@ -141,6 +141,17 @@ python -m venv .venv
 
 复现入口见 [第三阶段 README](docs/phase3/README.md)，论文工作稿见 [paper_draft.md](docs/phase3/paper_draft.md)，结果报告见 [results_report.md](docs/phase3/results_report.md)。
 
+## 第四阶段：图结构摩擦可辨识性
+
+反方审查后，研究转向更一般的测量问题：
+
+- 几何混合下，接触图是否为非二部图、是否有锚点决定单块摩擦能否唯一恢复；33,860 个分量级合成图验证 0 mismatch。
+- MuJoCo 默认金字塔锥使用切向 L1 力比；同步接触状态后，速度筛选 max 上界覆盖 24/24，geometric 锚点恢复保持机器精度。
+- 实际可辨识性 32 项比较为 29 改善、2 退化、1 不显著；26 个可恢复且模型正确格点全部改善。正噪声下 max 上估计仅覆盖约 46%–55%，不稳健。
+- 共同初始状态 48-seed 实验确认安全违规敏感性，但成功率排名不确认；修正后 E6 使用全新 seeds，仍只作探索性证据。
+
+详细结果见 [results_report.md](docs/phase4/results_report.md)，论文工作稿见 [paper_draft.md](docs/phase4/paper_draft.md)。
+
 ## 当前进展
 
 - [x] 克隆并核对现有 Private 仓库，保持 `main` 与远程同步。

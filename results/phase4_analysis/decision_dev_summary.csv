@@ -1,0 +1,4 @@
+method,n,successes,safety_violations,structural_collapses,abstentions,target_lost,success_rate,safety_rate,utility
+anchor_abstain,24,6,10,0,6,2,0.25,0.4166666666666667,-0.16666666666666669
+no_probe,24,12,9,0,0,2,0.5,0.375,0.125
+oracle_abstain,24,10,6,0,6,1,0.4166666666666667,0.25,0.16666666666666669

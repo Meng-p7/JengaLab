@@ -1,0 +1,257 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-05",
+  "phase": 3,
+  "review_type": "independent_reproducibility_review",
+  "scope": {
+    "git_commands_run": false,
+    "existing_code_or_data_modified": false,
+    "repository_files_written": [
+      "docs/phase4/reproducibility_review.md",
+      "results/phase4_reproduction_checks.json"
+    ],
+    "temporary_files_location": "C:/Users/rain/AppData/Local/Temp",
+    "method": "Independent NumPy/Pandas/SciPy reimplementation from raw JSONL, plus one project analysis-script rerun to a temporary directory."
+  },
+  "commands": [
+    {
+      "command": ".venv/Scripts/python.exe C:/Users/rain/AppData/Local/Temp/jengalab_phase3_review.py > C:/Users/rain/AppData/Local/Temp/jengalab_phase3_review_output.json",
+      "result": "exit 0"
+    },
+    {
+      "command": ".venv/Scripts/python.exe scripts/phase3_analyze_inference.py --input results/phase3_jenga_mixing_confirmation.jsonl --output-dir C:/Users/rain/AppData/Local/Temp/jengalab_phase3_inference_review",
+      "result": "exit 0; 12 summary rows; both output CSVs byte-identical to saved confirmation CSVs"
+    },
+    {
+      "command": "PYTHONDONTWRITEBYTECODE=1 .venv/Scripts/python.exe -m pytest -q -p no:cacheprovider tests/test_phase3_inference.py",
+      "result": "4 passed in 0.33s"
+    }
+  ],
+  "overall": {
+    "descriptive_numbers_match_raw_records": true,
+    "saved_inference_csvs_reproduce_byte_for_byte": true,
+    "listed_freeze_hashes_match": true,
+    "actual_data_leakage_found": false,
+    "accidental_cross_phase_seed_reuse_found": false,
+    "confirmation_set_tuning_code_found": false,
+    "fully_clean_confirmatory_reproduction": false,
+    "summary": "Reported descriptive results reproduce, but the censored-likelihood label, post-hoc/incomplete freeze, and undocumented paired-test generation limit confirmatory reuse."
+  },
+  "checks": {
+    "two_block": {
+      "rows": 81,
+      "unique_rule_friction_pairs": 27,
+      "seeds": [34001, 34002, 34003],
+      "all_finite": true,
+      "theory_mismatches": 0,
+      "peak_exact_within_1e-12": 81,
+      "peak_max_abs_error": 1.1102230246251565e-16,
+      "slip_max_abs_error": 1.1102230246251565e-16,
+      "per_rule": [
+        {"rule": "max", "n": 27, "peak_mae": 6.47630097698008e-17, "peak_max_abs_error": 1.1102230246251565e-16, "slip_mae": 4.4203324128594195e-17},
+        {"rule": "geometric", "n": 27, "peak_mae": 5.653913551331816e-17, "peak_max_abs_error": 1.1102230246251565e-16, "slip_mae": 1.9531701359146273e-17},
+        {"rule": "min", "n": 27, "peak_mae": 2.7755575615628914e-17, "peak_max_abs_error": 1.1102230246251565e-16, "slip_mae": 2.3643638487387593e-17}
+      ],
+      "reported_claim_match": true
+    },
+    "jenga_aggregate": {
+      "dev": [
+        {"rule": "max", "n": 12, "target_mae": 0.17643546098041793, "target_corr": 0.3687471570669989, "effective_mae": 9.251858538542972e-17, "effective_corr": 0.9999999999999998},
+        {"rule": "geometric", "n": 12, "target_mae": 0.10733011511526558, "target_corr": 0.7049239189140452, "effective_mae": 4.163336342344337e-17, "effective_corr": 1.0},
+        {"rule": "min", "n": 12, "target_mae": 0.0569187884628832, "target_corr": 0.6833732934714146, "effective_mae": 5.551115123125783e-17, "effective_corr": 1.0}
+      ],
+      "confirmation": [
+        {"rule": "max", "n": 24, "target_mae": 0.13099568863494335, "target_corr": 0.33119684817080863, "effective_mae": 9.71445146547012e-17, "effective_corr": 0.9999999999999999},
+        {"rule": "geometric", "n": 24, "target_mae": 0.0768099599330655, "target_corr": 0.7044203999131304, "effective_mae": 6.707597440443654e-17, "effective_corr": 1.0},
+        {"rule": "min", "n": 24, "target_mae": 0.023121360767187737, "target_corr": 0.8535303849629372, "effective_mae": 6.245004513516506e-17, "effective_corr": 1.0}
+      ],
+      "aggregate_not_max_observed": 0,
+      "contact_formula_mismatches": 0,
+      "contacts": 1037,
+      "contacts_with_truth_label_fields": 1037,
+      "contacts_observed_below_expected": 521,
+      "reported_claim_match": true
+    },
+    "frozen_effective_friction_audit": {
+      "n": 48,
+      "effective_mae": 0.0028142139479166647,
+      "effective_corr": 0.9968469172061868,
+      "target_mae": 0.09312780347083334,
+      "reported_claim_match": true
+    },
+    "inference_24_seed": {
+      "raw_rows": 72,
+      "posterior_rows": 288,
+      "saved_posterior_rows": 288,
+      "truth_outside_prior_grid": 0,
+      "independent_summary_max_abs_diff": 8.881784197001252e-16,
+      "independent_posterior_row_max_abs_diff": 8.881784197001252e-16,
+      "project_rerun_sha256": {
+        "summary.csv": "3e39e38cd9c730e1a86bedca81613aec06a4870e3f65a43433d11cee9f6021f2",
+        "posterior_rows.csv": "019be54745c1365a750c96a23ba722dd8f77e840606064942aa232fbd9d1b7b4",
+        "both_match_saved": true
+      },
+      "key_metrics": {
+        "max": {
+          "aggregate_direct": {"mae": 0.13098932267163396, "coverage95": 0.4583333333333333, "risk_accuracy": 0.5833333333333334, "mean_log_score": -9.632545992631107},
+          "pairwise_max": {"mae": 0.08067405566203964, "coverage95": 0.875, "risk_accuracy": 0.75, "mean_log_score": -5.930888950147724}
+        },
+        "geometric": {
+          "aggregate_direct": {"mae": 0.07680995993235389, "coverage95": 0.6666666666666666, "risk_accuracy": 0.75, "mean_log_score": -4.842883361043124},
+          "pairwise_geometric": {"mae": 0.07182027954412099, "coverage95": 1.0, "risk_accuracy": 0.7083333333333334, "mean_log_score": -4.790813686920515}
+        },
+        "min": {
+          "aggregate_direct": {"mae": 0.02312138796378427, "coverage95": 0.9166666666666666, "risk_accuracy": 0.9166666666666666, "mean_log_score": -4.027687790338327},
+          "pairwise_min": {"mae": 0.04503887687089686, "coverage95": 1.0, "risk_accuracy": 0.7916666666666666, "mean_log_score": -3.7471272916803247}
+        }
+      },
+      "reported_claim_match": true
+    },
+    "paired_inference": {
+      "saved_file": "results/phase3_paired_inference_results.jsonl",
+      "generating_script_present": false,
+      "saved_test_metadata_present": false,
+      "reconstructed_methods": {
+        "binary_metrics": "exact McNemar on discordant pairs",
+        "continuous_metrics": "two-sided paired permutation, n_resamples=10000, random_state=0",
+        "intervals": "percentile paired bootstrap, n_bootstrap=10000, random_state=0"
+      },
+      "saved_comparison_max_abs_diff": 4.999999980020986e-11,
+      "tests": [
+        {"rule": "max", "metric": "abs_error", "mean_difference": -0.05031526700959433, "p_value": 0.08299170082991701, "p_holm_12": 0.7469253074692531},
+        {"rule": "max", "metric": "covered", "mean_difference": 0.4166666666666667, "p_value": 0.00634765625, "p_holm_12": 0.076171875},
+        {"rule": "max", "metric": "log_score", "mean_difference": 3.7016570424833817, "p_value": 0.0857914208579142, "p_holm_12": 0.7469253074692531},
+        {"rule": "max", "metric": "risk_correct", "mean_difference": 0.16666666666666666, "p_value": 0.454498291015625, "p_holm_12": 1.0},
+        {"rule": "geometric", "metric": "abs_error", "mean_difference": -0.004989680388232896, "p_value": 0.7489251074892511, "p_holm_12": 1.0},
+        {"rule": "geometric", "metric": "covered", "mean_difference": 0.3333333333333333, "p_value": 0.0078125, "p_holm_12": 0.0859375},
+        {"rule": "geometric", "metric": "log_score", "mean_difference": 0.05206967412260832, "p_value": 0.8949105089491051, "p_holm_12": 1.0},
+        {"rule": "geometric", "metric": "risk_correct", "mean_difference": -0.041666666666666664, "p_value": 1.0, "p_holm_12": 1.0},
+        {"rule": "min", "metric": "abs_error", "mean_difference": 0.021917488907112592, "p_value": 0.024197580241975804, "p_holm_12": 0.24197580241975802},
+        {"rule": "min", "metric": "covered", "mean_difference": 0.08333333333333333, "p_value": 0.5, "p_holm_12": 1.0},
+        {"rule": "min", "metric": "log_score", "mean_difference": 0.28056049865800187, "p_value": 0.9535046495350465, "p_holm_12": 1.0},
+        {"rule": "min", "metric": "risk_correct", "mean_difference": -0.125, "p_value": 0.375, "p_holm_12": 1.0}
+      ],
+      "holm_12_alpha_0_05_signals": []
+    },
+    "extraction_24_seed": {
+      "rows": 72,
+      "seed_sets_equal": true,
+      "duplicate_rule_seed_rows": 0,
+      "summary": [
+        {"rule": "max", "n": 24, "success": 4, "safety_violation": 19, "structural_collapse": 0, "target_lost": 1, "risk_adjusted_utility": -0.625},
+        {"rule": "geometric", "n": 24, "success": 10, "safety_violation": 12, "structural_collapse": 0, "target_lost": 2, "risk_adjusted_utility": -0.08333333333333331},
+        {"rule": "min", "n": 24, "success": 16, "safety_violation": 4, "structural_collapse": 0, "target_lost": 3, "risk_adjusted_utility": 0.5}
+      ],
+      "paired_methods": {
+        "p_values": "exact McNemar on discordant pairs",
+        "intervals": "percentile paired bootstrap, n_bootstrap=10000, random_state=0",
+        "holm_family_size": 9
+      },
+      "saved_comparison_max_abs_diff": 5.000000413701855e-11,
+      "paired": [
+        {"contrast": "max_minus_geometric", "metric": "success", "mean_difference": -0.25, "p_value": 0.14599609375, "p_holm": 0.583984375},
+        {"contrast": "max_minus_geometric", "metric": "safety_violation", "mean_difference": 0.2916666666666667, "p_value": 0.0390625, "p_holm": 0.234375},
+        {"contrast": "max_minus_geometric", "metric": "target_lost", "mean_difference": -0.041666666666666664, "p_value": 1.0, "p_holm": 1.0},
+        {"contrast": "max_minus_min", "metric": "success", "mean_difference": -0.5, "p_value": 0.004180908203125, "p_holm": 0.033447265625},
+        {"contrast": "max_minus_min", "metric": "safety_violation", "mean_difference": 0.625, "p_value": 0.000274658203125, "p_holm": 0.002471923828125},
+        {"contrast": "max_minus_min", "metric": "target_lost", "mean_difference": -0.08333333333333333, "p_value": 0.625, "p_holm": 1.0},
+        {"contrast": "geometric_minus_min", "metric": "success", "mean_difference": -0.25, "p_value": 0.109375, "p_holm": 0.546875},
+        {"contrast": "geometric_minus_min", "metric": "safety_violation", "mean_difference": 0.3333333333333333, "p_value": 0.021484375, "p_holm": 0.150390625},
+        {"contrast": "geometric_minus_min", "metric": "target_lost", "mean_difference": -0.041666666666666664, "p_value": 1.0, "p_holm": 1.0}
+      ],
+      "reported_claim_match": true
+    },
+    "freeze_hashes": {
+      "manifest": "docs/phase3/freeze_manifest.json",
+      "listed_hashes_checked": 29,
+      "mismatches": [],
+      "unlisted_phase3_jsonl": [
+        "results/phase3_identifiability_pilot.jsonl",
+        "results/phase3_ratio_vs_posterior_audit.jsonl",
+        "results/phase3_slip_observable_pilot.jsonl"
+      ],
+      "other_notable_unlisted_result": "results/phase3_inference_confirmation_analysis/posterior_rows.csv",
+      "manifest_created_at_utc": "2026-12-04T15:11:35.874350+00:00",
+      "freeze_is_post_hoc": true,
+      "recorded_git_commit_verified": false
+    }
+  },
+  "seed_audit": {
+    "phase3_vs_phase2_formal_test_overlap": [],
+    "cross_dataset_overlaps": [
+      {"left": "identifiability_pilot", "right": "slip_observable_pilot", "seeds": [33001, 33002, 33003], "intentional": true}
+    ],
+    "same_seed_across_mixing_rules": "intentional paired design",
+    "jenga_true_target_friction_identical_across_rules_per_seed": true,
+    "extraction_reconstructed_friction_vectors": {"seeds": 24, "unique_vectors": 24},
+    "accidental_reuse_found": false
+  },
+  "leakage_audit": {
+    "inference_uses_other_true_friction": false,
+    "inference_uses_expected_mixed_friction": false,
+    "inference_uses_true_target_friction": true,
+    "truth_use_is_after_inference_for_scoring": true,
+    "raw_contacts_contain_truth_labels": true,
+    "actual_leakage_found": false,
+    "policy": "NoProbeStaticPolicy is deterministic and does not use its RNG argument."
+  },
+  "tuning_audit": {
+    "confirmation_set_tuning_code_found": false,
+    "risk_threshold": 0.62,
+    "risk_threshold_source": "inherited Phase-2 default; fixed in Phase-3 analysis script",
+    "risk_threshold_preregistered_in_phase3": false,
+    "paired_test_families_preregistered_in_phase3": false,
+    "prospective_isolation_proven": false,
+    "reason": "No tuning code was found, but the freeze is post-hoc and exact paired tests/threshold were not preregistered."
+  },
+  "findings": [
+    {
+      "severity": "major",
+      "title": "Censored posterior label does not match implementation",
+      "evidence": "PairwiseFrictionPosterior uses a symmetric Gaussian likelihood; 521 of 1037 contact observations are below theoretical mixed friction.",
+      "impact": "Calibration claims reproduce for the implemented Gaussian model, but a genuinely censored observation model was not tested."
+    },
+    {
+      "severity": "major",
+      "title": "Freeze is post-hoc and incomplete",
+      "evidence": "29/29 listed hashes match, but three Phase-3 JSONL files and confirmation posterior_rows.csv are unlisted; manifest timestamp follows the artifacts.",
+      "impact": "Integrity of listed files is good, but the manifest is not a complete prospective freeze."
+    },
+    {
+      "severity": "medium",
+      "title": "Paired JSONL files lack generating code and test metadata",
+      "evidence": "No repository script writes either paired JSONL; exact McNemar/permutation/bootstrap methods had to be inferred.",
+      "impact": "Values are reproducible after reconstruction, but not directly from a documented repository command."
+    },
+    {
+      "severity": "medium",
+      "title": "Inference paired p-values are unadjusted",
+      "evidence": "No Holm column; 12-test Holm gives 0.076171875 and 0.0859375 for the two coverage signals.",
+      "impact": "The reported p≈0.006–0.008 values are nominal, not multiplicity-controlled."
+    },
+    {
+      "severity": "medium",
+      "title": "Log score is discrete probability mass, not density",
+      "evidence": "_summary logs interpolated posterior grid mass without dividing by grid spacing.",
+      "impact": "Rankings are preserved on the common grid, but absolute log-score values are not continuous log densities."
+    },
+    {
+      "severity": "low",
+      "title": "Prior support mismatch",
+      "evidence": "Generator friction_max=1.2; inference grid ends at 1.0.",
+      "impact": "No current target truth is outside the grid, so current results are unaffected."
+    },
+    {
+      "severity": "low",
+      "title": "Raw contact truth fields create a leakage hazard",
+      "evidence": "All 1037 contacts include other_true_friction and expected_mixed_friction.",
+      "impact": "Current inference ignores these fields; future consumers could accidentally leak labels."
+    },
+    {
+      "severity": "minor",
+      "title": "Minor reporting and robustness issues",
+      "evidence": "Paper says 81 conditions rather than 27 conditions × 3 runs; structural_collapse omitted from paired JSON; split label hardcoded by seed.",
+      "impact": "No current numerical conclusion changes."
+    }
+  ]
+}

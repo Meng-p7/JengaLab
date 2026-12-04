@@ -1,0 +1,250 @@
+% Phase-4 novelty review bibliography
+% Metadata checked against Crossref DOI records, arXiv records, and official
+% versioned documentation on 2026-12-05. P = peer-reviewed; R = preprint;
+% D = official documentation. URLs are DOI resolvers or stable source pages.
+
+% --- Simulator semantics and simulation validity ---
+
+@misc{mujoco410docs,
+  author = {{MuJoCo developers}},
+  title = {{MuJoCo} 4.1.0 Official Documentation: Modeling, Contact, Friction, and Solver Parameters},
+  year = {n.d.},
+  howpublished = {Versioned official documentation source},
+  url = {https://github.com/google-deepmind/mujoco/blob/4.1.0/doc/modeling.rst},
+  note = {Version 4.1.0; accessed 2026-12-05}
+}
+
+@misc{gazebo_classic_friction,
+  author = {{Open Source Robotics Foundation}},
+  title = {Gazebo Classic Tutorial: Friction},
+  year = {n.d.},
+  howpublished = {Official Gazebo Classic documentation, version 1.9+},
+  url = {https://classic.gazebosim.org/tutorials?tut=friction&cat=physics},
+  note = {Documents ODE as the default engine and selection of the smaller mu and mu2 from two colliding objects; accessed 2026-12-05}
+}
+
+@article{yoon2023comparative,
+  author = {Yoon, Jaemin and Son, Bukun and Lee, Dongjun},
+  title = {Comparative Study of Physics Engines for Robot Simulation with Mechanical Interaction},
+  journal = {Applied Sciences},
+  year = {2023},
+  volume = {13},
+  number = {2},
+  pages = {680},
+  doi = {10.3390/app13020680},
+  url = {https://doi.org/10.3390/app13020680}
+}
+
+@inproceedings{todorov2012mujoco,
+  author = {Todorov, Emanuel and Erez, Tom and Tassa, Yuval},
+  title = {{MuJoCo}: A Physics Engine for Model-Based Control},
+  booktitle = {2012 IEEE/RSJ International Conference on Intelligent Robots and Systems},
+  year = {2012},
+  pages = {5026--5033},
+  doi = {10.1109/IROS.2012.6386109},
+  url = {https://doi.org/10.1109/IROS.2012.6386109}
+}
+
+@article{stewart2000rigid,
+  author = {Stewart, David E.},
+  title = {Rigid-Body Dynamics with Friction and Impact},
+  journal = {SIAM Review},
+  year = {2000},
+  volume = {42},
+  number = {1},
+  pages = {3--39},
+  doi = {10.1137/S0036144599360110},
+  url = {https://doi.org/10.1137/S0036144599360110}
+}
+
+% --- Contact identifiability and multi-contact identification ---
+
+@incollection{fazeli2017identifiability,
+  author = {Fazeli, Nima and Tedrake, Russ and Rodriguez, Alberto},
+  title = {Identifiability Analysis of Planar Rigid-Body Frictional Contact},
+  booktitle = {Robotics Research},
+  series = {Springer Proceedings in Advanced Robotics},
+  year = {2017},
+  pages = {665--682},
+  doi = {10.1007/978-3-319-60916-4_38},
+  url = {https://doi.org/10.1007/978-3-319-60916-4_38}
+}
+
+@article{fazeli2017parameter,
+  author = {Fazeli, Nima and Kolbert, Roman and Tedrake, Russ and Rodriguez, Alberto},
+  title = {Parameter and Contact Force Estimation of Planar Rigid-Bodies Undergoing Frictional Contact},
+  journal = {The International Journal of Robotics Research},
+  year = {2017},
+  volume = {36},
+  number = {13--14},
+  pages = {1437--1454},
+  doi = {10.1177/0278364917698749},
+  url = {https://doi.org/10.1177/0278364917698749}
+}
+
+@article{verscheure2009contact,
+  author = {Verscheure, Diederik and Sharf, Inna and Bruyninckx, Herman and Swevers, Jan and De Schutter, Joris},
+  title = {Identification of Contact Dynamics Parameters for Stiff Robotic Payloads},
+  journal = {IEEE Transactions on Robotics},
+  year = {2009},
+  volume = {25},
+  number = {2},
+  pages = {240--252},
+  doi = {10.1109/TRO.2009.2014126},
+  url = {https://doi.org/10.1109/TRO.2009.2014126}
+}
+
+@article{verscheure2009multipoint,
+  author = {Verscheure, Diederik and Sharf, Inna and Bruyninckx, Herman and Swevers, Jan and De Schutter, Joris},
+  title = {Identification of Contact Parameters from Stiff Multi-point Contact Robotic Operations},
+  journal = {The International Journal of Robotics Research},
+  year = {2009},
+  volume = {29},
+  number = {4},
+  pages = {367--385},
+  doi = {10.1177/0278364909336805},
+  url = {https://doi.org/10.1177/0278364909336805}
+}
+
+@inproceedings{kolev2015physically,
+  author = {Kolev, Svetoslav and Todorov, Emanuel},
+  title = {Physically Consistent State Estimation and System Identification for Contacts},
+  booktitle = {2015 IEEE-RAS 15th International Conference on Humanoid Robots (Humanoids)},
+  year = {2015},
+  pages = {1036--1043},
+  doi = {10.1109/Humanoids.2015.7363481},
+  url = {https://doi.org/10.1109/Humanoids.2015.7363481}
+}
+
+% --- Tactile and force-based friction estimation ---
+
+@article{chen2018tactile,
+  author = {Chen, Wei and Khamis, Heba and Birznieks, Ingvars and Lepora, Nathan F. and Redmond, Stephen J.},
+  title = {Tactile Sensors for Friction Estimation and Incipient Slip Detection---Toward Dexterous Robotic Manipulation: A Review},
+  journal = {IEEE Sensors Journal},
+  year = {2018},
+  volume = {18},
+  number = {22},
+  pages = {9049--9064},
+  doi = {10.1109/JSEN.2018.2868340},
+  url = {https://doi.org/10.1109/JSEN.2018.2868340}
+}
+
+@article{sundaralingam2021inhand,
+  author = {Sundaralingam, Balakumar and Hermans, Tucker},
+  title = {In-Hand Object-Dynamics Inference Using Tactile Fingertips},
+  journal = {IEEE Transactions on Robotics},
+  year = {2021},
+  volume = {37},
+  number = {4},
+  pages = {1115--1126},
+  doi = {10.1109/TRO.2020.3043675},
+  url = {https://doi.org/10.1109/TRO.2020.3043675}
+}
+
+% --- Identifiability and statistical benchmark validity ---
+
+@article{raue2009structural,
+  author = {Raue, Andreas and Kreutz, Clemens and Maiwald, Thomas and Bachmann, Jens and Schilling, Marcel and Klingm{\"u}ller, Ursula and Timmer, Jens},
+  title = {Structural and Practical Identifiability Analysis of Partially Observed Dynamical Models by Exploiting the Profile Likelihood},
+  journal = {Bioinformatics},
+  year = {2009},
+  volume = {25},
+  number = {15},
+  pages = {1923--1929},
+  doi = {10.1093/bioinformatics/btp358},
+  url = {https://doi.org/10.1093/bioinformatics/btp358}
+}
+
+@article{wieland2021identifiability,
+  author = {Wieland, Franz-Georg and Hauber, Adrian L. and Rosenblatt, Marcus and T{\"o}nsing, Christian and Timmer, Jens},
+  title = {On Structural and Practical Identifiability},
+  journal = {Current Opinion in Systems Biology},
+  year = {2021},
+  volume = {25},
+  pages = {60--69},
+  doi = {10.1016/j.coisb.2021.03.005},
+  url = {https://doi.org/10.1016/j.coisb.2021.03.005}
+}
+
+@inproceedings{henderson2018deep,
+  author = {Henderson, Peter and Islam, Riashat and Bachman, Philip and Pineau, Joelle and Precup, Doina and Meger, David},
+  title = {Deep Reinforcement Learning That Matters},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence},
+  year = {2018},
+  volume = {32},
+  number = {1},
+  doi = {10.1609/aaai.v32i1.11694},
+  url = {https://doi.org/10.1609/aaai.v32i1.11694}
+}
+
+@misc{colas2018seeds,
+  author = {Colas, C{\'e}dric and Sigaud, Olivier and Oudeyer, Pierre-Yves},
+  title = {How Many Random Seeds? Statistical Power Analysis in Deep Reinforcement Learning Experiments},
+  year = {2018},
+  howpublished = {arXiv:1806.08295v2 [cs.LG]},
+  url = {https://arxiv.org/abs/1806.08295},
+  note = {Preprint; accessed 2026-12-05}
+}
+
+@misc{zaslavsky2013matrices,
+  author = {Zaslavsky, Thomas},
+  title = {Matrices in the Theory of Signed Simple Graphs},
+  year = {2013},
+  howpublished = {arXiv:1303.3083v1 [math.CO]},
+  url = {https://arxiv.org/abs/1303.3083},
+  note = {Signed incidence matrices and switching prior art}
+}
+
+@article{gopalan2013maximum,
+  author = {Gopalan, Aditya and Ramasubramanian, Srinivasan},
+  title = {On the Maximum Number of Linearly Independent Cycles and Paths in a Network},
+  journal = {IEEE/ACM Transactions on Networking},
+  year = {2013},
+  volume = {21},
+  number = {3},
+  pages = {932--941},
+  doi = {10.1109/TNET.2013.2291208},
+  url = {https://doi.org/10.1109/TNET.2013.2291208}
+}
+
+@misc{agarwal2021precipice,
+  author = {Agarwal, Rishabh and Schwarzer, Max and Castro, Philip S. and Courville, Aaron and Bellemare, Marc G.},
+  title = {Deep Reinforcement Learning at the Edge of the Statistical Precipice},
+  year = {2021},
+  howpublished = {arXiv:2108.13264 [cs.LG]},
+  url = {https://arxiv.org/abs/2108.13264}
+}
+
+% --- Jenga prior work ---
+
+@inproceedings{wang2009robot,
+  author = {Wang, Jiuguang and Rogers, Philip and Parker, Lonnie and Brooks, Douglas and Stilman, Mike},
+  title = {Robot {Jenga}: Autonomous and Strategic Block Extraction},
+  booktitle = {2009 IEEE/RSJ International Conference on Intelligent Robots and Systems},
+  year = {2009},
+  doi = {10.1109/IROS.2009.5354303},
+  url = {https://doi.org/10.1109/IROS.2009.5354303}
+}
+
+@article{fazeli2019see,
+  author = {Fazeli, Nima and Oller, Miquel and Wu, Jiajun and Wu, Zheng and Tenenbaum, Joshua B. and Rodriguez, Alberto},
+  title = {See, Feel, Act: Hierarchical Learning for Complex Manipulation Skills with Multisensory Fusion},
+  journal = {Science Robotics},
+  year = {2019},
+  volume = {4},
+  number = {26},
+  pages = {eaav3123},
+  doi = {10.1126/scirobotics.aav3123},
+  url = {https://doi.org/10.1126/scirobotics.aav3123}
+}
+
+@misc{puthuveetil2025strategic,
+  author = {Puthuveetil, Kavya and Zhang, Xinyi and Yokoyama, Kazuto and Narita, Tetsuya},
+  title = {Strategic {Jenga} Play via Graph Based Dynamics Modeling},
+  year = {2025},
+  howpublished = {arXiv:2505.09377v1 [cs.RO]},
+  doi = {10.48550/arXiv.2505.09377},
+  url = {https://arxiv.org/abs/2505.09377},
+  note = {Preprint; not peer-reviewed at the time of this review}
+}

@@ -1,0 +1,5 @@
+recovery_eligible,direction,n
+False,degradation,2
+False,improvement,3
+False,inconclusive,1
+True,improvement,26

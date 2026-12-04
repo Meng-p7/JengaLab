@@ -1,0 +1,171 @@
+          graph         condition                 method   n  n_structurally_identifiable          mae      mae_std          bias  mean_condition_number  mean_residual
+          chain anchor_noise_1pct aggregate_max_incident 200                          200 1.035805e-01 5.726794e-02  1.260219e-02                    NaN            NaN
+          chain anchor_noise_1pct               graph_ls 200                          200 4.324141e-03 3.290036e-03  3.966366e-05               4.048917   6.245984e-16
+          chain anchor_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain anchor_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain anchor_noise_5pct aggregate_max_incident 200                          200 1.035805e-01 5.726794e-02  1.260219e-02                    NaN            NaN
+          chain anchor_noise_5pct               graph_ls 200                          200 2.160663e-02 1.649139e-02  7.276941e-04               4.048917   6.346355e-16
+          chain anchor_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain anchor_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain             exact aggregate_max_incident 200                          200 1.035805e-01 5.726794e-02  1.260219e-02                    NaN            NaN
+          chain             exact               graph_ls 200                          200 1.324288e-16 7.618276e-17  6.859097e-17               4.048917   6.193596e-16
+          chain             exact                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain             exact                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain      missing_edge aggregate_max_incident 200                            0 1.102991e-01 5.997591e-02 -1.181735e-02                    NaN            NaN
+          chain      missing_edge               graph_ls 200                            0 8.780231e-02 6.048495e-02  4.163491e-02               1.868883   4.523374e-16
+          chain      missing_edge                 oracle 200                            0 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain      missing_edge                  prior 200                            0 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain ratio_noise_10pct aggregate_max_incident 200                          200 1.110615e-01 5.622085e-02  1.519605e-02                    NaN            NaN
+          chain ratio_noise_10pct               graph_ls 200                          200 8.935377e-02 6.503130e-02  1.046312e-02               4.048917   6.715096e-16
+          chain ratio_noise_10pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain ratio_noise_10pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain  ratio_noise_1pct aggregate_max_incident 200                          200 1.035626e-01 5.747525e-02  1.254997e-02                    NaN            NaN
+          chain  ratio_noise_1pct               graph_ls 200                          200 8.841296e-03 6.236817e-03 -1.752664e-04               4.048917   6.573998e-16
+          chain  ratio_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain  ratio_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain  ratio_noise_5pct aggregate_max_incident 200                          200 1.051866e-01 5.741301e-02  1.312969e-02                    NaN            NaN
+          chain  ratio_noise_5pct               graph_ls 200                          200 4.419963e-02 3.113875e-02  1.822390e-03               4.048917   6.758977e-16
+          chain  ratio_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain  ratio_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+          chain        wrong_rule aggregate_max_incident 200                          200 1.375368e-01 7.655305e-02  1.375368e-01                    NaN            NaN
+          chain        wrong_rule               graph_ls 200                          200 2.228061e-01 1.812651e-01  1.799082e-01               4.048917   5.040420e-16
+          chain        wrong_rule                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+          chain        wrong_rule                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal anchor_noise_1pct aggregate_max_incident 200                          200 1.116576e-01 6.606122e-02  5.064021e-02                    NaN            NaN
+square_diagonal anchor_noise_1pct               graph_ls 200                          200 2.153949e-03 1.694104e-03  4.536747e-05               2.000000   1.124765e-02
+square_diagonal anchor_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal anchor_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal anchor_noise_5pct aggregate_max_incident 200                          200 1.116576e-01 6.606122e-02  5.064021e-02                    NaN            NaN
+square_diagonal anchor_noise_5pct               graph_ls 200                          200 1.076271e-02 8.492113e-03  4.266633e-04               2.000000   5.616752e-02
+square_diagonal anchor_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal anchor_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal             exact aggregate_max_incident 200                          200 1.116576e-01 6.606122e-02  5.064021e-02                    NaN            NaN
+square_diagonal             exact               graph_ls 200                          200 9.131584e-17 3.972678e-17 -5.620504e-17               2.000000   8.510070e-16
+square_diagonal             exact                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal             exact                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal      missing_edge aggregate_max_incident 200                          200 1.081296e-01 6.417825e-02  3.041014e-02                    NaN            NaN
+square_diagonal      missing_edge               graph_ls 200                          200 2.217670e-16 3.545300e-16  1.394718e-17               2.264626   1.009179e-15
+square_diagonal      missing_edge                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal      missing_edge                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal ratio_noise_10pct aggregate_max_incident 200                          200 1.206079e-01 6.272956e-02  6.051128e-02                    NaN            NaN
+square_diagonal ratio_noise_10pct               graph_ls 200                          200 5.105038e-02 2.761447e-02  1.125810e-03               2.000000   2.450511e-01
+square_diagonal ratio_noise_10pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal ratio_noise_10pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal  ratio_noise_1pct aggregate_max_incident 200                          200 1.117510e-01 6.609370e-02  5.085178e-02                    NaN            NaN
+square_diagonal  ratio_noise_1pct               graph_ls 200                          200 5.123070e-03 2.745186e-03 -7.236451e-05               2.000000   2.451359e-02
+square_diagonal  ratio_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal  ratio_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal  ratio_noise_5pct aggregate_max_incident 200                          200 1.137966e-01 6.494016e-02  5.355053e-02                    NaN            NaN
+square_diagonal  ratio_noise_5pct               graph_ls 200                          200 2.556909e-02 1.372042e-02  5.093745e-05               2.000000   1.225415e-01
+square_diagonal  ratio_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal  ratio_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+square_diagonal        wrong_rule aggregate_max_incident 200                          200 1.954055e-01 1.154212e-01  1.954055e-01                    NaN            NaN
+square_diagonal        wrong_rule               graph_ls 200                          200 1.487456e-01 1.141323e-01  1.487456e-01               2.000000   3.860279e-01
+square_diagonal        wrong_rule                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+square_diagonal        wrong_rule                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star anchor_noise_1pct aggregate_max_incident 200                          200 1.142114e-01 6.534638e-02 -2.048376e-03                    NaN            NaN
+           star anchor_noise_1pct               graph_ls 200                          200 4.323811e-03 3.289422e-03 -1.253292e-05               1.000000   1.292811e-17
+           star anchor_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star anchor_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star anchor_noise_5pct aggregate_max_incident 200                          200 1.142114e-01 6.534638e-02 -2.048376e-03                    NaN            NaN
+           star anchor_noise_5pct               graph_ls 200                          200 2.160919e-02 1.650264e-02  7.426365e-04               1.000000   1.302131e-17
+           star anchor_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star anchor_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star             exact aggregate_max_incident 200                          200 1.142114e-01 6.534638e-02 -2.048376e-03                    NaN            NaN
+           star             exact               graph_ls 200                          200 3.844147e-17 2.660585e-17 -9.714451e-19               1.000000   1.436351e-17
+           star             exact                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star             exact                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star      missing_edge aggregate_max_incident 200                            0 1.205056e-01 6.469623e-02 -1.636884e-02                    NaN            NaN
+           star      missing_edge               graph_ls 200                            0 1.137318e-01 4.372367e-02  1.113166e-01               1.000000   9.332812e-18
+           star      missing_edge                 oracle 200                            0 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star      missing_edge                  prior 200                            0 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star ratio_noise_10pct aggregate_max_incident 200                          200 1.237178e-01 6.258095e-02 -2.373858e-04                    NaN            NaN
+           star ratio_noise_10pct               graph_ls 200                          200 6.423049e-02 3.388519e-02  2.369023e-03               1.000000   1.658841e-17
+           star ratio_noise_10pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star ratio_noise_10pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star  ratio_noise_1pct aggregate_max_incident 200                          200 1.142502e-01 6.546014e-02 -2.132109e-03                    NaN            NaN
+           star  ratio_noise_1pct               graph_ls 200                          200 6.446001e-03 3.297704e-03 -1.183452e-04               1.000000   1.367404e-17
+           star  ratio_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star  ratio_noise_1pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star  ratio_noise_5pct aggregate_max_incident 200                          200 1.163021e-01 6.471405e-02 -1.747191e-03                    NaN            NaN
+           star  ratio_noise_5pct               graph_ls 200                          200 3.214755e-02 1.653548e-02  1.993446e-04               1.000000   1.536659e-17
+           star  ratio_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star  ratio_noise_5pct                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+           star        wrong_rule aggregate_max_incident 200                          200 1.347056e-01 8.983665e-02  1.347056e-01                    NaN            NaN
+           star        wrong_rule               graph_ls 200                          200 2.574875e-01 2.101439e-01  2.574875e-01               1.000000   7.586184e-18
+           star        wrong_rule                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+           star        wrong_rule                  prior 200                          200 1.534959e-01 6.454680e-02 -4.536770e-02                    NaN            NaN
+       triangle anchor_noise_1pct aggregate_max_incident 200                          200 1.113303e-01 7.840509e-02  3.592601e-02                    NaN            NaN
+       triangle anchor_noise_1pct               graph_ls 200                          200 2.478211e-03 1.973433e-03  5.728335e-05               1.732051   9.480325e-03
+       triangle anchor_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle anchor_noise_1pct                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle anchor_noise_5pct aggregate_max_incident 200                          200 1.113303e-01 7.840509e-02  3.592601e-02                    NaN            NaN
+       triangle anchor_noise_5pct               graph_ls 200                          200 1.239090e-02 9.889662e-03  4.582006e-04               1.732051   4.732080e-02
+       triangle anchor_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle anchor_noise_5pct                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle             exact aggregate_max_incident 200                          200 1.113303e-01 7.840509e-02  3.592601e-02                    NaN            NaN
+       triangle             exact               graph_ls 200                          200 7.905713e-17 4.727375e-17  2.359224e-18               1.732051   4.388571e-16
+       triangle             exact                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle             exact                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle      missing_edge aggregate_max_incident 200                          200 1.061606e-01 6.884914e-02  2.371409e-03                    NaN            NaN
+       triangle      missing_edge               graph_ls 200                          200 4.958996e-17 4.015197e-17 -3.885781e-18               2.108353   1.479749e-16
+       triangle      missing_edge                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle      missing_edge                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle ratio_noise_10pct aggregate_max_incident 200                          200 1.219196e-01 7.151134e-02  4.220171e-02                    NaN            NaN
+       triangle ratio_noise_10pct               graph_ls 200                          200 4.751925e-02 2.984740e-02  3.554645e-03               1.732051   1.602011e-01
+       triangle ratio_noise_10pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle ratio_noise_10pct                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle  ratio_noise_1pct aggregate_max_incident 200                          200 1.115682e-01 7.828498e-02  3.581940e-02                    NaN            NaN
+       triangle  ratio_noise_1pct               graph_ls 200                          200 4.736085e-03 3.007620e-03  1.446060e-04               1.732051   1.605931e-02
+       triangle  ratio_noise_1pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle  ratio_noise_1pct                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle  ratio_noise_5pct aggregate_max_incident 200                          200 1.142537e-01 7.579449e-02  3.729311e-02                    NaN            NaN
+       triangle  ratio_noise_5pct               graph_ls 200                          200 2.370070e-02 1.489875e-02  1.192247e-03               1.732051   8.020157e-02
+       triangle  ratio_noise_5pct                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle  ratio_noise_5pct                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+       triangle        wrong_rule aggregate_max_incident 200                          200 1.773776e-01 1.166166e-01  1.773776e-01                    NaN            NaN
+       triangle        wrong_rule               graph_ls 200                          200 1.440287e-01 1.433651e-01  1.440287e-01               1.732051   2.608744e-01
+       triangle        wrong_rule                 oracle 200                          200 0.000000e+00 0.000000e+00  0.000000e+00                    NaN            NaN
+       triangle        wrong_rule                  prior 200                          200 1.534195e-01 6.875541e-02 -4.376572e-02                    NaN            NaN
+
+paired graph gain
+          graph         condition generation_rule  structurally_identifiable  recovery_eligible  n_pairs  mean_mae_difference    ci_low   ci_high      p_value       p_holm    direction
+          chain anchor_noise_1pct       geometric                       True               True      200            -0.099256 -0.107348 -0.091322 1.436146e-34 4.595669e-33  improvement
+          chain anchor_noise_5pct       geometric                       True               True      200            -0.081974 -0.090299 -0.073784 7.029387e-34 9.138203e-33  improvement
+          chain             exact       geometric                       True               True      200            -0.103580 -0.111683 -0.095693 1.436146e-34 4.595669e-33  improvement
+          chain      missing_edge       geometric                      False              False      200            -0.022497 -0.032940 -0.012109 9.440299e-05 1.888060e-04  improvement
+          chain ratio_noise_10pct       geometric                       True               True      200            -0.021708 -0.032695 -0.010843 1.113695e-05 3.341084e-05  improvement
+          chain  ratio_noise_1pct       geometric                       True               True      200            -0.094721 -0.102730 -0.086900 1.436146e-34 4.595669e-33  improvement
+          chain  ratio_noise_5pct       geometric                       True               True      200            -0.060987 -0.069572 -0.052489 5.373797e-26 4.836418e-25  improvement
+          chain        wrong_rule             max                       True              False      200             0.085269  0.066232  0.105810 1.949188e-16 7.796750e-16  degradation
+square_diagonal anchor_noise_1pct       geometric                       True               True      200            -0.109504 -0.118845 -0.100434 1.436146e-34 4.595669e-33  improvement
+square_diagonal anchor_noise_5pct       geometric                       True               True      200            -0.100895 -0.110366 -0.091673 1.436146e-34 4.595669e-33  improvement
+square_diagonal             exact       geometric                       True               True      200            -0.111658 -0.120942 -0.102586 1.436146e-34 4.595669e-33  improvement
+square_diagonal      missing_edge       geometric                       True               True      200            -0.108130 -0.117149 -0.099306 1.436146e-34 4.595669e-33  improvement
+square_diagonal ratio_noise_10pct       geometric                       True               True      200            -0.069558 -0.078353 -0.061013 6.940993e-32 7.635092e-31  improvement
+square_diagonal  ratio_noise_1pct       geometric                       True               True      200            -0.106628 -0.115890 -0.097639 1.436146e-34 4.595669e-33  improvement
+square_diagonal  ratio_noise_5pct       geometric                       True               True      200            -0.088227 -0.097335 -0.079543 1.457939e-34 4.595669e-33  improvement
+square_diagonal        wrong_rule             max                       True              False      200            -0.046660 -0.058898 -0.034244 1.747349e-17 8.736747e-17  improvement
+           star anchor_noise_1pct       geometric                       True               True      200            -0.109888 -0.119277 -0.100840 1.436146e-34 4.595669e-33  improvement
+           star anchor_noise_5pct       geometric                       True               True      200            -0.092602 -0.102377 -0.083133 5.374081e-34 7.523713e-33  improvement
+           star             exact       geometric                       True               True      200            -0.114211 -0.123515 -0.105158 1.436146e-34 4.595669e-33  improvement
+           star      missing_edge       geometric                      False              False      200            -0.006774 -0.018940  0.005004 9.552400e-01 9.552400e-01 inconclusive
+           star ratio_noise_10pct       geometric                       True               True      200            -0.059487 -0.069106 -0.050078 4.729976e-24 3.310983e-23  improvement
+           star  ratio_noise_1pct       geometric                       True               True      200            -0.107804 -0.117099 -0.098762 1.436146e-34 4.595669e-33  improvement
+           star  ratio_noise_5pct       geometric                       True               True      200            -0.084155 -0.093589 -0.074964 4.221007e-33 5.065208e-32  improvement
+           star        wrong_rule             max                       True              False      200             0.122782  0.097656  0.150198 7.153812e-26 5.723050e-25  degradation
+       triangle anchor_noise_1pct       geometric                       True               True      200            -0.108852 -0.119926 -0.098180 1.436146e-34 4.595669e-33  improvement
+       triangle anchor_noise_5pct       geometric                       True               True      200            -0.098939 -0.109850 -0.088246 3.136557e-34 5.018492e-33  improvement
+       triangle             exact       geometric                       True               True      200            -0.111330 -0.122402 -0.100669 1.436146e-34 4.595669e-33  improvement
+       triangle      missing_edge       geometric                       True               True      200            -0.106161 -0.115559 -0.096859 1.436146e-34 4.595669e-33  improvement
+       triangle ratio_noise_10pct       geometric                       True               True      200            -0.074400 -0.084550 -0.064675 8.999295e-32 8.999295e-31  improvement
+       triangle  ratio_noise_1pct       geometric                       True               True      200            -0.106832 -0.117870 -0.096270 1.457939e-34 4.595669e-33  improvement
+       triangle  ratio_noise_5pct       geometric                       True               True      200            -0.090553 -0.101059 -0.080289 4.045634e-34 6.068451e-33  improvement
+       triangle        wrong_rule             max                       True              False      200            -0.033349 -0.044776 -0.022153 7.515862e-19 4.509517e-18  improvement
+
+directional summary
+ recovery_eligible    direction  n
+             False  degradation  2
+             False  improvement  3
+             False inconclusive  1
+              True  improvement 26

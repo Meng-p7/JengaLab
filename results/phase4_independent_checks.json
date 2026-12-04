@@ -1,0 +1,355 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-12-05",
+  "phase": 4,
+  "review_type": "independent_reproducibility_statistics_review",
+  "scope": {
+    "git_commands_run": false,
+    "existing_code_or_data_modified": false,
+    "repository_files_written": [
+      "docs/phase4/independent_reproducibility_review.md",
+      "results/phase4_independent_checks.json"
+    ],
+    "temporary_files_created": false,
+    "mujoco_experiments_rerun": false,
+    "method": "Independent NumPy/Pandas/SciPy recomputation from raw JSONL; saved analysis CSVs used only for agreement checks. Exact core command blocks are in Appendix A of the Markdown review."
+  },
+  "commands": [
+    {"id": "C1", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A1", "result": "exit 0; 1093 graphs; 24 anchored-flag discrepancies"},
+    {"id": "C2", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A2", "result": "exit 0 after two reviewer-script diagnostic failures; 48 rows; 159 contacts; one max bound failure"},
+    {"id": "C3", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A3", "result": "exit 0; 96 rows; 48/48 max bounds cover"},
+    {"id": "C4", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A4", "result": "exit 0; 72/144 rows; saved paired CSVs match exactly"},
+    {"id": "C5", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A5", "result": "exit 0; 72 rows per split; disjoint seeds"},
+    {"id": "C6", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "docs/phase4/independent_reproducibility_review.md Appendix A6", "result": "exit 0; 9 rows; 18 stage snapshots"},
+    {"id": "C7", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "inline historical seed-overlap scan over all root results/*.jsonl", "result": "exit 0; no overlap with six audited Phase-4 datasets"},
+    {"id": "C8", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "inline saved graph/saturated/friction CSV agreement check", "result": "exit 0; graph max CSV difference 9.159339953157541e-16; saturated and friction max difference 0"},
+    {"id": "C9", "invocation": ".venv/Scripts/python.exe - <<'PY'", "body": "inline common-state saved CSV agreement and E6 decision/utility diagnostics", "result": "exit 0; both paired CSVs max difference 0; anchor/oracle decision mismatches 0 in both splits"}
+  ],
+  "overall": {
+    "descriptive_common_state_results_match": true,
+    "saved_paired_csvs_reproduce": true,
+    "common_state_safety_conclusion_robust_to_exact_mcnemar": true,
+    "graph_zero_mismatch_claim_valid_only_for_connected_no_anchor_classification": true,
+    "max_upper_bound_guarantee_holds_in_fresh_jenga": false,
+    "actual_test_seed_leakage_found": false,
+    "test_tuning_code_found": false,
+    "prospective_test_isolation_proven": false,
+    "full_simulator_state_identity_proven": false,
+    "summary": "Descriptive numbers largely reproduce and the 48-seed max-minus-min safety effect survives exact testing and Holm correction. Graph scope, one max-bound counterexample, reporting errors, and incomplete E6 confirmatory/reproduction documentation prevent a blanket clean reproducibility claim."
+  },
+  "graph_enumeration": {
+    "raw_file": "results/phase4_graph_enumeration.jsonl",
+    "rows": 1093,
+    "by_nodes": {"3": 7, "4": 63, "5": 1023},
+    "connected_graphs": 770,
+    "bipartite_connected_graphs": 217,
+    "disconnected_graphs": 323,
+    "connected_no_anchor_classification_mismatches": 0,
+    "theorem_per_component_one_node0_anchor_false_negatives": 24,
+    "false_negative_graphs": [
+      {"n_nodes": 4, "edge_mask": 56},
+      {"n_nodes": 5, "edge_mask": 184},
+      {"n_nodes": 5, "edge_mask": 240},
+      {"n_nodes": 5, "edge_mask": 340},
+      {"n_nodes": 5, "edge_mask": 368},
+      {"n_nodes": 5, "edge_mask": 432},
+      {"n_nodes": 5, "edge_mask": 464},
+      {"n_nodes": 5, "edge_mask": 496},
+      {"n_nodes": 5, "edge_mask": 610},
+      {"n_nodes": 5, "edge_mask": 624},
+      {"n_nodes": 5, "edge_mask": 688},
+      {"n_nodes": 5, "edge_mask": 736},
+      {"n_nodes": 5, "edge_mask": 752},
+      {"n_nodes": 5, "edge_mask": 848},
+      {"n_nodes": 5, "edge_mask": 864},
+      {"n_nodes": 5, "edge_mask": 880},
+      {"n_nodes": 5, "edge_mask": 897},
+      {"n_nodes": 5, "edge_mask": 912},
+      {"n_nodes": 5, "edge_mask": 928},
+      {"n_nodes": 5, "edge_mask": 944},
+      {"n_nodes": 5, "edge_mask": 960},
+      {"n_nodes": 5, "edge_mask": 976},
+      {"n_nodes": 5, "edge_mask": 992},
+      {"n_nodes": 5, "edge_mask": 1008}
+    ],
+    "cause": "geometric_graph_recover requires connected for identifiable; enumeration does not exercise geometric_graph_recover_multi_anchor",
+    "synthetic_graph_rows": 270,
+    "synthetic_saved_summary_rows": 90,
+    "synthetic_summary_max_abs_csv_difference": 9.159339953157541e-16
+  },
+  "saturated_jenga": {
+    "raw_file": "results/phase4_saturated_jenga.jsonl",
+    "rows": 48,
+    "seeds": 24,
+    "seed_range": [44001, 44024],
+    "truth_identical_across_rules_per_seed": true,
+    "contacts": 159,
+    "all_contacts_slip_speed_at_least_1e_5": true,
+    "duplicate_neighbor_within_probe": 0,
+    "force_ratio_identity_mismatches_over_1e_14": 0,
+    "contact_theory_mismatches_over_1e_12": 1,
+    "max_abs_contact_theory_error": 0.08536234118287234,
+    "summary": {
+      "geometric": {
+        "aggregate_ratio": {"n": 24, "mae": 0.09511094287719112, "bias": 0.09511094287719112, "coverage": 1.0, "max_abs_error": 0.19983687864425037},
+        "saturated_upper_bound": {"n": 24, "mae": 0.07536678217049055, "bias": -0.03887325770228373, "coverage": 0.2916666666666667, "max_abs_error": 0.25662700847630415},
+        "anchor_48_recovery": {"n": 24, "mae": 1.2836953722228372e-16, "bias": 1.26056572587648e-16, "coverage": 0.9583333333333334, "max_abs_error": 3.3306690738754696e-16},
+        "best_anchor_recovery": {"n": 24, "mae": 1.4687325429936968e-16, "bias": 1.3762139576082676e-16, "coverage": 0.9583333333333334, "max_abs_error": 3.3306690738754696e-16}
+      },
+      "max": {
+        "aggregate_ratio": {"n": 24, "mae": 0.2355799475121816, "bias": 0.2355799475121816, "coverage": 1.0, "max_abs_error": 0.5347076363071317},
+        "saturated_upper_bound": {"n": 24, "mae": 0.04438265791666269, "bias": 0.03991209877372031, "coverage": 0.9583333333333334, "max_abs_error": 0.31279200859016487}
+      }
+    },
+    "max_bound_counterexample": {
+      "seed": 44007,
+      "neighbor": 52,
+      "true_target_friction": 0.6071938971201127,
+      "observed_ratio": 0.5535471874048041,
+      "theoretical_max_friction": 0.6389095285876765,
+      "observed_minus_theory": -0.08536234118287234,
+      "slip_speed_m_s": 0.1167995868600354,
+      "bound_covers_truth": false
+    },
+    "saved_summary_max_abs_csv_difference": 0.0
+  },
+  "sensitivity": {
+    "raw_file": "results/phase4_saturated_sensitivity.jsonl",
+    "rows": 96,
+    "seed_range": [48001, 48006],
+    "geometric_max_abs_anchor_error": 3.3306690738754696e-16,
+    "max_bound_coverage": {"covered": 48, "total": 48},
+    "overall_probe_duration_range_s": [0.246, 0.442],
+    "reported_duration_range_s_approximately": [0.278, 0.394],
+    "duration_report_matches": false,
+    "structural_collapses": 0,
+    "rows_non_target_displacement_gt_0.015": 1,
+    "max_bound_error_driver": {"seed": 48003, "truth": 0.5135370023470183, "upper_bound": 0.5184388907291709, "error": 0.004901888382152664},
+    "groups": [
+      {"condition": "baseline", "rule": "geometric", "n": 6, "mae": 9.251858538542972e-17, "max_abs_error": 1.1102230246251565e-16, "coverage": null, "mean_contact_mae": 0.0010882525312082027, "mean_contacts": 3.3333333333333335, "duration_range_s": [0.3, 0.332]},
+      {"condition": "baseline", "rule": "max", "n": 6, "mae": 0.0008169813970254902, "max_abs_error": 0.004901888382152664, "coverage": 1.0, "mean_contact_mae": 7.093091546216279e-17, "mean_contacts": 3.0, "duration_range_s": [0.318, 0.376]},
+      {"condition": "dt001", "rule": "geometric", "n": 6, "mae": 1.295260195396016e-16, "max_abs_error": 3.3306690738754696e-16, "coverage": null, "mean_contact_mae": 4.7801269115805354e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.299, 0.333]},
+      {"condition": "dt001", "rule": "max", "n": 6, "mae": 0.0008169813970254532, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 6.784696261598178e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.318, 0.377]},
+      {"condition": "dt004", "rule": "geometric", "n": 6, "mae": 7.401486830834377e-17, "max_abs_error": 1.1102230246251565e-16, "coverage": null, "mean_contact_mae": 3.932039877880763e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.304, 0.332]},
+      {"condition": "dt004", "rule": "max", "n": 6, "mae": 0.0008169813970254347, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 4.780126911580535e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.32, 0.376]},
+      {"condition": "solver_cg", "rule": "geometric", "n": 6, "mae": 1.295260195396016e-16, "max_abs_error": 3.3306690738754696e-16, "coverage": null, "mean_contact_mae": 4.9343245535895844e-17, "mean_contacts": 3.0, "duration_range_s": [0.298, 0.328]},
+      {"condition": "solver_cg", "rule": "max", "n": 6, "mae": 0.0008169813970254532, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 4.317533984653386e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.316, 0.374]},
+      {"condition": "solref010", "rule": "geometric", "n": 6, "mae": 9.251858538542972e-17, "max_abs_error": 1.1102230246251565e-16, "coverage": null, "mean_contact_mae": 4.70302809042601e-17, "mean_contacts": 3.3333333333333335, "duration_range_s": [0.31, 0.346]},
+      {"condition": "solref010", "rule": "max", "n": 6, "mae": 0.0008169813970254532, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 6.47630097698008e-17, "mean_contacts": 3.0, "duration_range_s": [0.332, 0.394]},
+      {"condition": "solref040", "rule": "geometric", "n": 6, "mae": 1.295260195396016e-16, "max_abs_error": 3.3306690738754696e-16, "coverage": null, "mean_contact_mae": 4.9343245535895844e-17, "mean_contacts": 3.0, "duration_range_s": [0.292, 0.372]},
+      {"condition": "solref040", "rule": "max", "n": 6, "mae": 0.0008169813970254532, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 6.16790569236198e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.272, 0.41000000000000003], "non_target_displacement_gt_0.015": 1},
+      {"condition": "mass015", "rule": "geometric", "n": 6, "mae": 1.295260195396016e-16, "max_abs_error": 3.3306690738754696e-16, "coverage": null, "mean_contact_mae": 4.2404351634988615e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.246, 0.274]},
+      {"condition": "mass015", "rule": "max", "n": 6, "mae": 0.0008169813970254532, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 5.242719838507683e-17, "mean_contacts": 3.0, "duration_range_s": [0.262, 0.308]},
+      {"condition": "mass025", "rule": "geometric", "n": 6, "mae": 1.295260195396016e-16, "max_abs_error": 3.3306690738754696e-16, "coverage": null, "mean_contact_mae": 4.7801269115805354e-17, "mean_contacts": 3.1666666666666665, "duration_range_s": [0.34600000000000003, 0.392]},
+      {"condition": "mass025", "rule": "max", "n": 6, "mae": 0.0008169813970254902, "max_abs_error": 0.004901888382152553, "coverage": 1.0, "mean_contact_mae": 7.709882115452477e-17, "mean_contacts": 3.0, "duration_range_s": [0.37, 0.442]}
+    ]
+  },
+  "common_state": {
+    "method": {
+      "p_values": "two-sided paired sign-flip Monte Carlo permutation, n_resamples=10000, random_state=0, statistic=mean",
+      "intervals": "percentile paired bootstrap, n_bootstrap=10000, random_state=0",
+      "holm_family_size": 12,
+      "exact_mcnemar": "independent sensitivity check on discordant pairs"
+    },
+    "pilot": {
+      "raw_file": "results/phase4_common_state_extraction.jsonl",
+      "rows": 72,
+      "seeds": 24,
+      "seed_range": [46001, 46024],
+      "duplicate_seed_rule_keys": 0,
+      "state_identical_all": true,
+      "canonical_hash_equal_across_rules_all": true,
+      "unique_canonical_hashes": 24,
+      "actions_identical_all": true,
+      "saved_paired_csv_max_abs_difference": 0.0,
+      "description": [
+        {"rule": "max", "success": 8, "safety_violation": 14, "structural_collapse": 0, "target_lost": 2, "utility": -0.25},
+        {"rule": "geometric", "success": 9, "safety_violation": 7, "structural_collapse": 0, "target_lost": 6, "utility": 0.08333333333333333},
+        {"rule": "min", "success": 13, "safety_violation": 4, "structural_collapse": 0, "target_lost": 0, "utility": 0.375}
+      ],
+      "tests": [
+        {"contrast": "max_minus_geometric", "metric": "success", "mean_difference": -0.041666666666666664, "discordant_plus_minus": [5, 6], "ci_low": -0.2916666666666667, "ci_high": 0.20833333333333334, "p_value": 0.9865013498650135, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_geometric", "metric": "safety_violation", "mean_difference": 0.2916666666666667, "discordant_plus_minus": [9, 2], "ci_low": 0.041666666666666664, "ci_high": 0.5416666666666666, "p_value": 0.0603939606039396, "p_holm": 0.603939606039396, "p_exact_mcnemar": 0.0654296875},
+        {"contrast": "max_minus_geometric", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_geometric", "metric": "target_lost", "mean_difference": -0.16666666666666666, "discordant_plus_minus": [2, 6], "ci_low": -0.375, "ci_high": 0.041666666666666664, "p_value": 0.28177182281771823, "p_holm": 1.0, "p_exact_mcnemar": 0.2890625},
+        {"contrast": "max_minus_min", "metric": "success", "mean_difference": -0.20833333333333334, "discordant_plus_minus": [4, 9], "ci_low": -0.5, "ci_high": 0.08333333333333333, "p_value": 0.2595740425957404, "p_holm": 1.0, "p_exact_mcnemar": 0.266845703125},
+        {"contrast": "max_minus_min", "metric": "safety_violation", "mean_difference": 0.4166666666666667, "discordant_plus_minus": [11, 1], "ci_low": 0.16666666666666666, "ci_high": 0.625, "p_value": 0.0047995200479952005, "p_holm": 0.05759424057594241, "p_exact_mcnemar": 0.00634765625},
+        {"contrast": "max_minus_min", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_min", "metric": "target_lost", "mean_difference": 0.08333333333333333, "discordant_plus_minus": [2, 0], "ci_low": 0.0, "ci_high": 0.20833333333333334, "p_value": 0.503949605039496, "p_holm": 1.0, "p_exact_mcnemar": 0.5},
+        {"contrast": "geometric_minus_min", "metric": "success", "mean_difference": -0.16666666666666666, "discordant_plus_minus": [1, 5], "ci_low": -0.375, "ci_high": 0.0, "p_value": 0.2081791820817918, "p_holm": 1.0, "p_exact_mcnemar": 0.21875},
+        {"contrast": "geometric_minus_min", "metric": "safety_violation", "mean_difference": 0.125, "discordant_plus_minus": [4, 1], "ci_low": -0.041666666666666664, "ci_high": 0.2916666666666667, "p_value": 0.37036296370362964, "p_holm": 1.0, "p_exact_mcnemar": 0.375},
+        {"contrast": "geometric_minus_min", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "geometric_minus_min", "metric": "target_lost", "mean_difference": 0.25, "discordant_plus_minus": [6, 0], "ci_low": 0.08333333333333333, "ci_high": 0.4166666666666667, "p_value": 0.029797020297970205, "p_holm": 0.32776722327767227, "p_exact_mcnemar": 0.03125}
+      ],
+      "reported_max_min_safety_p_0_0063_matches_unadjusted_exact_mcnemar": true,
+      "reported_holm_p_0_076_matches_implemented_test": false
+    },
+    "confirmation": {
+      "raw_file": "results/phase4_common_state_confirmation.jsonl",
+      "rows": 144,
+      "seeds": 48,
+      "seed_range": [47001, 47048],
+      "duplicate_seed_rule_keys": 0,
+      "state_identical_all": true,
+      "canonical_hash_equal_across_rules_all": true,
+      "unique_canonical_hashes": 48,
+      "actions_identical_all": true,
+      "saved_paired_csv_max_abs_difference": 0.0,
+      "description": [
+        {"rule": "max", "success": 12, "safety_violation": 29, "structural_collapse": 0, "target_lost": 7, "utility": -0.3541666666666667},
+        {"rule": "geometric", "success": 17, "safety_violation": 21, "structural_collapse": 0, "target_lost": 7, "utility": -0.08333333333333333},
+        {"rule": "min", "success": 27, "safety_violation": 6, "structural_collapse": 0, "target_lost": 11, "utility": 0.4375}
+      ],
+      "tests": [
+        {"contrast": "max_minus_geometric", "metric": "success", "mean_difference": -0.10416666666666667, "discordant_plus_minus": [9, 14], "ci_low": -0.2916666666666667, "ci_high": 0.08333333333333333, "p_value": 0.39616038396160386, "p_holm": 1.0, "p_exact_mcnemar": 0.4048728942871094},
+        {"contrast": "max_minus_geometric", "metric": "safety_violation", "mean_difference": 0.16666666666666666, "discordant_plus_minus": [16, 8], "ci_low": -0.020833333333333332, "ci_high": 0.35416666666666666, "p_value": 0.1531846815318468, "p_holm": 1.0, "p_exact_mcnemar": 0.15158963203430176},
+        {"contrast": "max_minus_geometric", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_geometric", "metric": "target_lost", "mean_difference": 0.0, "discordant_plus_minus": [6, 6], "ci_low": -0.14583333333333334, "ci_high": 0.14583333333333334, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_min", "metric": "success", "mean_difference": -0.3125, "discordant_plus_minus": [7, 22], "ci_low": -0.5208333333333334, "ci_high": -0.10416666666666667, "p_value": 0.0091990800919908, "p_holm": 0.09199080091990801, "p_exact_mcnemar": 0.008130058646202087},
+        {"contrast": "max_minus_min", "metric": "safety_violation", "mean_difference": 0.4791666666666667, "discordant_plus_minus": [26, 3], "ci_low": 0.2916666666666667, "ci_high": 0.6458333333333334, "p_value": 0.00019998000199980003, "p_holm": 0.0023997600239976003, "p_exact_mcnemar": 1.5236437320709229e-05},
+        {"contrast": "max_minus_min", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "max_minus_min", "metric": "target_lost", "mean_difference": -0.08333333333333333, "discordant_plus_minus": [3, 7], "ci_low": -0.20833333333333334, "ci_high": 0.041666666666666664, "p_value": 0.3461653834616538, "p_holm": 1.0, "p_exact_mcnemar": 0.34375},
+        {"contrast": "geometric_minus_min", "metric": "success", "mean_difference": -0.20833333333333334, "discordant_plus_minus": [7, 17], "ci_low": -0.3958333333333333, "ci_high": -0.020833333333333332, "p_value": 0.06359364063593641, "p_holm": 0.5723427657234277, "p_exact_mcnemar": 0.06391465663909912},
+        {"contrast": "geometric_minus_min", "metric": "safety_violation", "mean_difference": 0.3125, "discordant_plus_minus": [20, 5], "ci_low": 0.125, "ci_high": 0.5, "p_value": 0.0057994200579942, "p_holm": 0.0637936206379362, "p_exact_mcnemar": 0.004077315330505371},
+        {"contrast": "geometric_minus_min", "metric": "structural_collapse", "mean_difference": 0.0, "discordant_plus_minus": [0, 0], "ci_low": 0.0, "ci_high": 0.0, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"contrast": "geometric_minus_min", "metric": "target_lost", "mean_difference": -0.08333333333333333, "discordant_plus_minus": [4, 8], "ci_low": -0.22916666666666666, "ci_high": 0.0625, "p_value": 0.39636036396360363, "p_holm": 1.0, "p_exact_mcnemar": 0.3876953125}
+      ],
+      "reported_counts_and_holm_values_match": true,
+      "exact_mcnemar_12_test_holm_max_min_safety": 0.00018283724784851075
+    },
+    "ci_validity": {
+      "pointwise_not_simultaneous": true,
+      "degenerate_zero_endpoint_intervals_do_not_prove_zero_population_risk": true,
+      "seed_independence_assumed": true
+    }
+  },
+  "e6_decision": {
+    "method": {
+      "p_values": "two-sided paired sign-flip Monte Carlo permutation, n_resamples=10000, random_state=0",
+      "intervals": "percentile paired bootstrap, n_bootstrap=10000, random_state=0",
+      "implemented_holm_family_size": 4,
+      "preregistered_e6_family_present": false,
+      "utility_test_in_implemented_analysis": false
+    },
+    "dev": {
+      "raw_file": "results/phase4_geometric_decision_dev.jsonl",
+      "rows": 72,
+      "seed_range": [49001, 49024],
+      "duplicate_seed_method_keys": 0,
+      "thresholds": [0.62],
+      "max_abs_anchor_error_to_truth": 2.220446049250313e-16,
+      "max_abs_anchor_recompute_difference": 0.0,
+      "minimum_anchor_distance_to_threshold": 0.0074511899387130764,
+      "anchor_oracle_decision_mismatches": 0,
+      "nonabstain_outcome_discordance_anchor_vs_oracle": 10,
+      "description": [
+        {"method": "no_probe", "n": 24, "success": 10, "safety_violation": 11, "structural_collapse": 0, "target_lost": 1, "abstentions": 0, "probe_failures": 0, "missing_anchor": 0, "utility": -0.041666666666666664},
+        {"method": "oracle_abstain", "n": 24, "success": 8, "safety_violation": 9, "structural_collapse": 0, "target_lost": 0, "abstentions": 5, "probe_failures": 0, "missing_anchor": 0, "utility": -0.041666666666666664},
+        {"method": "anchor_abstain", "n": 24, "success": 9, "safety_violation": 5, "structural_collapse": 0, "target_lost": 3, "abstentions": 5, "probe_failures": 0, "missing_anchor": 0, "utility": 0.16666666666666666}
+      ],
+      "tests": [
+        {"baseline": "no_probe", "metric": "success", "mean_difference": -0.041666666666666664, "discordant_plus_minus": [5, 6], "ci_low": -0.3333333333333333, "ci_high": 0.25, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"baseline": "no_probe", "metric": "safety_violation", "mean_difference": -0.25, "discordant_plus_minus": [2, 8], "ci_low": -0.5, "ci_high": 0.0, "p_value": 0.0983901609839016, "p_holm": 0.3935606439356064, "p_exact_mcnemar": 0.109375},
+        {"baseline": "oracle_abstain", "metric": "success", "mean_difference": 0.041666666666666664, "discordant_plus_minus": [5, 4], "ci_low": -0.20833333333333334, "ci_high": 0.2916666666666667, "p_value": 0.9927007299270073, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"baseline": "oracle_abstain", "metric": "safety_violation", "mean_difference": -0.16666666666666666, "discordant_plus_minus": [2, 6], "ci_low": -0.375, "ci_high": 0.041666666666666664, "p_value": 0.26677332266773324, "p_holm": 0.8003199680031997, "p_exact_mcnemar": 0.2890625}
+      ],
+      "auxiliary_anchor_minus_oracle_utility": {"mean_difference": 0.20833333333333334, "p_permutation_10000": 0.47955204479552044, "adjusted": false}
+    },
+    "test": {
+      "raw_file": "results/phase4_geometric_decision_test.jsonl",
+      "rows": 72,
+      "seed_range": [50001, 50024],
+      "duplicate_seed_method_keys": 0,
+      "thresholds": [0.62],
+      "max_abs_anchor_error_to_truth": 3.3306690738754696e-16,
+      "max_abs_anchor_recompute_difference": 0.0,
+      "minimum_anchor_distance_to_threshold": 0.0019887189045225684,
+      "anchor_oracle_decision_mismatches": 0,
+      "nonabstain_outcome_discordance_anchor_vs_oracle": 6,
+      "description": [
+        {"method": "no_probe", "n": 24, "success": 10, "safety_violation": 12, "structural_collapse": 0, "target_lost": 2, "abstentions": 0, "probe_failures": 0, "missing_anchor": 0, "utility": -0.08333333333333333},
+        {"method": "oracle_abstain", "n": 24, "success": 8, "safety_violation": 8, "structural_collapse": 0, "target_lost": 2, "abstentions": 6, "probe_failures": 0, "missing_anchor": 0, "utility": 0.0},
+        {"method": "anchor_abstain", "n": 24, "success": 9, "safety_violation": 4, "structural_collapse": 0, "target_lost": 5, "abstentions": 6, "probe_failures": 0, "missing_anchor": 0, "utility": 0.20833333333333334}
+      ],
+      "tests": [
+        {"baseline": "no_probe", "metric": "success", "mean_difference": -0.041666666666666664, "discordant_plus_minus": [2, 3], "ci_low": -0.20833333333333334, "ci_high": 0.125, "p_value": 0.9831016898310169, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"baseline": "no_probe", "metric": "safety_violation", "mean_difference": -0.3333333333333333, "discordant_plus_minus": [1, 9], "ci_low": -0.5416666666666666, "ci_high": -0.125, "p_value": 0.0235976402359764, "p_holm": 0.0943905609439056, "p_exact_mcnemar": 0.021484375},
+        {"baseline": "oracle_abstain", "metric": "success", "mean_difference": 0.041666666666666664, "discordant_plus_minus": [2, 1], "ci_low": -0.08333333333333333, "ci_high": 0.16666666666666666, "p_value": 1.0, "p_holm": 1.0, "p_exact_mcnemar": 1.0},
+        {"baseline": "oracle_abstain", "metric": "safety_violation", "mean_difference": -0.16666666666666666, "discordant_plus_minus": [1, 5], "ci_low": -0.3333333333333333, "ci_high": 0.0, "p_value": 0.21397860213978603, "p_holm": 0.6419358064193581, "p_exact_mcnemar": 0.21875}
+      ],
+      "auxiliary_anchor_minus_oracle_utility": {"mean_difference": 0.20833333333333334, "p_permutation_10000": 0.3147685231476852, "adjusted": false},
+      "significant_implemented_holm_results": 0
+    },
+    "split_audit": {
+      "seed_overlap": [],
+      "friction_vector_overlap": 0,
+      "test_tuning_code_found": false,
+      "prospective_isolation_proven": false,
+      "preregistration_status": "DRAFT",
+      "test_in_reproduce_phase4_entry_point": false,
+      "threshold_source": "inherited Phase-2 0.62; fixed in Phase-4 script and draft preregistration",
+      "threshold_validated_as_physical_safety_boundary": false
+    }
+  },
+  "friction_cone": {
+    "raw_file": "results/phase4_friction_cone.jsonl",
+    "rows": 9,
+    "stage_rows": 18,
+    "snapshot_identity_mismatches": 0,
+    "saved_summary_max_abs_csv_difference": 0.0,
+    "max_component_exceeds_norm_count": 0,
+    "summary": [
+      {"stage": "incipient", "angle_deg": 0.0, "n": 3, "mean_tangent_norm_ratio": 0.4519127045043758, "mean_max_component_ratio": 0.4259450926762596, "mean_applied_force_n": 0.1146875, "mean_displacement_m": 0.0010160636559026382},
+      {"stage": "incipient", "angle_deg": 45.0, "n": 3, "mean_tangent_norm_ratio": 0.3537846439489705, "mean_max_component_ratio": 0.25904360910506063, "mean_applied_force_n": 0.08968749999999999, "mean_displacement_m": 0.001001131621022505},
+      {"stage": "incipient", "angle_deg": 90.0, "n": 3, "mean_tangent_norm_ratio": 0.5, "mean_max_component_ratio": 0.5, "mean_applied_force_n": 0.11260416666666667, "mean_displacement_m": 0.001006480941867815},
+      {"stage": "developed", "angle_deg": 0.0, "n": 3, "mean_tangent_norm_ratio": 0.5, "mean_max_component_ratio": 0.5, "mean_applied_force_n": 0.14520833333333336, "mean_displacement_m": 0.010247429663574788},
+      {"stage": "developed", "angle_deg": 45.0, "n": 3, "mean_tangent_norm_ratio": 0.4395390816550229, "mean_max_component_ratio": 0.40753479323480873, "mean_applied_force_n": 0.1171875, "mean_displacement_m": 0.010017834324488063},
+      {"stage": "developed", "angle_deg": 90.0, "n": 3, "mean_tangent_norm_ratio": 0.5, "mean_max_component_ratio": 0.5, "mean_applied_force_n": 0.144375, "mean_displacement_m": 0.010038260446451473}
+    ],
+    "interpretation_caveat": "Small-n descriptive check. Developed is the last snapshot at or beyond 10 mm before the 800-step cap, not necessarily first developed slip."
+  },
+  "seed_and_leakage_audit": {
+    "audited_seed_sets": {
+      "phase4_saturated_jenga.jsonl": [44001, 44024, 24],
+      "phase4_saturated_sensitivity.jsonl": [48001, 48006, 6],
+      "phase4_common_state_extraction.jsonl": [46001, 46024, 24],
+      "phase4_common_state_confirmation.jsonl": [47001, 47048, 48],
+      "phase4_geometric_decision_dev.jsonl": [49001, 49024, 24],
+      "phase4_geometric_decision_test.jsonl": [50001, 50024, 24]
+    },
+    "historical_root_jsonl_overlaps": {},
+    "same_seed_across_rules": "intentional paired design",
+    "target_friction_identical_across_rules_in_paired_datasets": true,
+    "actual_leakage_found": false,
+    "test_tuning_code_found": false,
+    "prospective_isolation_proven": false
+  },
+  "state_identity_audit": {
+    "qpos_qvel_hashes_equal_across_rules_all": true,
+    "actions_identical_all": true,
+    "raw_arrays_saved": false,
+    "qacc_or_warmstart_hashed_or_restored": false,
+    "environment_reused_across_rules": true,
+    "rule_order": ["max", "geometric", "min"],
+    "claim_supported": "identical restored qpos/qvel and action, not complete simulator-state identity"
+  },
+  "findings": [
+    {"severity": "major", "id": "F1", "title": "Graph zero-mismatch claim has restricted scope", "evidence": "24 disconnected graphs are theoretically identifiable with node-0 anchor but raw anchored flag is false", "impact": "Full per-component anchored theorem not validated by enumeration"},
+    {"severity": "major", "id": "F2", "title": "Max upper bound has a raw-data counterexample", "evidence": "max seed 44007 neighbor 52 ratio 0.5535471874048041 < truth 0.6071938971201127 despite slip 0.1168 m/s", "impact": "Saturation detector does not guarantee bound; report empirical 23/24"},
+    {"severity": "major", "id": "F3", "title": "E6 confirmatory documentation incomplete", "evidence": "Preregistration DRAFT; E6 family/utility not specified; test and E7 omitted from reproduce_phase4.py", "impact": "No clean confirmatory E6 claim or one-command full reproduction"},
+    {"severity": "medium", "id": "F4", "title": "Results report numerical/status discrepancies", "evidence": "Pilot p/Holm and sensitivity duration range wrong; test status stale", "impact": "Correct before publication; 48-seed headline numbers unaffected"},
+    {"severity": "medium", "id": "F5", "title": "E6 utility untested", "evidence": "Implemented paired analysis covers only success and safety", "impact": "Utility improvement is descriptive"},
+    {"severity": "medium", "id": "F6", "title": "State identity narrower than claimed", "evidence": "Only qpos/qvel hashed/restored; qacc/warm-start not restored; same env reused", "impact": "Order/solver-state effects not excluded"},
+    {"severity": "medium", "id": "F7", "title": "Bootstrap CIs pointwise and degenerate endpoints misleading", "evidence": "No simultaneous adjustment; all-zero structural collapse yields [0,0]", "impact": "Do not infer zero population risk"},
+    {"severity": "low", "id": "F8", "title": "Mass sensitivity not mass-only", "evidence": "Mass changes canonical settlement as well as probe", "impact": "Avoid causal mass decomposition"},
+    {"severity": "low", "id": "F9", "title": "Raw truth fields are a future leakage hazard", "evidence": "Contact/result files include truth and oracle fields", "impact": "Current audited calculations use them appropriately; future consumers must not leak them"},
+    {"severity": "low", "id": "F10", "title": "Friction-cone evidence descriptive", "evidence": "n=3 per cell; developed snapshot not first crossing", "impact": "No strong inferential cone claim"}
+  ],
+  "report_discrepancies": [
+    {"path": "docs/phase4/results_report.md", "line": 56, "reported": "pilot max-min safety raw p=0.0063, Holm p=0.076", "recomputed_implemented": {"p_value": 0.0047995200479952005, "p_holm": 0.05759424057594241}, "recomputed_exact_mcnemar": {"p_value": 0.00634765625, "p_holm_12": 0.076171875}},
+    {"path": "docs/phase4/results_report.md", "line": 36, "reported": "probe duration approximately 0.278-0.394 s", "recomputed": [0.246, 0.442]},
+    {"path": "docs/phase4/results_report.md", "line": 3, "reported": "E6 independent test still running", "recomputed": "results/phase4_geometric_decision_test.jsonl exists with 72 complete rows"},
+    {"path": "docs/phase4/paper_draft.md", "line": 45, "reported": "1093 graphs zero mismatches", "recomputed": "zero mismatches only for connected/no-anchor classification; 24 per-component anchored false negatives"},
+    {"path": "docs/phase4/paper_draft.md", "line": 53, "reported": "saturated max upper bounds covered 23/24", "recomputed": "count matches, but one retained contact violates theoretical max ratio; not a guaranteed bound"}
+  ]
+}
