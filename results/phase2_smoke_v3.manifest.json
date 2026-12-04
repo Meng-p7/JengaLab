@@ -1,0 +1,29 @@
+{
+  "created_at_utc": "2026-12-04T13:19:27.454419+00:00",
+  "code_version": "04fe6e2ea80384f75621d4d4501e4a70e71f484c",
+  "benchmark_version": "2.0.0-draft",
+  "formal_test": false,
+  "split": "dev",
+  "scenario_count": 1,
+  "episode_count": 3,
+  "success_count": 1,
+  "collapse_count": 0,
+  "arguments": {
+    "split": "dev",
+    "count": 1,
+    "replicate": 0,
+    "workers": 1,
+    "algorithms": [
+      "no_probe_static",
+      "active_probe_static",
+      "active_probe_control"
+    ],
+    "output": "results\\phase2_smoke_v3.jsonl",
+    "max_actions": 4,
+    "max_extract_seconds": 8.0,
+    "safety_displacement": 0.015,
+    "probe_target_displacement": 0.01,
+    "benchmark_version": "2.0.0-draft",
+    "formal_test": false
+  }
+}

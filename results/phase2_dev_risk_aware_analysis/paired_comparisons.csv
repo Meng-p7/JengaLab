@@ -1,0 +1,13 @@
+algorithm,baseline,metric,n_pairs,baseline_mean,candidate_mean,mean_difference,ci_low,ci_high,test,p_value,p_value_type,alpha,p_holm,status
+active_probe_risk_aware,no_probe_static,success,12,0.3333333333333333,0.3333333333333333,0.0,-0.3333333333333333,0.3333333333333333,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+active_probe_risk_aware,no_probe_static,safety_violation,12,0.3333333333333333,0.16666666666666666,-0.16666666666666666,-0.5833333333333334,0.25,paired_permutation,0.6875,exact_sign_flip,0.05,1.0,no_signal
+active_probe_risk_aware,no_probe_static,structural_collapse,12,0.0,0.0,0.0,0.0,0.0,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+active_probe_risk_aware,no_probe_static,wall_time,12,24.789716458331288,16.567154608332203,-8.222561849999087,-18.667012100205344,1.7210133056246646,wilcoxon_signed_rank,0.2333984375,wilcoxon,0.05,1.0,no_signal
+active_probe_static,no_probe_static,success,12,0.3333333333333333,0.3333333333333333,0.0,-0.3333333333333333,0.3333333333333333,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+active_probe_static,no_probe_static,safety_violation,12,0.3333333333333333,0.5833333333333334,0.25,0.0,0.5,paired_permutation,0.25,exact_sign_flip,0.05,1.0,no_signal
+active_probe_static,no_probe_static,structural_collapse,12,0.0,0.0,0.0,0.0,0.0,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+active_probe_static,no_probe_static,wall_time,12,24.789716458331288,19.91557711666489,-4.874139341666402,-16.04356586187878,4.9367799422837075,wilcoxon_signed_rank,0.791015625,wilcoxon,0.05,1.0,no_signal
+oracle_risk_aware,no_probe_static,success,12,0.3333333333333333,0.25,-0.08333333333333333,-0.5,0.3333333333333333,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+oracle_risk_aware,no_probe_static,safety_violation,12,0.3333333333333333,0.16666666666666666,-0.16666666666666666,-0.5,0.16666666666666666,paired_permutation,0.625,exact_sign_flip,0.05,1.0,no_signal
+oracle_risk_aware,no_probe_static,structural_collapse,12,0.0,0.0,0.0,0.0,0.0,paired_permutation,1.0,exact_sign_flip,0.05,1.0,no_signal
+oracle_risk_aware,no_probe_static,wall_time,12,24.789716458331288,18.591500291666307,-6.198216166664982,-15.590027713335681,3.152363365621688,wilcoxon_signed_rank,0.33935546875,wilcoxon,0.05,1.0,no_signal

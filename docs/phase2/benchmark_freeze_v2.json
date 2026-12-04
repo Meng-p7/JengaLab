@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "benchmark_name": "JengaBench-Phase2",
+  "benchmark_version": "2.0.0",
+  "status": "frozen",
+  "created_at_utc": "2026-12-04T13:45:21.362332+00:00",
+  "code_version_at_freeze": "04fe6e2ea80384f75621d4d4501e4a70e71f484c",
+  "test_scenarios": {
+    "split": "test",
+    "count": 24,
+    "master_seed": "0x4a454e474150484153453354",
+    "scenario_list_sha256": "3f575bd21fcd9c392c2cec9f7480754b60cdfd73c945ebd692c0fced351fdf73"
+  },
+  "ood_scenarios": {
+    "split": "ood",
+    "count": 12,
+    "master_seed": "0x4a454e474150484153454f4f44",
+    "scenario_list_sha256": "a6ba01d15bc726c2022e28bfae1fdc133209d1e4132c0dc847197c1db5cee0d7"
+  },
+  "artifacts": {
+    "docs/phase2/preregistration_v2.md": "f881950c9aed4a848d7d11a2af04e31c2949a0d28caa1bb0bfb9aeb3ec97320f",
+    "docs/phase2/related_work.md": "759d68d5a3737a04ab7ac2854795d5365928e5c2e2b079f1598f100ecc2c7557",
+    "docs/phase2/phase1_audit.md": "e787e25ac44d091b96219f153bfa9bea2d6faa4ae721eca243507742f917f862",
+    "configs/phase2_benchmark_v2.yaml": "c075a7a768dd9caea7e90a865f615a9a1136256272be14f974a8e68f87efc1be",
+    "configs/phase2_default.yaml": "b7dcde51615df8ccb2dc58eda13b615a60a9cf2a4ea4f11feeabda75ea80492e",
+    "jengalab/phase2/__init__.py": "eafff8a1f6d4aa7b3fa082a237d9e9ef3074a4f55eaeed5b5e8edd7adebd4c1e",
+    "jengalab/phase2/actions.py": "9b914501048063f310ae8bd3e05008fa4bf1c5fa73bd61cb845138d25cd899c1",
+    "jengalab/phase2/observations.py": "9eb38523ab1c5f2a2c528e3e8684860b1d9cfd02a1d65de623f5f0896761235f",
+    "jengalab/phase2/environment.py": "5ad31f4cd2e907c71df29ce5b445876601fffa53af71e700ada96e68f19226fb",
+    "jengalab/phase2/policies.py": "9255cbdda3ee74153f07615f12de18771b83af71d78b25e29bc62542e5547cd5",
+    "jengalab/phase2/benchmark.py": "7cb3673df513aadc7bd7bf4b910250fe3a32b25e5424e9c1a79e54c6aec5da07",
+    "jengalab/phase2/analysis.py": "e637873cbbbd140087ca97f7a7e9f0301d460f7c32bdd3cf90ef29f7671207d9",
+    "scripts/run_phase2.py": "6697f65e7645cc69288821ea95d19e7eb85e3c69670439869b7e031c1452d85f",
+    "scripts/analyze_phase2.py": "350b8af01110ee4417671b9e4efc3257d4dba4dea234d2d874a117fd40b679d2",
+    "scripts/phase2_microprobe_feasibility.py": "d0888f4491b2a235547849ca67edd4a778c127c37d621f681b6ea624c1b51b5c",
+    "requirements.txt": "00e9b9b77ddf2f9d029d12deed2247dcacea0590cb6d06f8adc4230289535d18",
+    "requirements-lock.txt": "8b88d0d3fbd27918b1cbaf3de371354c568b4f4fa0a0901f7d643493eb5189ed",
+    "tests/test_phase2_environment.py": "832775be43a7bb19c642cc32a3430aee3af2754ef18708d5f8501fd37b569964",
+    "tests/test_phase2_policies.py": "9cc3faf9e8dfacbacdbf7603b760979c8091f24a77467c44bb2af37e6ccaf3cd",
+    "tests/test_phase2_benchmark.py": "881aeee102ef1a5d08c84e7e20e3f0b0712c564a698170304cf599f63ac045d6",
+    "tests/test_phase2_analysis.py": "6fe1ca87fd03edc7e73cc4c4d3cd271528f9099b07f6925065c034d885d7042d"
+  },
+  "rules": {
+    "formal_test_once": true,
+    "no_post_test_rule_changes": true,
+    "test_and_ood_not_used_for_policy_selection": true,
+    "changes_require_new_version_and_full_rerun": true
+  }
+}

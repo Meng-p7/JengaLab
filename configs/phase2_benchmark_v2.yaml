@@ -1,0 +1,69 @@
+benchmark:
+  name: JengaBench-Phase2
+  version: 2.0.0
+  status: frozen
+  task: irreversible_risk_constrained_active_contact_identification
+  formal_test_enabled: true
+
+splits:
+  train:
+    master_seed: 0x4A454E474150484153453252
+    count: 300
+  dev:
+    master_seed: 0x4A454E474150484153453344
+    count: 120
+  test:
+    master_seed: 0x4A454E474150484153453354
+    count: 24
+  ood:
+    master_seed: 0x4A454E474150484153454F4F44
+    count: 12
+
+probe:
+  peak_force_n: 0.22
+  duration_s: 0.45
+  max_target_displacement_m: 0.010
+  max_non_target_displacement_m: 0.015
+  settle_s: 0.20
+
+extraction:
+  max_seconds: 8.0
+  safety_displacement_m: 0.015
+  clearance_factor: 1.1
+  target_speed_mps: 0.02
+  lift_fraction: 0.35
+  max_force_n: 3.0
+
+risk_aware:
+  posterior_mean_threshold: 0.62
+  action: abort
+
+main_algorithms:
+  - no_probe_static
+  - random_probe_static
+  - active_probe_static
+  - active_probe_risk_aware
+
+diagnostic_algorithms:
+  - oracle_risk_aware
+
+metrics:
+  confirmatory_family:
+    - active_probe_risk_aware_vs_no_probe_static:structural_collapse
+    - active_probe_risk_aware_vs_random_probe_static:success
+  secondary:
+    - success
+    - safety_violation
+    - structural_collapse
+    - risk_adjusted_utility
+    - target_lost
+    - stuck
+    - probe_count
+    - wall_time
+    - posterior_calibration
+
+freeze_policy:
+  formal_test_once: true
+  no_post_test_rule_changes: true
+  test_not_used_for_policy_selection: true
+  changes_require_new_version_and_full_rerun: true
