@@ -1,0 +1,31 @@
+{
+  "created_at_utc": "2026-12-04T13:49:29.318386+00:00",
+  "code_version": "db508564e6cd7f34a3e7bdbd9bd41748709043e4",
+  "benchmark_version": "2.0.0",
+  "formal_test": false,
+  "split": "ood",
+  "scenario_count": 12,
+  "episode_count": 60,
+  "success_count": 20,
+  "collapse_count": 0,
+  "arguments": {
+    "split": "ood",
+    "count": 12,
+    "replicate": 0,
+    "workers": 4,
+    "algorithms": [
+      "no_probe_static",
+      "random_probe_static",
+      "active_probe_static",
+      "active_probe_risk_aware",
+      "oracle_risk_aware"
+    ],
+    "output": "results\\phase2_ood_v2.jsonl",
+    "max_actions": 4,
+    "max_extract_seconds": 8.0,
+    "safety_displacement": 0.015,
+    "probe_target_displacement": 0.01,
+    "benchmark_version": "2.0.0",
+    "formal_test": false
+  }
+}

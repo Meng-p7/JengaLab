@@ -114,6 +114,19 @@ python -m venv .venv
   --baseline static_com --metric success --metric non_target_max_displacement
 ```
 
+## 第二阶段：不可逆风险约束下的主动接触辨识
+
+第二阶段没有继续微调 COM 启发式，而是研究“探测本身可能摧毁塔”时的主动辨识问题。主要成果：
+
+- 审计并量化 v1 的真实质量泄漏和完整 env/model 访问风险。
+- 建立无泄漏 v2：策略只接收不可变 Observation，物理/扰动/策略随机流域分离。
+- 实现受限力斜坡探测、摩擦后验、风险归一化信息增益、主动弃权和 Oracle 诊断。
+- dev/OOD 中风险感知版本曾显示收益；冻结独立 test 拒绝主假设。
+- 正式 test：主动风险感知 4/24 成功、9 次安全违规、效用 -0.208；零探测 10/24、9 次、0.042；Oracle 0.250。
+- 核心科学结论：全局摩擦后验校准良好，但不能直接迁移到未探测目标块；目标级接触异质性和结构风险必须联合建模。
+
+复现入口见 [第二阶段 README](docs/phase2/README.md)，论文工作稿见 [paper_draft.md](docs/phase2/paper_draft.md)，正式报告见 [formal_test_report.md](docs/phase2/formal_test_report.md)。
+
 ## 当前进展
 
 - [x] 克隆并核对现有 Private 仓库，保持 `main` 与远程同步。
@@ -125,6 +138,8 @@ python -m venv .venv
 - [x] 建立英文论文工作稿、中文摘要、研究日志和模型假设文档。
 - [x] 新 dev seeds 确认实验与 Benchmark v1.0.0 正式冻结。
 - [x] 独立 test 一次运行、配对统计与图表分析。
-- [x] 英文论文工作稿、中文摘要、正式 test 报告与复现文档定稿。
+- [x] v1.0.0 独立 test、论文工作稿与复现文档。
+- [x] 第二阶段文献深读、v1 科学审计、无泄漏 v2.0.0 冻结。
+- [x] 第二阶段 dev/OOD/正式 test、负结果机制分析和英文论文工作稿。
 
-当前 Benchmark 为 `1.0.0` 冻结版；独立 test 已执行一次。结果限于 MuJoCo 仿真和小样本，不得外推为真机安全保证或公开排名。
+当前保留 v1.0.0 与 v2.0.0 两套冻结结果。第二阶段正式 test 已执行一次，主假设被拒绝；结果限于 MuJoCo 仿真，不得外推为真机安全保证或公开排名。
