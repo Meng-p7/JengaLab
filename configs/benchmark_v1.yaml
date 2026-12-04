@@ -1,0 +1,59 @@
+benchmark:
+  name: JengaBench
+  version: 1.0.0-draft
+  status: draft
+  formal_test_enabled: false
+  task: single_block_extraction
+  block_count: 54
+  layer_count: 18
+  blocks_per_layer: 3
+
+splits:
+  train:
+    start_seed: 0
+    count: 300
+  dev:
+    start_seed: 10000
+    count: 120
+  test:
+    start_seed: 20000
+    count: 120
+
+difficulty_profiles:
+  nominal:
+    perturbation: 0.0
+    friction: 0.5
+    mass_jitter: 0.0
+    friction_std: 0.0
+  uncertain:
+    perturbation: 0.001
+    friction: 0.5
+    mass_jitter: 0.10
+    friction_std: 0.05
+  perturbed:
+    perturbation: 0.003
+    friction: 0.5
+    mass_jitter: 0.15
+    friction_std: 0.10
+
+episode:
+  max_seconds: 8.0
+  settle_seconds: 1.0
+  post_settle_seconds: 0.5
+  clearance_factor: 1.1
+  collapse_displacement: 0.025
+  collapse_height_loss: 0.02
+  collapse_tilt_deg: 45.0
+  timestep: 0.002
+  solver_iterations: 100
+
+algorithms:
+  - random
+  - static_com
+  - robust_com
+  - support_aware
+
+freeze_policy:
+  formal_tests_require_frozen_version: true
+  forbid_post_test_rule_changes: true
+  test_split_must_not_be_used_for_policy_tuning: true

@@ -1,0 +1,36 @@
+# PROVISIONAL defaults: wooden Jenga geometry is conventional, but mass,
+# friction, contact stiffness, and solver settings require literature calibration.
+physics:
+  timestep_s: 0.001
+  gravity_mps2: [0.0, 0.0, -9.81]
+  integrator: Euler
+  solver: Newton
+  solver_iterations: 100
+  solver_tolerance: 1.0e-10
+  contact:
+    condim: 3
+    friction: 0.55
+    torsion_friction: 0.005
+    rolling_friction: 0.0001
+    solref: [0.02, 1.0]
+    solimp: [0.9, 0.95, 0.001, 0.5, 2.0]
+    margin_m: 0.0
+    gap_m: 0.0
+blocks:
+  dimensions_m: [0.075, 0.025, 0.015]
+  mass_kg: 0.020
+  layers: 18
+  blocks_per_layer: 3
+  layer_gap_m: 0.0001
+  in_layer_gap_m: 0.0002
+initial_state:
+  position_perturbation_m: 0.0
+  rotation_perturbation_rad: 0.0
+randomization:
+  mass_relative_std: 0.0
+  friction_std: 0.0
+  friction_min: 0.05
+  friction_max: 1.5
+table:
+  size_m: [2.0, 2.0, 0.1]
+  visual_size_m: [1.0, 1.0, 0.04]

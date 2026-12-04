@@ -1,0 +1,354 @@
+{
+  "schema_version": 1,
+  "environment": {
+    "python": "3.13.14",
+    "mujoco": "4.1.0",
+    "numpy": "2.5.5",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "device": "CPU"
+  },
+  "seed": 20261204,
+  "elapsed_time_s": 37.338797400007024,
+  "config": {
+    "physics": {
+      "timestep_s": 0.001,
+      "gravity_mps2": [
+        0.0,
+        0.0,
+        -9.81
+      ],
+      "integrator": "Euler",
+      "solver": "Newton",
+      "solver_iterations": 100,
+      "solver_tolerance": 1e-10,
+      "contact": {
+        "condim": 3,
+        "friction": 0.55,
+        "torsion_friction": 0.005,
+        "rolling_friction": 0.0001,
+        "solref": [
+          0.02,
+          1.0
+        ],
+        "solimp": [
+          0.9,
+          0.95,
+          0.001,
+          0.5,
+          2.0
+        ],
+        "margin_m": 0.0,
+        "gap_m": 0.0
+      }
+    },
+    "blocks": {
+      "dimensions_m": [
+        0.075,
+        0.025,
+        0.015
+      ],
+      "mass_kg": 0.02,
+      "layers": 18,
+      "blocks_per_layer": 3,
+      "layer_gap_m": 0.0001,
+      "in_layer_gap_m": 0.0002
+    },
+    "initial_state": {
+      "position_perturbation_m": 0.0,
+      "rotation_perturbation_rad": 0.0
+    },
+    "randomization": {
+      "mass_relative_std": 0.0,
+      "friction_std": 0.0,
+      "friction_min": 0.05,
+      "friction_max": 1.5
+    },
+    "table": {
+      "size_m": [
+        2.0,
+        2.0,
+        0.1
+      ],
+      "visual_size_m": [
+        1.0,
+        1.0,
+        0.04
+      ]
+    }
+  },
+  "defaults_status": "PROVISIONAL pending literature calibration",
+  "measured_values": {
+    "static_stack": {
+      "duration_s": 2.5,
+      "elapsed_time_s": 1.3005322999961209,
+      "metrics": {
+        "time_s": 2.4999999999998357,
+        "com": [
+          6.304434854823118e-17,
+          1.272187470464373e-17,
+          0.13329991319313245
+        ],
+        "total_mass_kg": 1.08,
+        "support_polygon": [
+          [
+            -0.037700066842,
+            -0.0375
+          ],
+          [
+            -0.0375,
+            -0.03770384497
+          ],
+          [
+            0.0375,
+            -0.03770384497
+          ],
+          [
+            0.037700066842,
+            -0.0375
+          ],
+          [
+            0.037700066842,
+            0.0375
+          ],
+          [
+            0.0375,
+            0.03770384497
+          ],
+          [
+            -0.0375,
+            0.03770384497
+          ],
+          [
+            -0.037700066842,
+            0.0375
+          ]
+        ],
+        "support_area_m2": 0.0056856683370388105,
+        "com_inside_support": true,
+        "support_margin_m": 0.03770006684199994,
+        "max_tilt_rad": 7.282947375120114e-05,
+        "max_tilt_deg": 0.0041728214701026375,
+        "fallen_count": 0,
+        "fallen_block_ids": [],
+        "tower_height_m": 0.2675447083937911,
+        "active_contacts": 624,
+        "finite": true
+      },
+      "collapse_metrics": {
+        "fallen_count": 0,
+        "fallen_fraction": 0.0,
+        "fallen_block_ids": [],
+        "max_vertical_drop_m": 0.004155408334501509,
+        "com_horizontal_displacement_m": 6.431513025619643e-17,
+        "support_area_m2": 0.0056856683370388105,
+        "com_inside_support": true,
+        "max_tilt_deg": 0.0041728214701026375,
+        "collapse_proxy": false
+      },
+      "contact_summary": {
+        "active_contacts": 624,
+        "block_contacts": 624,
+        "contacting_blocks": 54
+      },
+      "pass": true
+    },
+    "extraction": {
+      "block_id": 53,
+      "force_n": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "torque_nm": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "duration_s": 0.25,
+      "elapsed_time_s": 0.3749796000192873,
+      "displacement_m": 0.18071261541759265,
+      "final_linear_speed_mps": 1.980928837989408,
+      "final_applied_force_n": [
+        0.0,
+        0.2,
+        0.0
+      ],
+      "metrics": {
+        "time_s": 0.45000000000000034,
+        "com": [
+          -6.16836798836943e-05,
+          0.004722126754838583,
+          0.13238007826019496
+        ],
+        "total_mass_kg": 1.08,
+        "support_polygon": [
+          [
+            -0.037780855503,
+            0.037600305207
+          ],
+          [
+            -0.037605658884,
+            -0.037399220247
+          ],
+          [
+            -0.037449424786,
+            -0.03764626003
+          ],
+          [
+            0.03755054522,
+            -0.037579433311
+          ],
+          [
+            0.037794165761,
+            -0.037230470924
+          ],
+          [
+            0.037618977491,
+            0.037769050682
+          ],
+          [
+            0.037459829669,
+            0.037822106108
+          ],
+          [
+            -0.037540140945,
+            0.037755950435
+          ]
+        ],
+        "support_area_m2": 0.005685227647745827,
+        "com_inside_support": true,
+        "support_margin_m": 0.033066869663323194,
+        "max_tilt_rad": 0.6242565403511884,
+        "max_tilt_deg": 35.76726509556127,
+        "fallen_count": 1,
+        "fallen_block_ids": [
+          53
+        ],
+        "tower_height_m": 0.26799480019131255,
+        "active_contacts": 609,
+        "finite": true
+      },
+      "pass": true
+    },
+    "sliding_friction": {
+      "below_nominal_static_threshold": {
+        "block_id": 53,
+        "force_n": 0.08,
+        "duration_s": 0.25,
+        "frictionless": false,
+        "elapsed_time_s": 0.4045003000064753,
+        "displacement_m": 0.004294542077894226,
+        "final_linear_speed_mps": 0.018520180499461518,
+        "active_contacts": 624,
+        "finite": true
+      },
+      "above_nominal_static_threshold": {
+        "block_id": 53,
+        "force_n": 0.25,
+        "duration_s": 0.25,
+        "frictionless": false,
+        "elapsed_time_s": 0.4807268000149634,
+        "displacement_m": 0.28082863537971187,
+        "final_linear_speed_mps": 2.7946652133223124,
+        "active_contacts": 606,
+        "finite": true
+      },
+      "frictionless_reference": {
+        "block_id": 53,
+        "force_n": 0.25,
+        "duration_s": 0.25,
+        "frictionless": true,
+        "elapsed_time_s": 0.73152050000499,
+        "displacement_m": 0.4075594531500033,
+        "final_linear_speed_mps": 3.4862507930315423,
+        "active_contacts": 612,
+        "finite": true
+      },
+      "high_to_low_displacement_ratio": 65.39198598734248,
+      "friction_displacement_reduction_fraction": 0.31095050498963117,
+      "nominal_static_threshold_n": 0.10791000000000002,
+      "pass": true
+    },
+    "determinism": {
+      "seed": 20261204,
+      "elapsed_time_s": 0.20732429999043234,
+      "reset_max_abs_qpos_difference": 0.0,
+      "rollout_max_abs_qpos_difference": 0.0,
+      "pass": true
+    },
+    "timestep_solver_sensitivity": [
+      {
+        "name": "newton_dt_0.001",
+        "timestep_s": 0.001,
+        "solver": "Newton",
+        "elapsed_time_s": 0.758625700022094,
+        "block_displacement_m": 0.10216507212304506,
+        "fallen_count": 1,
+        "max_tilt_deg": 116.74727974152609,
+        "active_contacts": 614,
+        "finite": true
+      },
+      {
+        "name": "newton_dt_0.002",
+        "timestep_s": 0.002,
+        "solver": "Newton",
+        "elapsed_time_s": 0.346765200025402,
+        "block_displacement_m": 0.10149272440133786,
+        "fallen_count": 1,
+        "max_tilt_deg": 176.16753907671657,
+        "active_contacts": 616,
+        "finite": true
+      },
+      {
+        "name": "newton_dt_0.004",
+        "timestep_s": 0.004,
+        "solver": "Newton",
+        "elapsed_time_s": 0.18726320000132546,
+        "block_displacement_m": 0.09921474365617441,
+        "fallen_count": 1,
+        "max_tilt_deg": 90.72688575079736,
+        "active_contacts": 615,
+        "finite": true
+      },
+      {
+        "name": "cg_dt_0.001",
+        "timestep_s": 0.001,
+        "solver": "CG",
+        "elapsed_time_s": 2.4185785000154283,
+        "block_displacement_m": 0.10246488931356747,
+        "fallen_count": 1,
+        "max_tilt_deg": 0.5960796689753973,
+        "active_contacts": 616,
+        "finite": true
+      },
+      {
+        "name": "pgs_dt_0.001",
+        "timestep_s": 0.001,
+        "solver": "PGS",
+        "elapsed_time_s": 30.069974099984393,
+        "block_displacement_m": 0.10222853983690974,
+        "fallen_count": 1,
+        "max_tilt_deg": 84.24289977863255,
+        "active_contacts": 614,
+        "finite": true
+      }
+    ]
+  },
+  "checks": {
+    "static_stack": true,
+    "extraction": true,
+    "sliding_friction": true,
+    "deterministic_reset": true,
+    "sensitivity_finite_states": true
+  },
+  "all_passed": true,
+  "limitations": [
+    "Mass, friction, contact, and solver defaults are provisional and not calibrated to physical Jenga blocks.",
+    "The support polygon is a proxy formed from near-table block footprints, not a contact-force or quasistatic feasibility analysis.",
+    "The sliding-friction experiment uses the top block and a horizontal force; it is not a material tribology measurement.",
+    "Timestep/solver cases are a local sensitivity check, not a convergence proof or cross-platform bitwise determinism guarantee.",
+    "Extraction is a sustained world-frame wrench on one block, not a learned or real-robot extraction policy.",
+    "Static validation covers 2.5 seconds and does not establish long-term stability, fatigue, or damage behavior.",
+    "Results are from MuJoCo rigid-body contact simulation only; no real-world force/trajectory data were used."
+  ]
+}

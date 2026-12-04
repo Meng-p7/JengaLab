@@ -1,0 +1,4 @@
+algorithm,difficulty,failure_reason,count,n_failures,fraction_of_failures
+support_aware,nominal,safety_abort,2,2,1.0
+support_aware,perturbed,safety_abort,2,2,1.0
+support_aware,uncertain,safety_abort,2,2,1.0
