@@ -1,0 +1,12 @@
+{"rule":"max","method":"pairwise_max","metric":"abs_error","mean_difference":-0.050315267,"ci_low":-0.1049048838,"ci_high":0.0026670164,"p_value":0.0829917008}
+{"rule":"max","method":"pairwise_max","metric":"covered","mean_difference":0.4166666667,"ci_low":0.2083333333,"ci_high":0.625,"p_value":0.0063476562}
+{"rule":"max","method":"pairwise_max","metric":"log_score","mean_difference":3.7016570425,"ci_low":-0.1253680143,"ci_high":7.692182302,"p_value":0.0857914209}
+{"rule":"max","method":"pairwise_max","metric":"risk_correct","mean_difference":0.1666666667,"ci_low":-0.1666666667,"ci_high":0.4583333333,"p_value":0.454498291}
+{"rule":"geometric","method":"pairwise_geometric","metric":"abs_error","mean_difference":-0.0049896804,"ci_low":-0.0338366756,"ci_high":0.0255781256,"p_value":0.7489251075}
+{"rule":"geometric","method":"pairwise_geometric","metric":"covered","mean_difference":0.3333333333,"ci_low":0.1666666667,"ci_high":0.5416666667,"p_value":0.0078125}
+{"rule":"geometric","method":"pairwise_geometric","metric":"log_score","mean_difference":0.0520696741,"ci_low":-0.5896966635,"ci_high":0.752962943,"p_value":0.8949105089}
+{"rule":"geometric","method":"pairwise_geometric","metric":"risk_correct","mean_difference":-0.0416666667,"ci_low":-0.25,"ci_high":0.1666666667,"p_value":1.0}
+{"rule":"min","method":"pairwise_min","metric":"abs_error","mean_difference":0.0219174889,"ci_low":0.0033345969,"ci_high":0.0398834871,"p_value":0.0241975802}
+{"rule":"min","method":"pairwise_min","metric":"covered","mean_difference":0.0833333333,"ci_low":0.0,"ci_high":0.2083333333,"p_value":0.5}
+{"rule":"min","method":"pairwise_min","metric":"log_score","mean_difference":0.2805604987,"ci_low":-0.3537783386,"ci_high":1.34216105,"p_value":0.9535046495}
+{"rule":"min","method":"pairwise_min","metric":"risk_correct","mean_difference":-0.125,"ci_low":-0.2916666667,"ci_high":0.0416666667,"p_value":0.375}

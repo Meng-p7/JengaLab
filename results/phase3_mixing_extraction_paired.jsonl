@@ -1,0 +1,9 @@
+{"contrast":"max_minus_geometric","metric":"success","mean_difference":-0.25,"ci_low":-0.5,"ci_high":0.0,"p_value":0.1459960938,"p_holm":0.583984375}
+{"contrast":"max_minus_geometric","metric":"safety_violation","mean_difference":0.2916666667,"ci_low":0.0833333333,"ci_high":0.5,"p_value":0.0390625,"p_holm":0.234375}
+{"contrast":"max_minus_geometric","metric":"target_lost","mean_difference":-0.0416666667,"ci_low":-0.1666666667,"ci_high":0.0833333333,"p_value":1.0,"p_holm":1.0}
+{"contrast":"max_minus_min","metric":"success","mean_difference":-0.5,"ci_low":-0.75,"ci_high":-0.25,"p_value":0.0041809082,"p_holm":0.0334472656}
+{"contrast":"max_minus_min","metric":"safety_violation","mean_difference":0.625,"ci_low":0.375,"ci_high":0.8333333333,"p_value":0.0002746582,"p_holm":0.0024719238}
+{"contrast":"max_minus_min","metric":"target_lost","mean_difference":-0.0833333333,"ci_low":-0.25,"ci_high":0.0833333333,"p_value":0.625,"p_holm":1.0}
+{"contrast":"geometric_minus_min","metric":"success","mean_difference":-0.25,"ci_low":-0.5,"ci_high":0.0,"p_value":0.109375,"p_holm":0.546875}
+{"contrast":"geometric_minus_min","metric":"safety_violation","mean_difference":0.3333333333,"ci_low":0.125,"ci_high":0.5416666667,"p_value":0.021484375,"p_holm":0.150390625}
+{"contrast":"geometric_minus_min","metric":"target_lost","mean_difference":-0.0416666667,"ci_low":-0.1666666667,"ci_high":0.0833333333,"p_value":1.0,"p_holm":1.0}

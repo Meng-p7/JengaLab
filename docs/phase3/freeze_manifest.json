@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "phase": 3,
+  "status": "frozen",
+  "created_at_utc": "2026-12-04T15:10:01.564190+00:00",
+  "code_version_at_freeze": "0e40e82de99fe25ff9346370fa27b9b25b8d5e77",
+  "seed_commitments": {
+    "two_block": [
+      34001,
+      34002,
+      34003
+    ],
+    "jenga_dev": [
+      35001,
+      35006
+    ],
+    "jenga_pilot_test": [
+      35007,
+      35012
+    ],
+    "jenga_confirmation": [
+      36001,
+      36024
+    ],
+    "extraction_pilot": [
+      37001,
+      37012
+    ],
+    "extraction_confirmation": [
+      38001,
+      38024
+    ]
+  },
+  "artifacts": {
+    "docs/phase3/preregistration.md": "237c8ff0328e48e7c89db0074645c7ec3812068eca35ac91c42d384dcc82fcc8",
+    "docs/phase3/technical_note.md": "5af61c49d707fd622d18c88851bcce0d73521f17904b269ec898f1f530747978",
+    "docs/phase3/results_report.md": "6566557515b0c3a4ea4dbcd12d86171ab5d3f04d5e446652fa8e665b0192e493",
+    "docs/phase3/paper_draft.md": "03e9057a97be9f12cba014e142af12ec2a57ec2c9dfbb6a9fb0269b9382e5280",
+    "docs/phase3/evidence_review.md": "2eac81ce4817cbfefefa988ce4d98d66bcfa3d5d243309c8bf47fe30d3f58a82",
+    "docs/phase3/candidate_directions.md": "93c1d4ceb6d844ddffdec1bf6e63b37d348f33340e13971fb2b8ea795b9e5f28",
+    "docs/phase3/README.md": "1cb18baab96893eb5f7e26745de33060772edf8a25b1124ac0b35b22603b02b6",
+    "jengalab/phase3/__init__.py": "4b7ec2425baa85078dca395848e5b908efecf5ffc12bf2cc43775ac2e12c5367",
+    "jengalab/phase3/inference.py": "4481f4088861bbfc06168a40efe5b8e81f01e4f30e474de741def1e8508ea9cb",
+    "scripts/phase3_two_block_mixing.py": "7af0cd18d4a9cd4f7d6de1b6296763b0af4cc5661a61e1ced2f5e4be83655872",
+    "scripts/phase3_jenga_mixing.py": "78c017b66f498e23bb00d5df8a7ff5dee43a060b3528a3ff1860c93658df9722",
+    "scripts/phase3_analyze_inference.py": "1578c1b12e2dec086dfcddbf913ebaf2f101467614e6e2a8e87e047835c68770",
+    "scripts/phase3_mixing_extraction_effect.py": "8169b06dae9e6292d4de3be5c3a9e18ba67d60e20c14539313fabfaefccec906",
+    "scripts/phase3_plot_results.py": "a248959b61d7b0bf0a74d668576730788253e63959441a3e45dbba9cbf3bfa74",
+    "scripts/phase3_probe_risk_audit.py": "5e4ad45d7a474b19eb59096b45235d3cae4078b5ec9a96eccbae3aa6c017a83d",
+    "scripts/phase3_identifiability_pilot.py": "ceb91bf3b400b31c40ab4a73ae7acff0b7ea5b8c3f068736f3f185d97bb502f6",
+    "scripts/phase3_slip_observable_pilot.py": "c940e89e20b1589accba354b0ebfbfb07e047c718e0f5aab32d42b9cd6f40a3c",
+    "tests/test_phase3_inference.py": "69c803b0bd6d4847327b26ac1e4ecb2415426458f0c2666a25b966f41eb01d31"
+  },
+  "results": {
+    "results/phase3_two_block_mixing.jsonl": "c6294beba8d0ab496bee348dfabeaca14db9efd6a2b5213b407dcbd356f6381c",
+    "results/phase3_jenga_mixing.jsonl": "2cf3cf5064f8a3787f466fa66fb92a4895724b64befad5745250838d446156ff",
+    "results/phase3_jenga_mixing_confirmation.jsonl": "a13fa361c709e2a4fba6aedba47e8a4530700bb020f93c8551cc3afc31b2b455",
+    "results/phase3_mixing_extraction_effect.jsonl": "3f86a95de3352e90e3810761212cf18f862a17ebd573f4330c05f7dc1964d202",
+    "results/phase3_mixing_extraction_confirmation.jsonl": "f2f838216f0584f1f97962490a73b0e9e0be87622d3031197f78ba3e668221fd",
+    "results/phase3_inference_confirmation_analysis/summary.csv": "3e39e38cd9c730e1a86bedca81613aec06a4870e3f65a43433d11cee9f6021f2",
+    "results/phase3_paired_inference_results.jsonl": "da3d98f27679db9e72d73324ddc19ab04e0d73ae425807bcf88b4ecbf728a1d3",
+    "results/phase3_mixing_extraction_paired.jsonl": "11da89ef57a1a385217b254b33a160a34459cede89d521a878b0b537401c61a1",
+    "results/phase3_effective_friction_audit.jsonl": "35eddcbfff8e38a31c5b11770bbdfcd7c214de541857f87e71e7d5a4d3177a9d",
+    "results/phase3_probe_risk_audit.jsonl": "ab3f2cfad76dcd409b53bcf1a47da091317c48cfeb4315b91914240514d5799a",
+    "results/phase3_posterior_target_audit.jsonl": "1d1a27e28068f07f1a7664558f5fbef729d6e0b70eeadcdd5dfbf7b30fa79011"
+  },
+  "rules": {
+    "historical_test_not_used_for_tuning": true,
+    "no_post_freeze_rule_changes": true,
+    "v1_v2_freezes_preserved": true
+  }
+}

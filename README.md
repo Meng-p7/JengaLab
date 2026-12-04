@@ -127,6 +127,20 @@ python -m venv .venv
 
 复现入口见 [第二阶段 README](docs/phase2/README.md)，论文工作稿见 [paper_draft.md](docs/phase2/paper_draft.md)，正式报告见 [formal_test_report.md](docs/phase2/formal_test_report.md)。
 
+## 第三阶段：摩擦混合与单块摩擦可辨识性
+
+第三阶段没有继续训练目标级风险算法，而是先复核“探测到底测到了什么”。主要发现：
+
+- v2 的探测 `safety_violation` 混淆目标块到限与真实非目标风险；正式 test 48 次探测全部是目标到限，非目标超限为 0。
+- v2 后验的高相关主要由难度分层驱动；同层与真实探测块摩擦相关约 0.274，95% 区间覆盖率仅 25%–54%。
+- 接触力比测到的是混合接触摩擦，不是单块材料摩擦。默认 `max` 规则会把低摩擦块隐藏在高摩擦邻居后。
+- 受控两块 81 组实验与理论混合值误差接近机器精度。
+- 异质 Jenga 中，观测比与邻域最大有效摩擦 MAE 0.0028，与目标块摩擦 MAE 0.0931。
+- 相同隐藏摩擦下，`max/geometric/min` 规则的成功率分别为 4/24、10/24、16/24；安全违规分别为 19、12、4。混合规则是 Benchmark 语义变量。
+- 接触分辨删失后验改善覆盖率，但不保证点估计或风险分类改善。
+
+复现入口见 [第三阶段 README](docs/phase3/README.md)，论文工作稿见 [paper_draft.md](docs/phase3/paper_draft.md)，结果报告见 [results_report.md](docs/phase3/results_report.md)。
+
 ## 当前进展
 
 - [x] 克隆并核对现有 Private 仓库，保持 `main` 与远程同步。
@@ -141,5 +155,6 @@ python -m venv .venv
 - [x] v1.0.0 独立 test、论文工作稿与复现文档。
 - [x] 第二阶段文献深读、v1 科学审计、无泄漏 v2.0.0 冻结。
 - [x] 第二阶段 dev/OOD/正式 test、负结果机制分析和英文论文工作稿。
+- [x] 第三阶段独立证据复核、摩擦混合/可辨识性实验、24-seed 确认和论文工作稿。
 
-当前保留 v1.0.0 与 v2.0.0 两套冻结结果。第二阶段正式 test 已执行一次，主假设被拒绝；结果限于 MuJoCo 仿真，不得外推为真机安全保证或公开排名。
+当前保留 v1.0.0、v2.0.0 冻结结果及第三阶段独立实验。结果限于 MuJoCo 仿真，不得外推为真机安全保证或公开排名。
