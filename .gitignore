@@ -1,0 +1,25 @@
+# Python / environments
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local secrets and personal files
+.env
+.env.*
+*.pem
+*.key
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Large generated artifacts (keep curated results and figures)
+*.mp4
+*.gif
+.cache/
+outputs/large/

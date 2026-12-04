@@ -1,0 +1,16 @@
+{
+  "mujoco_version": "4.1.0",
+  "python_version": "3.13.14",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "mode": "cpu-headless",
+  "steps": 1000,
+  "simulated_seconds": 2.0,
+  "elapsed_seconds": 0.004991699999663979,
+  "steps_per_second": 200332.55204986598,
+  "finite_state": true,
+  "max_abs_qvel": 2.1658835190346045e-12,
+  "final_ball_z": 0.09963281815723818,
+  "model_nq": 7,
+  "model_nv": 6,
+  "model_nbody": 2
+}
