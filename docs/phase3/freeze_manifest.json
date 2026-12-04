@@ -2,8 +2,8 @@
   "schema_version": 1,
   "phase": 3,
   "status": "frozen",
-  "created_at_utc": "2026-12-04T15:10:01.564190+00:00",
-  "code_version_at_freeze": "0e40e82de99fe25ff9346370fa27b9b25b8d5e77",
+  "created_at_utc": "2026-12-04T15:11:35.874350+00:00",
+  "code_version_at_freeze": "6b6191284780bb47d3d93120f030dedc592e8a47",
   "seed_commitments": {
     "two_block": [
       34001,
