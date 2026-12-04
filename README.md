@@ -95,11 +95,22 @@ python -m venv .venv
   --output results/dev_confirmation.jsonl --max-seconds 8 --settle-seconds 1
 ```
 
+正式 test（已按冻结规则执行一次，仅作复现记录，不应重复选型）：
+
+```powershell
+.\.venv\Scripts\python.exe scripts\run_benchmark.py `
+  --split test --count 12 --start-seed 20000 `
+  --algorithms random static_com robust_com static_com_gated `
+  --output results/formal_test_v1.jsonl --max-seconds 8 --settle-seconds 1 `
+  --benchmark-version 1.0.0 --formal-test
+```
+
 统计分析：
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/analyze_results.py `
-  --input results/dev_pilot.jsonl --output-dir results/analysis `
+  --input results/formal_test_v1.jsonl --output-dir results/formal_test_v1_analysis `
+  --group-by algorithm --group-by difficulty `
   --baseline static_com --metric success --metric non_target_max_displacement
 ```
 
@@ -113,7 +124,7 @@ python -m venv .venv
 - [x] 完成文献库、Benchmark 草案、四类基线、dev 试点与安全门控消融。
 - [x] 建立英文论文工作稿、中文摘要、研究日志和模型假设文档。
 - [x] 新 dev seeds 确认实验与 Benchmark v1.0.0 正式冻结。
-- [ ] 独立 test 一次运行与结果分析。
-- [ ] 最终统计分析、图表与复现文档定稿。
+- [x] 独立 test 一次运行、配对统计与图表分析。
+- [x] 英文论文工作稿、中文摘要、正式 test 报告与复现文档定稿。
 
-详细研究结论将在真实实验完成后补充；未完成项不会被写成既得成果。当前 Benchmark 为 `1.0.0-draft`，不得发布正式排名。
+当前 Benchmark 为 `1.0.0` 冻结版；独立 test 已执行一次。结果限于 MuJoCo 仿真和小样本，不得外推为真机安全保证或公开排名。

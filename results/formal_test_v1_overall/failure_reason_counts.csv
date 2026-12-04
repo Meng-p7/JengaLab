@@ -1,0 +1,5 @@
+algorithm,failure_reason,count,n_failures,fraction_of_failures
+random,collapse,11,11,1.0
+robust_com,collapse,5,5,1.0
+static_com,collapse,6,6,1.0
+static_com_gated,safety_abort,7,7,1.0

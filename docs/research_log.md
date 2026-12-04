@@ -69,6 +69,9 @@
 - 结果表明 static_com_gated 是安全优先改进，不是全面成功率提升；perturbed 场景全部主动放弃。
 - 全套自动测试达到 43 passed。
 - Benchmark v1.0.0 已冻结，test 场景承诺哈希为 `b62324523cb52290892c273624ea3913bc7ba45d073d78e47f14d5c9e909a58a`。
+- 冻结后执行唯一一次独立 test（48 episodes）：random 1/12 成功、11 坍塌；static_com 6/12、6 坍塌；robust_com 7/12、5 坍塌；static_com_gated 5/12、0 坍塌、7 次主动安全停止。
+- static_com_gated 相对 static_com 的坍塌率差为 -50 个百分点（95% CI [-75, -25]，p=0.03125），成功率差为 -8.3 个百分点（p=1.0）；结论是安全性—覆盖率权衡，不是全面成功率提升。
+- 正式 test 后未修改冻结代码、配置、指标或阈值，只更新结果报告和论文文档。
 
 ### 协作与 API 使用
 

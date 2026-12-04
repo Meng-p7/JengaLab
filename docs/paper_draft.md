@@ -4,7 +4,7 @@
 
 ## Abstract
 
-Robotic Jenga has been demonstrated with planning, multisensory learning, and human-in-the-loop reinforcement learning, but these results do not establish safety under uncertain contact parameters, local support changes, and initial pose perturbations. We present JengaBench, a CPU-only MuJoCo benchmark for single-block extraction from a 54-block tower. The benchmark isolates high-level block selection and force/velocity control from arm kinematics and object placement. We implement random, static center-of-mass (COM), uncertainty-aware COM, and support-aware policies, and evaluate them on shared development scenarios with nominal, uncertain, and perturbed dynamics. Physical validation confirms a stable static stack, active frictional contact, deterministic reset/rollout, and finite states across multiple timestep/solver settings. In an initial six-scenario development pilot, random policy succeeded in 0/6 episodes, static COM in 4/6, and uncertainty-aware COM in 3/6; all failures were non-target block motion beyond the safety threshold. A conservative support-aware policy with early motion gating avoided collapse in its first six episodes but was overly conservative at a 5 mm stop threshold. These are exploratory development results, not confirmatory test claims. Our central finding is that local support and online safety gating must be evaluated separately from global COM stability, and that safety–success trade-offs should be reported rather than hidden by post-hoc threshold changes.
+Robotic Jenga has been demonstrated with planning, multisensory learning, and human-in-the-loop reinforcement learning, but these results do not establish safety under uncertain contact parameters, local support changes, and initial pose perturbations. We present JengaBench, a CPU-only MuJoCo benchmark for single-block extraction from a 54-block tower. The benchmark isolates high-level block selection and force/velocity control from arm kinematics and object placement. We implement random, static center-of-mass (COM), uncertainty-aware COM, and support-aware policies, and evaluate them on shared development scenarios with nominal, uncertain, and perturbed dynamics. Physical validation confirms a stable static stack, active frictional contact, deterministic reset/rollout, and finite states across multiple timestep/solver settings. Development experiments showed that local support failures can be hidden by global COM reasoning and that conservative control alone may become stuck. We therefore evaluated a 15 mm early-motion safety gate around static COM selection. In the frozen 12-scenario independent test, random, static COM, uncertainty-aware COM, and gated static COM achieved 1/12, 6/12, 7/12, and 5/12 successes, respectively. The gated method had zero collapses, compared with 6/12 for static COM, but seven of its failures were active safety aborts. The result supports a safety–coverage trade-off rather than a uniformly better extraction policy. All conclusions are simulation-only and limited by the small test set and provisional physical parameters.
 
 **Keywords:** Jenga; rigid-body contact; friction uncertainty; structural stability; safe extraction; MuJoCo; benchmark.
 
@@ -137,6 +137,14 @@ A development-only sweep over 5/10/15/20 mm thresholds completed 24 episodes. Wi
 
 With only six paired scenarios, all confidence intervals are marked unreliable. Random versus static COM had a paired success difference of -66.7 percentage points and an exact sign-flip p-value of 0.125. Uncertainty-aware COM versus static COM had a difference of -16.7 points and p=1.0. These results are descriptive and do not support confirmatory claims.
 
+### 8.5 Frozen independent test
+
+After freezing the benchmark, we ran one independent test on 12 new scenes. Random, static COM, uncertainty-aware COM, and gated static COM achieved 1/12, 6/12, 7/12, and 5/12 successes, respectively. Collapse counts were 11/12, 6/12, 5/12, and 0/12. The gated method's seven failures were all active safety aborts.
+
+Relative to static COM, the gated method had a success difference of -8.3 percentage points (95% CI [-25.0, 0.0], p=1.0), a collapse difference of -50.0 points (95% CI [-75.0, -25.0], p=0.03125), and a mean non-target displacement difference of -0.00378 m (95% CI [-0.00554, -0.00193], p=0.015625). Uncertainty-aware COM did not show a success advantage over static COM (+8.3 points, p=1.0).
+
+The test therefore supports a safety–coverage trade-off. It does not support a claim that the gate improves overall success, and the zero perturbed-scene coverage shows that active abstention can hide unresolved task difficulty. No test-driven rule changes or reruns were made.
+
 ## 9. Ablation Studies
 
 The benchmark is designed to separate three factors:
@@ -163,7 +171,7 @@ Additional planned ablations isolate mass, friction, and pose perturbation; eval
 
 We presented a CPU-only MuJoCo Jenga environment, a single-block safety benchmark, and an initial empirical study of random, COM-based, and support-aware extraction policies. Physical validation confirms that the simulator is numerically usable for this task. The development pilot shows that local support failures can be hidden by global COM reasoning, that conservative control alone may not prevent perturbed collapses, and that early safety gating can trade success for catastrophe avoidance.
 
-The next step is to complete the development threshold sweep and matched-controller ablations, freeze the benchmark, and run a larger independent evaluation. Until then, the results remain exploratory and simulation-only.
+The frozen independent test confirmed that the 15 mm gate reduces simulated collapses and non-target motion but also reduces extraction coverage. Future work should target perturbed-scene feasibility with better local contact-risk prediction, controlled retreat/regrasp, or a different extraction mechanism, and must use a new benchmark version with fresh development and test data. The current results remain simulation-only.
 
 ## References
 
@@ -193,9 +201,9 @@ The complete bibliography, including official MuJoCo documentation and parameter
 
 本项目研究在摩擦、质量和初始姿态不确定时，如何从标准 54 块 Jenga 塔中安全抽取单块积木。我们构建了仅依赖 CPU 的 MuJoCo 刚体仿真环境，以及带共享随机种子、明确坍塌/主动安全停止语义和原始记录的单块抽取 Benchmark。物理验证表明静态塔可稳定沉降、摩擦接触有效、重置与 rollout 完全确定，多组时间步长/求解器设置保持有限状态。
 
-在 6 个开发场景的初步试验中，随机策略成功 0/6，静态重心策略成功 4/6，不确定性感知重心策略成功 3/6；所有失败均来自非目标积木位移超过安全阈值。诊断发现，全局重心稳定可能掩盖局部支撑失效，单纯降低抽取力/速度也不能消除扰动场景下的坍塌。加入局部支撑、姿态和早期运动门控的支持感知策略，在 5 mm 门控初测中实现 0 坍塌，但 0 成功，说明需要显式报告安全性—成功率权衡。
+开发实验发现，全局重心稳定可能掩盖局部支撑失效，单纯降低抽取力/速度也不能消除扰动场景下的坍塌。阈值扫描与匹配控制器消融后，我们选择静态重心策略加 15 mm 早期运动门控作为安全优先改进。冻结的 12 场景独立测试中，随机、静态重心、不确定性感知重心和门控静态重心分别成功 1/12、6/12、7/12、5/12；坍塌分别为 11/12、6/12、5/12、0/12。门控策略的 7 次失败全部是主动安全停止，说明它用覆盖率换取更低的灾难风险，而不是全面提高成功率。
 
-当前结果仅为开发集探索性证据，不代表正式测试或现实物理验证。下一步将完成阈值扫描与匹配控制器消融，冻结 Benchmark 后再进行独立评估。
+当前结果仅覆盖 MuJoCo 仿真和小样本独立测试，不代表现实物理验证。后续需要新的研究版本来改进扰动场景的可抽取性，并使用新的 dev/test 数据。
 
 ## 中文研究总结
 
