@@ -3,8 +3,8 @@
   "benchmark_name": "JengaBench",
   "benchmark_version": "1.0.0",
   "status": "frozen",
-  "created_at_utc": "2026-12-04T11:12:25.194930+00:00",
-  "code_version_at_freeze": "45561ce5a82b841c92c9830f36a4f041a0096b18",
+  "created_at_utc": "2026-12-04T11:14:04.715431+00:00",
+  "code_version_at_freeze": "f68df24a38e3e7ac3ad9730e9e519e8b3b63a271",
   "test_scenarios": {
     "split": "test",
     "count": 12,
