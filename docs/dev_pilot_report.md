@@ -56,4 +56,11 @@ static_com 在 nominal/uncertain 的 4 个场景全部成功，但两个 perturb
 - 6 个 dev 场景均为 `safety_abort`，0 个坍塌，0 个成功。
 - nominal 两个场景在目标净空约 38.9 mm 时停止；uncertain 两个场景在约 16.4–54.5 mm 时停止；perturbed 两个场景在约 5.8–13.8 mm 时停止。
 - 这说明 5 mm 门控能够避免灾难，但过于保守。它不是最终阈值。
-- 正在 dev 上比较 5/10/15/20 mm 阈值，绘制安全性—成功率权衡；阈值选择只使用 dev，不使用 test。
+- 已完成 dev 上 5/10/15/20 mm 阈值扫描（24 episodes）：5 mm 为 6 次安全停止、0 坍塌；10 mm 为 5 次安全停止、1 次超时、0 坍塌；15 mm 为 3 次安全停止、3 次超时、0 坍塌；20 mm 为 2 次安全停止、3 次超时、1 次停止后坍塌。
+- 在 support-aware 的保守控制器下，四个阈值均无成功。说明该控制器会卡住，不能把“零坍塌”误报为策略改进；这是需要保留的负结果。
+- static COM + 默认控制器 + 门控的匹配消融已完成（24 episodes）：5 mm 和 10 mm 各 3/6 成功、0 坍塌；15 mm 为 4/6 成功、0 坍塌、2 次主动停止；20 mm 为 4/6 成功、1 次停止后坍塌。
+- support-aware 选块 + 默认控制器 + 5 mm 门控为 3/6 成功、0 坍塌、3 次主动停止，未优于 static COM + 15 mm 门控。
+- 据此选择 `static_com_gated`（默认 static COM 控制器 + 15 mm 早期门控）作为当前改进算法。该选择仅基于 dev，不使用 test。
+- seed 10100–10111 的 12 个新 dev 场景确认实验已完成（48 episodes）：random 1/12 成功、11 坍塌；static_com 7/12 成功、4 坍塌；robust_com 7/12 成功、4 坍塌；static_com_gated 6/12 成功、0 坍塌、5 次主动停止、1 次超时。
+- 分难度看，static_com_gated 在 nominal 为 4/4 成功、uncertain 为 2/4 成功且 0 坍塌、perturbed 为 0/4 成功但 0 坍塌。它在 perturbed 上全部主动放弃，说明当前门控以覆盖率换安全。
+- 确认结果支持将 static_com_gated 作为“安全优先”改进算法，但不支持“全面提高成功率”的表述。正式 test 将一次运行，不再根据 test 结果调整规则。

@@ -1,0 +1,21 @@
+{
+  "created_at_utc": "2026-12-04T11:02:44.239531+00:00",
+  "code_version": "45561ce5a82b841c92c9830f36a4f041a0096b18",
+  "benchmark_version": "1.0.0-draft",
+  "formal_test": false,
+  "split": "dev",
+  "scenario_count": 6,
+  "episode_count": 6,
+  "policy": "support_aware",
+  "controller": {
+    "target_speed_mps": 0.02,
+    "lift_fraction": 0.35,
+    "max_force_n": 3.0
+  },
+  "thresholds_m": [
+    0.005
+  ],
+  "success_count": 3,
+  "collapse_count": 0,
+  "safety_abort_count": 3
+}

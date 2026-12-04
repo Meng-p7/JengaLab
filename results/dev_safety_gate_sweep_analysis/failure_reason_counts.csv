@@ -1,0 +1,17 @@
+algorithm,difficulty,failure_reason,count,n_failures,fraction_of_failures
+support_aware_10mm,nominal,safety_abort,2,2,1.0
+support_aware_10mm,perturbed,safety_abort,2,2,1.0
+support_aware_10mm,uncertain,timeout,1,2,0.5
+support_aware_10mm,uncertain,safety_abort,1,2,0.5
+support_aware_15mm,nominal,timeout,2,2,1.0
+support_aware_15mm,perturbed,safety_abort,2,2,1.0
+support_aware_15mm,uncertain,timeout,1,2,0.5
+support_aware_15mm,uncertain,safety_abort,1,2,0.5
+support_aware_20mm,nominal,timeout,2,2,1.0
+support_aware_20mm,perturbed,post_abort_collapse,1,2,0.5
+support_aware_20mm,perturbed,safety_abort,1,2,0.5
+support_aware_20mm,uncertain,timeout,1,2,0.5
+support_aware_20mm,uncertain,safety_abort,1,2,0.5
+support_aware_5mm,nominal,safety_abort,2,2,1.0
+support_aware_5mm,perturbed,safety_abort,2,2,1.0
+support_aware_5mm,uncertain,safety_abort,2,2,1.0

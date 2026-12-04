@@ -26,7 +26,9 @@
 ### 里程碑提交
 
 - `91d31ce`：环境搭建、依赖锁定、MuJoCo CPU/Viewer 预检及 `.gitignore`。
-- 已推送至 Private 远程 `origin/main`。
+- `45561ce`：文献库、54 块仿真、Benchmark 草案、四类策略、dev 试点、统计分析和论文工作稿。
+- 两次提交均已推送至 Private 远程 `origin/main`。
+- 冻结清单 `docs/benchmark_freeze_v1.json` 记录 12 个 test 场景承诺哈希和 17 个 artifact 哈希；正式 test 后将只更新结果文档，不修改冻结规则。
 
 ### 文献与研究假设
 
@@ -50,7 +52,7 @@
 - v1 聚焦单块安全抽取；完整 extraction-to-tray 设计保留为未来 v2 草案。
 - 实现 random、static_com、robust_com 三类策略和共享力/速度控制器。
 - 修复了 MuJoCo `wxyz` 四元数与 SciPy `xyzw` 顺序不一致、外力累加、同层邻居识别和倾角坍塌判据问题。
-- 增加回归测试后，全套测试达到 38 passed。
+- 增加回归测试后，全套测试达到 41 passed。
 
 ### 真实实验诊断
 
@@ -58,6 +60,15 @@
 - 修正局部支撑惩罚和四元数顺序后，static_com 选择顶层边缘块 51，robust_com 选择边缘块 53。
 - 两个 nominal 冒烟 episode 均成功：约 3.14 s 达到净空阈值，0.5 s 观察窗内无坍塌；非目标最大位移约 3.75 mm，最大倾角约 0.37°。
 - 54 块场景实测约 200–250 physical steps/s（取决于接触状态），不能使用简单落球模型的 200k steps/s 进行实验规模估算。
+
+### 确认实验与冻结
+
+- 安全阈值扫描（24 episodes）显示 support-aware 保守控制器在所有阈值下均无成功；5/10/15 mm 零坍塌，20 mm 出现 1 次停止后坍塌。
+- static COM 匹配消融显示 15 mm 门控为 4/6 成功、0 坍塌，优于 20 mm 的 4/6 成功、1 坍塌。
+- 新 dev seeds 10100–10111 的 48-episode 确认实验：random 1/12 成功、11 坍塌；static_com 7/12、4 坍塌；robust_com 7/12、4 坍塌；static_com_gated 6/12、0 坍塌、5 次主动停止、1 次超时。
+- 结果表明 static_com_gated 是安全优先改进，不是全面成功率提升；perturbed 场景全部主动放弃。
+- 全套自动测试达到 43 passed。
+- Benchmark v1.0.0 已冻结，test 场景承诺哈希为 `b62324523cb52290892c273624ea3913bc7ba45d073d78e47f14d5c9e909a58a`。
 
 ### 协作与 API 使用
 

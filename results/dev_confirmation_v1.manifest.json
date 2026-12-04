@@ -1,0 +1,25 @@
+{
+  "created_at_utc": "2026-12-04T11:10:11.937808+00:00",
+  "code_version": "45561ce5a82b841c92c9830f36a4f041a0096b18",
+  "benchmark_version": "1.0.0-draft",
+  "formal_test": false,
+  "scenario_count": 12,
+  "episode_count": 48,
+  "success_count": 21,
+  "arguments": {
+    "scenarios": null,
+    "split": "dev",
+    "count": 12,
+    "start_seed": 10100,
+    "algorithms": [
+      "random",
+      "static_com",
+      "robust_com",
+      "static_com_gated"
+    ],
+    "output": "results\\dev_confirmation_v1.jsonl",
+    "max_seconds": 8.0,
+    "settle_seconds": 1.0,
+    "limit": null
+  }
+}

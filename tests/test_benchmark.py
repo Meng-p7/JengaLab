@@ -14,7 +14,13 @@ from jengalab.benchmark import (
     generate_scenarios,
     run_episode,
 )
-from jengalab.policies import ExtractionCommand, Policy
+from jengalab.policies import (
+    ExtractionCommand,
+    GatedStaticComPolicy,
+    Policy,
+    StaticComPolicy,
+    SupportAwarePolicy,
+)
 
 
 class FixedPolicy(Policy):
@@ -130,6 +136,36 @@ def test_episode_timeout_when_block_does_not_move():
     assert not result.success
     assert not result.target_extracted
     assert result.failure_reason == "timeout"
+
+
+def test_static_com_policy_forwards_conservative_gate():
+    command = StaticComPolicy(
+        target_speed=0.01,
+        lift_fraction=0.20,
+        max_force=2.0,
+        safety_abort_displacement=0.010,
+    ).choose(FakeEnv(), np.random.default_rng(0))
+    assert command.target_speed == 0.01
+    assert command.lift_fraction == 0.20
+    assert command.max_force == 2.0
+    assert command.safety_abort_displacement == 0.010
+
+
+def test_gated_static_com_uses_dev_calibrated_threshold():
+    command = GatedStaticComPolicy().choose(FakeEnv(), np.random.default_rng(0))
+    assert command.safety_abort_displacement == 0.015
+    assert command.target_speed == 0.02
+    assert command.lift_fraction == 0.35
+    assert command.max_force == 3.0
+
+
+def test_support_aware_policy_uses_early_gate():
+    command = SupportAwarePolicy(abort_displacement=0.007).choose(
+        FakeEnv(), np.random.default_rng(0)
+    )
+    assert command.safety_abort_displacement == 0.007
+    assert command.target_speed == 0.01
+    assert command.max_force == 2.0
 
 
 def test_mujoco_wxyz_quaternion_order_for_axis_and_tilt():

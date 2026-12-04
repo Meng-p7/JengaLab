@@ -56,6 +56,9 @@ def main() -> int:
     parser.add_argument("--start-seed", type=int, default=10000)
     parser.add_argument("--thresholds", nargs="+", type=float, default=[0.005, 0.010, 0.015, 0.020])
     parser.add_argument("--policy", choices=["support_aware", "static_com"], default="support_aware")
+    parser.add_argument("--target-speed", type=float, default=0.01)
+    parser.add_argument("--lift-fraction", type=float, default=0.20)
+    parser.add_argument("--max-force", type=float, default=2.0)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--max-seconds", type=float, default=8.0)
     args = parser.parse_args()
@@ -69,12 +72,17 @@ def main() -> int:
         for scenario in scenarios:
             for threshold in args.thresholds:
                 if args.policy == "support_aware":
-                    policy = SupportAwarePolicy(abort_displacement=threshold)
+                    policy = SupportAwarePolicy(
+                        abort_displacement=threshold,
+                        target_speed=args.target_speed,
+                        lift_fraction=args.lift_fraction,
+                        max_force=args.max_force,
+                    )
                 else:
                     policy = StaticComPolicy(
-                        target_speed=0.01,
-                        lift_fraction=0.20,
-                        max_force=2.0,
+                        target_speed=args.target_speed,
+                        lift_fraction=args.lift_fraction,
+                        max_force=args.max_force,
                         safety_abort_displacement=threshold,
                     )
                 policy.name = f"{args.policy}_{int(round(threshold * 1000))}mm"
@@ -103,6 +111,11 @@ def main() -> int:
         "scenario_count": len(scenarios),
         "episode_count": len(results),
         "policy": args.policy,
+        "controller": {
+            "target_speed_mps": args.target_speed,
+            "lift_fraction": args.lift_fraction,
+            "max_force_n": args.max_force,
+        },
         "thresholds_m": args.thresholds,
         "success_count": sum(result.success for result in results),
         "collapse_count": sum(result.collapse for result in results),

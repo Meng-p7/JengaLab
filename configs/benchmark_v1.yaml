@@ -1,8 +1,8 @@
 benchmark:
   name: JengaBench
-  version: 1.0.0-draft
-  status: draft
-  formal_test_enabled: false
+  version: 1.0.0
+  status: frozen
+  formal_test_enabled: true
   task: single_block_extraction
   block_count: 54
   layer_count: 18
@@ -51,6 +51,7 @@ algorithms:
   - random
   - static_com
   - robust_com
+  - static_com_gated
   - support_aware
 
 freeze_policy:

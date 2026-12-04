@@ -253,6 +253,20 @@ class RobustComPolicy(Policy):
         return ExtractionCommand(best[1], direction=direction, target_speed=0.02, lift_fraction=0.35, max_force=3.0)
 
 
+class GatedStaticComPolicy(StaticComPolicy):
+    """Static COM selection with the dev-calibrated 15 mm safety gate."""
+
+    name = "static_com_gated"
+
+    def __init__(self):
+        super().__init__(
+            target_speed=0.02,
+            lift_fraction=0.35,
+            max_force=3.0,
+            safety_abort_displacement=0.015,
+        )
+
+
 class SupportAwarePolicy(Policy):
     """Local support/pose risk with an early non-target-motion safety gate."""
 
@@ -326,6 +340,7 @@ class SupportAwarePolicy(Policy):
 POLICY_REGISTRY: dict[str, type[Policy]] = {
     RandomPolicy.name: RandomPolicy,
     StaticComPolicy.name: StaticComPolicy,
+    GatedStaticComPolicy.name: GatedStaticComPolicy,
     RobustComPolicy.name: RobustComPolicy,
     SupportAwarePolicy.name: SupportAwarePolicy,
 }

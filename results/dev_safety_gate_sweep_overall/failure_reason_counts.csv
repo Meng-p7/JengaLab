@@ -1,0 +1,9 @@
+algorithm,failure_reason,count,n_failures,fraction_of_failures
+support_aware_10mm,safety_abort,5,6,0.8333333333333334
+support_aware_10mm,timeout,1,6,0.16666666666666666
+support_aware_15mm,timeout,3,6,0.5
+support_aware_15mm,safety_abort,3,6,0.5
+support_aware_20mm,timeout,3,6,0.5
+support_aware_20mm,safety_abort,2,6,0.3333333333333333
+support_aware_20mm,post_abort_collapse,1,6,0.16666666666666666
+support_aware_5mm,safety_abort,6,6,1.0

@@ -63,7 +63,11 @@ def main() -> int:
     parser.add_argument("--max-seconds", type=float, default=8.0)
     parser.add_argument("--settle-seconds", type=float, default=1.0)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--benchmark-version", default="1.0.0-draft")
+    parser.add_argument("--formal-test", action="store_true")
     args = parser.parse_args()
+    if args.formal_test and args.split != "test":
+        raise ValueError("--formal-test requires --split test")
 
     scenarios = load_scenarios(args.scenarios) if args.scenarios else generate_scenarios(
         args.split, args.count, args.start_seed
@@ -79,8 +83,8 @@ def main() -> int:
     manifest = {
         "created_at_utc": datetime.now(timezone.utc).isoformat(),
         "code_version": code_version(),
-        "benchmark_version": "1.0.0-draft",
-        "formal_test": False,
+        "benchmark_version": args.benchmark_version,
+        "formal_test": args.formal_test,
         "scenario_count": len(scenarios),
         "episode_count": len(results),
         "success_count": sum(result.success for result in results),

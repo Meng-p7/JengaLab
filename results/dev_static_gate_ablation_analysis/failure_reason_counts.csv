@@ -1,0 +1,6 @@
+algorithm,failure_reason,count,n_failures,fraction_of_failures
+static_com_10mm,safety_abort,3,3,1.0
+static_com_15mm,safety_abort,2,2,1.0
+static_com_20mm,post_abort_collapse,1,2,0.5
+static_com_20mm,safety_abort,1,2,0.5
+static_com_5mm,safety_abort,3,3,1.0

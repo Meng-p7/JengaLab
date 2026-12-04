@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "benchmark_name": "JengaBench",
+  "benchmark_version": "1.0.0",
+  "status": "frozen",
+  "created_at_utc": "2026-12-04T11:12:25.194930+00:00",
+  "code_version_at_freeze": "45561ce5a82b841c92c9830f36a4f041a0096b18",
+  "test_scenarios": {
+    "split": "test",
+    "count": 12,
+    "start_seed": 20000,
+    "scenario_list_sha256": "b62324523cb52290892c273624ea3913bc7ba45d073d78e47f14d5c9e909a58a",
+    "note": "The scenario list is deterministic from the frozen generator and seed range."
+  },
+  "artifacts": {
+    "docs/benchmark_spec_v1.md": "76c44ad4f4b65aa7d9d7732611c9586f2fe4cd0b7424edb3d8b8cba59f12881c",
+    "configs/benchmark_v1.yaml": "5b5780bc944c357ec04ecae1d97f6290d2e078f4f6498eb03ee87be59dea11ad",
+    "configs/physics_default.yaml": "ac59d0fdedabe33ec4754fa58c5ad8c3d4d1ee2e6724c80120c27cf24307d239",
+    "jengalab/__init__.py": "884cca3497deaa930fc3d07620afdc9d0ab2c067da032cf5be94fe7cacc3aaf7",
+    "jengalab/simulation.py": "3165be3b518bf414159fa7b1073db8e2866962a21b1de6b363214d1612450252",
+    "jengalab/benchmark.py": "9ecbf1185bba1265835aeab566248faf2e130e68616eec7977f34f92bbc6d18d",
+    "jengalab/policies.py": "d0e8b2e191d9d6ef4bf013002e109e39f1692433dd6b57ec2076e27cf6516232",
+    "jengalab/analysis.py": "eb02583d232d41fab764d67a0f18687f51e013cfbe3df96980f589c140bd5e0c",
+    "scripts/run_benchmark.py": "23bb316c8239ce75e9f2c79925578dfb61c8ad2a104f0ba24f33fd89deb47861",
+    "scripts/analyze_results.py": "b8cfe7f6a18d625396d46c445fb3c7366a1a630d4207b43323d91a122e79013d",
+    "scripts/validate_physics.py": "b02875fedfdf357f1645d54996ab4d0e96831bca6f760c35b92749b570832fad",
+    "scripts/sweep_safety_gate.py": "73b1a68b26b364065dc64bc6d90687934694839d4a1804b742ccb5241969c88f",
+    "requirements.txt": "00e9b9b77ddf2f9d029d12deed2247dcacea0590cb6d06f8adc4230289535d18",
+    "requirements-lock.txt": "8b88d0d3fbd27918b1cbaf3de371354c568b4f4fa0a0901f7d643493eb5189ed",
+    "tests/test_simulation.py": "7171da80ab71b44bb4025b55b1822f166fa592283b8014b963c86226fe68602a",
+    "tests/test_benchmark.py": "2922879ba015ec94062a59a9a480335c7deb9ec77905882d6571f0f1bbf972a1",
+    "tests/test_analysis.py": "81504cd2873520e4aaf1dbc814805de35c69fbac61542a1703011b636487f60c"
+  },
+  "rules": {
+    "formal_test_once": true,
+    "no_post_test_rule_changes": true,
+    "test_not_used_for_policy_selection": true,
+    "changes_require_new_version_and_full_rerun": true
+  }
+}

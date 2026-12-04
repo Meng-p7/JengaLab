@@ -1,0 +1,18 @@
+{
+  "created_at_utc": "2026-12-04T10:59:12.150038+00:00",
+  "code_version": "45561ce5a82b841c92c9830f36a4f041a0096b18",
+  "benchmark_version": "1.0.0-draft",
+  "formal_test": false,
+  "split": "dev",
+  "scenario_count": 6,
+  "episode_count": 24,
+  "thresholds_m": [
+    0.005,
+    0.01,
+    0.015,
+    0.02
+  ],
+  "success_count": 0,
+  "collapse_count": 1,
+  "safety_abort_count": 16
+}

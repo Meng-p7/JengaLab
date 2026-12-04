@@ -98,6 +98,18 @@ def test_validate_rejects_invalid_values(episodes, column, value, message):
         validate_results(invalid)
 
 
+def test_validate_allows_signed_final_clearance_but_rejects_negative_displacement(episodes):
+    episodes.loc[0, "target_clearance"] = -0.01
+    episodes.loc[0, "final_target_clearance"] = -0.02
+    validated = validate_results(episodes)
+    assert validated.loc[0, "target_clearance"] == -0.01
+    assert validated.loc[0, "final_target_clearance"] == -0.02
+
+    episodes.loc[0, "non_target_max_displacement"] = -0.01
+    with pytest.raises(AnalysisError, match="negative"):
+        validate_results(episodes)
+
+
 def test_validate_rejects_missing_required_columns_and_duplicate_episodes(episodes):
     with pytest.raises(AnalysisError, match="Missing required columns"):
         validate_results(episodes.drop(columns="scenario_id"))

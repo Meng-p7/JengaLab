@@ -32,7 +32,9 @@ NUMERIC_FIELDS = (
     "sim_time",
     "wall_time",
 )
-NONNEGATIVE_FIELDS = NUMERIC_FIELDS
+NONNEGATIVE_FIELDS = tuple(
+    field for field in NUMERIC_FIELDS if field not in {"target_clearance", "final_target_clearance"}
+)
 MIN_INFERENCE_PAIRS = 10
 EXACT_PERMUTATION_MAX_PAIRS = 16
 MONTE_CARLO_PERMUTATIONS = 10_000
@@ -142,7 +144,7 @@ def validate_results(frame: pd.DataFrame) -> pd.DataFrame:
         if not np.isfinite(present.to_numpy(dtype=float)).all():
             row = int(np.flatnonzero(values.notna().to_numpy())[0]) + 2
             raise AnalysisError(f"Row {row}: {field!r} must be finite")
-        if (present < 0).any():
+        if field in NONNEGATIVE_FIELDS and (present < 0).any():
             row = int(np.flatnonzero((values < 0).fillna(False).to_numpy())[0]) + 2
             raise AnalysisError(f"Row {row}: {field!r} cannot be negative")
         if field == "target_extracted" and (present % 1 != 0).any():

@@ -90,9 +90,9 @@ python -m venv .venv
 
 ```powershell
 .\.venv\Scripts\python.exe scripts/run_benchmark.py `
-  --split dev --count 6 --start-seed 10000 `
-  --algorithms random static_com robust_com `
-  --output results/dev_pilot.jsonl --max-seconds 8 --settle-seconds 1
+  --split dev --count 12 --start-seed 10100 `
+  --algorithms random static_com robust_com static_com_gated `
+  --output results/dev_confirmation.jsonl --max-seconds 8 --settle-seconds 1
 ```
 
 统计分析：
@@ -110,7 +110,10 @@ python -m venv .venv
 - [x] 完成 MuJoCo CPU 与 Viewer 预检。
 - [x] 建立 26 条文献/资料数据库、29 条 BibTeX 和 4 个可证伪假设。
 - [x] 实现 54 块 Jenga 仿真，并通过静态、摩擦、抽取、确定性和求解器敏感性验证。
-- [ ] Benchmark 开发集标定、正式冻结与首批完整实验。
-- [ ] 统计分析、论文初稿与最终复现文档。
+- [x] 完成文献库、Benchmark 草案、四类基线、dev 试点与安全门控消融。
+- [x] 建立英文论文工作稿、中文摘要、研究日志和模型假设文档。
+- [x] 新 dev seeds 确认实验与 Benchmark v1.0.0 正式冻结。
+- [ ] 独立 test 一次运行与结果分析。
+- [ ] 最终统计分析、图表与复现文档定稿。
 
 详细研究结论将在真实实验完成后补充；未完成项不会被写成既得成果。当前 Benchmark 为 `1.0.0-draft`，不得发布正式排名。
