@@ -1,0 +1,29 @@
+{
+  "schema_version": 1,
+  "phase": "final",
+  "status": "frozen",
+  "created_at_utc": "2026-12-05T04:18:00.187140+00:00",
+  "code_version_at_freeze": "4994c5f27697721d372600a33941d43eb538a394",
+  "files": {
+    "docs\\final\\adversarial_review.md": "338a1812554920312b44fe1bd07d3ee71f7d112b0a40bfc01e9875c8c7d44aa1",
+    "docs\\final\\adversarial_review_resolution.md": "720d414cc7de26209bef89a8b96e3fe28dfeb8e69fc7b29421448eb109b1cf28",
+    "docs\\final\\artifact_manifest.md": "eb5b157c0b52580de9126ce065cfc80480d68f85f90e086806ee283db71875c0",
+    "docs\\final\\paper.md": "fb9a2f2e4a38a43709d3416ba6396d76c6866005f1f15993e5eb261d18e43613",
+    "docs\\final\\README.md": "31a9f3e64fbab321880f2ca5e2221b459cba69efff983c40d194bb4773cc17fc",
+    "docs\\final\\references.bib": "453056776b88bdb51172910e891f2c5e2d3d912506ef32532fa47c1265cb24bf",
+    "docs\\final\\reproduction_check.md": "980d31c0cedbc82dd381fdeec0e5da3dd8394d4667007a32431ad64e67695428",
+    "scripts\\freeze_final.py": "f270a2f3f7a5c93b455fc2961f142c2323afce44b2a7cdc0ee027fc553444bfa",
+    "scripts\\reproduce_final.py": "b7fc32d3dfdf5ffc5aed29d0bd3d4972415f158f1ad56f5ab56df09c710a4dd1",
+    "scripts\\verify_final.py": "b30cbdbf6d9eecbf7dec76d3b32f3360a0b0c95db6a5d3803b9a57a138c5fe90"
+  },
+  "phase_freezes": {
+    "phase3": "docs/phase3/freeze_manifest.json",
+    "phase4": "docs/phase4/freeze_manifest.json",
+    "phase5": "docs/phase5/freeze_manifest.json",
+    "phase6": "docs/phase6/freeze_manifest.json"
+  },
+  "rules": {
+    "no_post_freeze_rule_changes": true,
+    "historical_freezes_preserved": true
+  }
+}

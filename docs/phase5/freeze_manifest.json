@@ -2,8 +2,8 @@
   "schema_version": 1,
   "phase": 5,
   "status": "frozen",
-  "created_at_utc": "2026-12-05T03:02:16.235832+00:00",
-  "code_version_at_freeze": "9829a4964bcb94fb0c27ae14b671d0e76484e117",
+  "created_at_utc": "2026-12-05T04:09:58.129280+00:00",
+  "code_version_at_freeze": "4994c5f27697721d372600a33941d43eb538a394",
   "seed_commitments": {
     "pilot": [
       61001,
@@ -30,11 +30,11 @@
   "files": {
     "docs\\phase5\\independent_review.md": "21d048007beb630f14a64672adb4e7e79bf2e9af590975f6e388611e79972999",
     "docs\\phase5\\independent_review_resolution.md": "d603e96e8ed729cf7172d0df6b80e7e0e003fcda759168f427c4ce6db2544759",
-    "docs\\phase5\\paper_addendum.md": "e8e2ded35cfdb0c5da740f1874e04cd455253f43319e74ec63a60611ad37b965",
-    "docs\\phase5\\preregistration.md": "fb1ffe10bcc2b77fc74265f8b08ac7776b4e17b5126c752ce30f896d38626e69",
-    "docs\\phase5\\publication_readiness.md": "96d7d5156b02b989ff0c8d784af14c056a13fa445353e767ae54bd40c00c3ab5",
+    "docs\\phase5\\paper_addendum.md": "3fbcdb109a8aff1228f2c493894771d70acf1d8626d22aa9b7a8add34ba404d0",
+    "docs\\phase5\\preregistration.md": "1638ebe3481dab746e016939f01b89a698a9f0c7966f64d73ae5d1c0e21e8615",
+    "docs\\phase5\\publication_readiness.md": "1e06774aa9117f17d2bc3c3349d45a5fd3b290ebcaef2b72170b446e98e3b1a8",
     "docs\\phase5\\README.md": "88a13b3a2547f6b1927bc6a1dc39e5093281ef47a7f45407e4890473b509dd90",
-    "docs\\phase5\\results_report.md": "3a93c5f122d910c06044cd9c0fb678488a6ad1b23c1df94d4478c0278b0810b9",
+    "docs\\phase5\\results_report.md": "d8c13151af3bbb8e0e33160823baf365526837b85eabfe9e009095be44cf28cb",
     "jengalab\\phase5\\__init__.py": "ff39bed5d29b541723906b0efceeaaaf67c87ae84cf0f6850161f6ad5ff5b2ad",
     "jengalab\\phase5\\online_saturation.py": "33f7d1ef635dde59f6343305553f1f8a6eacd276830cd05f679e7f21cdcaa4f0",
     "results\\phase5_analysis\\detector_summary.csv": "3e5acdd4939ef0a15253c206e006da1a82336ad47a83e7e025a9c874ac71b28d",

@@ -1,0 +1,74 @@
+{
+  "schema_version": 1,
+  "phase": 6,
+  "status": "frozen",
+  "created_at_utc": "2026-12-05T04:09:59.607181+00:00",
+  "code_version_at_freeze": "4994c5f27697721d372600a33941d43eb538a394",
+  "seed_commitments": {
+    "dev": [
+      61004,
+      61015
+    ],
+    "confirmatory": [
+      62001,
+      62024
+    ],
+    "noise_seed_base": 63001,
+    "force_noise_cv": [
+      0.0,
+      0.01,
+      0.05,
+      0.1
+    ],
+    "contact_dropout": [
+      0.0,
+      0.05,
+      0.1
+    ],
+    "replicates": 50
+  },
+  "files": {
+    "docs\\phase6\\paper_addendum.md": "183588554969227ea5a48b276a9901732107c04fcaf4abab08a6356e1d579ce7",
+    "docs\\phase6\\preregistration.md": "f3d32c9076831b829c54f0cb16b769997cc7b23a4d87bd11b73f2e99401f5dff",
+    "docs\\phase6\\publication_readiness.md": "92c8dd54f739734a75cc1923b886229f91f35db1b1dacd89bcd6bce32d02911a",
+    "docs\\phase6\\README.md": "883fe0cefb972c1fd7dde113718cab8515d2880ec1eb12d7ed0f64db5bffc0c4",
+    "docs\\phase6\\results_report.md": "7ac8fc91879a011c3fc2ab00bfbb99c0e0d2124ecffae2c86c7cb99896ca8fa0",
+    "jengalab\\phase6\\__init__.py": "7ce3b0cfd2a4cfd3969b82351b97957e6eba97d65a74ea956f947eda55b21815",
+    "jengalab\\phase6\\noise_aggregation.py": "3140b979de222215bcc9f9c1a4dfd01d73365f0053646cd221db9c5055a72ae7",
+    "results\\phase6_analysis\\condition_summary.csv": "0fd83ed78186d440234ef5a682c196e2d933605332234166d6b94e2f264a5cbb",
+    "results\\phase6_analysis\\config_summary.csv": "b85c712ed9f8c417d6878a9a11e428893bf8cd98a4ac8417d568b1bea6c18f5e",
+    "results\\phase6_analysis\\direction_summary.csv": "43b40dad7f91ea2eca53f72e89081b343d9cbe553a78df35018fb04b2883a590",
+    "results\\phase6_analysis\\paired_seed_tests.csv": "60d07ee976f3751b945c89603c07b6d7b47fcb2e5f92f77e37846a62e7c8e645",
+    "results\\phase6_analysis_report.txt": "68d8760d7301eae9c16a496a096511ea45c6c5f6a6cba6de39922e9bca91c5dc",
+    "results\\phase6_analysis_stdout.txt": "263ca4d5e480ffde6a2bf99d9f14d26cba68df9f823b20bec66f27cedd0ab0af",
+    "results\\phase6_contact_traces.jsonl.gz": "3bdc5eef4739cd745cfdb4e142d503410618cb6519e6c613c617a7e92474479c",
+    "results\\phase6_figures\\max_coverage_noise.png": "220cd8a96df5c3108d63e91ac4655899a44b99dfd909f0039bbf76539b71fd4c",
+    "results\\phase6_figures\\max_coverage_noise.svg": "cb5393a79e78eae26e1a21945cb99fb40d7eaca264740305eee29fa2ec2e5be0",
+    "results\\phase6_figures\\neighbor_error_noise.png": "98fc69c8f0a84da3e4469ff705eb1be67045e34eae424739eabbc159e9923f76",
+    "results\\phase6_figures\\neighbor_error_noise.svg": "0e716eacddaf633c31c1b5f9422a7889007a3fcd273e479ecad0310bbf4aaac5",
+    "results\\phase6_figures\\paired_aggregator_effects.png": "fd78d517b6ff1e62513ed0d53acf2f3386d3db8ee8f055fe2f1a8b6ece4cb186",
+    "results\\phase6_figures\\paired_aggregator_effects.svg": "37a72879d3f9cfba427454451f5ad2046001ad10fc3cab6e6cbeb3e02701f797",
+    "results\\phase6_history\\phase6_noise_pre_schema_fix\\neighbor_summary.csv.gz": "20df5f5e59a212a96e865a97025102c593a8643b5aa29a44b7c495756139bfc5",
+    "results\\phase6_history\\phase6_noise_pre_schema_fix\\seed_summary.csv": "6d66aa2542c27a761a973af69c2afb4421fef966e4e6da233fc73d0aff59b3bc",
+    "results\\phase6_history\\phase6_noise_pre_schema_fix\\target_trials.csv.gz": "4b6d66820f5ff05515fe531676ee850a53cc5d60f0266fef8dd0d1fd5f5fed1c",
+    "results\\phase6_history\\phase6_noise_smoke_pre_schema_fix\\neighbor_summary.csv.gz": "529b551c5361e783feb7ed618205f7ddf372624e571900e8b22172f02f4f4d22",
+    "results\\phase6_history\\phase6_noise_smoke_pre_schema_fix\\seed_summary.csv": "c3135e0ea1863d957f0d31311be3043b439edfd07eed787954932b28cc64e0ad",
+    "results\\phase6_history\\phase6_noise_smoke_pre_schema_fix\\target_trials.csv.gz": "e37e0a8d77e8f419158d2e9f3541b92f97ce0bf2b9819a85cea2607637f5d934",
+    "results\\phase6_noise\\neighbor_summary.csv.gz": "6edf690be972f3cdc71c20b26955ca0224d6d0ff664e675c3a28d3fd51d6c301",
+    "results\\phase6_noise\\seed_summary.csv": "24b3e6e86ff34c37ea630797dd64e48dc779269531ddd50c492a1ccd2057e91e",
+    "results\\phase6_noise\\target_trials.csv.gz": "48f44026d23b2748451be712300e6908e899a9cc96a5f2d138d8e3f1571969ec",
+    "scripts\\freeze_phase6.py": "b4e2a1a6edb685ac6314a8489f929ca69b3d078b84d668ecf9c716738d700d10",
+    "scripts\\phase6_analyze.py": "81cad5d1418f7264b7a06486d751d8287d8d118beed10c16e6edc569cd59ec40",
+    "scripts\\phase6_noise_experiment.py": "528d62f37b37e55bb90a6160e274b3f33ae94e969e5c771d15de4a0757abe4d1",
+    "scripts\\phase6_plot_results.py": "6cb3f10a5860819a457ade7e604f3d3d6c78779fb29109365f050e2c991ac3c0",
+    "scripts\\phase6_repair_summaries.py": "da005b0dfe0387db31af62bb8c1274674bde94a75a74c6bbfc289216fc226a2e",
+    "scripts\\reproduce_phase6.py": "2c6f05cae6b6cabef7e6521f3afddfff8b5e060d0104fd182c3e454902d5eb9b",
+    "scripts\\verify_phase6.py": "596a232edf1597d3e0c70642ae073776088cad99262f67f82f4d7f0b4e041825",
+    "tests\\test_phase6_noise_aggregation.py": "195db6982a2079a4664443e669583985c40e6fe943ba505f0e758b42a4432a5a"
+  },
+  "rules": {
+    "historical_test_not_used_for_tuning": true,
+    "no_post_freeze_rule_changes": true,
+    "phase4_phase5_freezes_preserved": true
+  }
+}

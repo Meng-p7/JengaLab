@@ -22,7 +22,7 @@ The primary endpoint was the absolute error of each neighbor's temporal maximum 
 
 ## 3. Results
 
-Speed-only aggregation generalized across all 12 target-direction-rule configurations. The mean neighbor MAE was `8.24e-17`, with a maximum configuration mean of `1.04e-16`. Geometric anchor recovery had a maximum configuration MAE of `1.75e-16`, and max-rule target coverage was 100%. No probe produced a non-target safety violation or structural collapse.
+Speed-only aggregation generalized across all 12 target-direction-rule configurations. The mean neighbor MAE was `8.18e-17`, with a maximum configuration mean of `1.04e-16`. Geometric anchor recovery had a maximum configuration MAE of `1.82e-16`, and max-rule target coverage was 100%. No probe produced a non-target safety violation or structural collapse.
 
 The online filters failed the preregistered improvement hypothesis. There were zero significant improvements, eight significant degradations, and 28 inconclusive comparisons in the primary seed-level analysis. The neighbor-level secondary analysis gave zero improvements, six degradations, and 30 inconclusive results. Dropout rates ranged from 2.7% to 27.5%. All significant degradations occurred for target 52, where rolling filters missed short-lived or heterogeneous contacts. Among contacts that were retained, force-ratio errors remained at machine precision.
 
