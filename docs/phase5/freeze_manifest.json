@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "phase": 5,
+  "status": "frozen",
+  "created_at_utc": "2026-12-05T03:02:16.235832+00:00",
+  "code_version_at_freeze": "9829a4964bcb94fb0c27ae14b671d0e76484e117",
+  "seed_commitments": {
+    "pilot": [
+      61001,
+      61003
+    ],
+    "contact_generalization": [
+      61004,
+      61027
+    ],
+    "targets": [
+      51,
+      52,
+      53
+    ],
+    "directions": [
+      -1,
+      1
+    ],
+    "rules": [
+      "max",
+      "geometric"
+    ]
+  },
+  "files": {
+    "docs\\phase5\\independent_review.md": "21d048007beb630f14a64672adb4e7e79bf2e9af590975f6e388611e79972999",
+    "docs\\phase5\\independent_review_resolution.md": "d603e96e8ed729cf7172d0df6b80e7e0e003fcda759168f427c4ce6db2544759",
+    "docs\\phase5\\paper_addendum.md": "e8e2ded35cfdb0c5da740f1874e04cd455253f43319e74ec63a60611ad37b965",
+    "docs\\phase5\\preregistration.md": "fb1ffe10bcc2b77fc74265f8b08ac7776b4e17b5126c752ce30f896d38626e69",
+    "docs\\phase5\\publication_readiness.md": "96d7d5156b02b989ff0c8d784af14c056a13fa445353e767ae54bd40c00c3ab5",
+    "docs\\phase5\\README.md": "88a13b3a2547f6b1927bc6a1dc39e5093281ef47a7f45407e4890473b509dd90",
+    "docs\\phase5\\results_report.md": "3a93c5f122d910c06044cd9c0fb678488a6ad1b23c1df94d4478c0278b0810b9",
+    "jengalab\\phase5\\__init__.py": "ff39bed5d29b541723906b0efceeaaaf67c87ae84cf0f6850161f6ad5ff5b2ad",
+    "jengalab\\phase5\\online_saturation.py": "33f7d1ef635dde59f6343305553f1f8a6eacd276830cd05f679e7f21cdcaa4f0",
+    "results\\phase5_analysis\\detector_summary.csv": "3e5acdd4939ef0a15253c206e006da1a82336ad47a83e7e025a9c874ac71b28d",
+    "results\\phase5_analysis\\direction_summary.csv": "6f1b26da96be106c04125af6b4bbbce11a2206436a2b04f81a7700c412c2a4db",
+    "results\\phase5_analysis\\neighbor_episodes.csv": "a4f1c139ead59b46eb19ef7c1523fbcc8b9e392869819ce9ad636b1ce7d81fae",
+    "results\\phase5_analysis\\paired_detector_gain.csv": "cb66eb7a68a5f04bef63c2685a4c43fcf7a8541293e64478a88546ce996f1ced",
+    "results\\phase5_analysis\\paired_neighbor_level_secondary.csv": "2072fab79cf20c119b08ab8f1794401b041e911bf63dd6df344bad2355c71433",
+    "results\\phase5_analysis\\target_episodes.csv": "bbfc3d6de80376dec777a903f3a179d2d72c7af1fff2bebac92e907d33346b39",
+    "results\\phase5_analysis\\target_summary.csv": "fa1630e0e916e66559081d01cec113a05450980a7f80d4f74998fe3eb57b3a9d",
+    "results\\phase5_analysis_report.txt": "8e528f71d79d466afb1de9b40b1fffa41af257be2339d85454e9e3843143d85a",
+    "results\\phase5_contact_generalization.jsonl.gz": "8dab2658bb65e1f59035d7ade50de90e10130af54ed6d9ed82d67002220cf2ca",
+    "results\\phase5_figures\\online_detector_dropout.png": "5ca95b77946a207b71061cbcf69808c1599b1be0a4e235ebfc8d37575e045edf",
+    "results\\phase5_figures\\online_detector_dropout.svg": "b19c2981bcae11577149b113eb30e591e5791e6be136f9628cb6ce05bbdd6fe3",
+    "results\\phase5_figures\\online_detector_paired_effect.png": "1ff6e46761895949487b57707be11b452078b2ea909e9a6f382f571b66c32abb",
+    "results\\phase5_figures\\online_detector_paired_effect.svg": "e82a359b1a4cf608de8317c3ab486258bf9eaa94798024c9a155a3bb9af2df24",
+    "results\\phase5_figures\\speed_generalization.png": "bbc49b6f8245625c2874ba0febbc874fcc77b33f828aa6e40e4a6d9bbe66d9fd",
+    "results\\phase5_figures\\speed_generalization.svg": "8343cead71536ca15b3576502cd6d06dab296c376fefa55e4b1fb97e48afdecf",
+    "results\\phase5_history\\phase5_analysis_pre_review\\detector_summary.csv": "b12c20a7f5153f54763188b2f5b8f88e817fe8a731c9fe2f9b4b420c244f6830",
+    "results\\phase5_history\\phase5_analysis_pre_review\\direction_summary.csv": "b326b1eeda66b7212b92aea939a849268d9b0ad50a8b103fbacce8835d84b64f",
+    "results\\phase5_history\\phase5_analysis_pre_review\\neighbor_episodes.csv": "471f9a7b7d7246557ec0a072b70ade423a8fe5ec4d1ecb300169c8361b90777e",
+    "results\\phase5_history\\phase5_analysis_pre_review\\paired_detector_gain.csv": "fa94201c317f233a17fb29dea64d5f87b0939a96172ffb51822d3f61992e85d1",
+    "results\\phase5_history\\phase5_analysis_pre_review\\target_episodes.csv": "9996557793b4cea94a7c4e77721bc9774d52e4f2418a6fd764a9a71abebe3926",
+    "results\\phase5_history\\phase5_analysis_pre_review\\target_summary.csv": "11e20f85e5a42ccdf860f0ed5813b4b771a52e040310831dbda39b08af57f0ba",
+    "results\\phase5_history\\phase5_analysis_report_pre_review.txt": "f08b1c86d758c622ef239eb3c00b436238cd39b036858d02685882e59aa13505",
+    "results\\phase5_history\\phase5_analysis_stdout_pre_review.txt": "5bc07d9f49dc8bccfe1e3bb075590b261e9f0afc72d00f91b786ea240311a348",
+    "results\\phase5_history\\phase5_contact_generalization_pre_review.jsonl.gz": "e05d3e504e992c6b85ec2b85ceb1a4095bec2f5a61751dad03c844b2f75c5356",
+    "results\\phase5_history\\phase5_figures_pre_review\\online_detector_dropout.png": "304ef19b10f4b8f7bb9a396d19eefb674f3affa7d926b1bb84bcc35bff67b94b",
+    "results\\phase5_history\\phase5_figures_pre_review\\online_detector_dropout.svg": "23dde1fecde89f893e8db7ea1665c7b7e6879b1fccf33eed127a24e94816014e",
+    "results\\phase5_history\\phase5_figures_pre_review\\online_detector_paired_effect.png": "983eb78aaa5fdc03eb63b160b9c3cf6427fc8941b49c7e50d4ab5fe8a3550815",
+    "results\\phase5_history\\phase5_figures_pre_review\\online_detector_paired_effect.svg": "1266f6ea63212e2b19a30d6ca863bc376aad190fbeadbf4e5b91b04fc4685496",
+    "results\\phase5_history\\phase5_figures_pre_review\\speed_generalization.png": "642930a9af9b3f946e3ab6e312af7dc3996c8b3c5a1de08d7f120b4a46a65ced",
+    "results\\phase5_history\\phase5_figures_pre_review\\speed_generalization.svg": "43bf53d1c3902236ab024d1199dd2c5469aad071f5c430054ff518f90cf23a47",
+    "results\\phase5_history\\phase5_pilot_pre_review.jsonl": "3970b14e28b7a1f5eced38676fdfe8924ce147b916d97399e809e66cb11d6e24",
+    "results\\phase5_pilot.jsonl": "914582f3518e85e7b59eb87b3a210085b22fa445c8ff54707033008795a70756",
+    "scripts\\freeze_phase5.py": "18d12714bf144b57ac7de5d4f0984955c94ae64dbe3f3c078c8d21bcdb2a7cfd",
+    "scripts\\phase5_analyze.py": "edee63ad3fdcdb769b4db97980692ce8c5a26edf0b12ed89e17d333fc8f1ad4b",
+    "scripts\\phase5_contact_generalization.py": "81e0c14c4cd9453c12b45a61fff6735bd28f83d89ed6035f081256d09036a260",
+    "scripts\\phase5_plot_results.py": "f2545a6ead1940ee6632f23aee7dfcdc2c29a307982741e7afd2fd95e2a77072",
+    "scripts\\reproduce_phase5.py": "47ff957249533f80aeef60f0f6db7332a65d17ca043a017cd5f21ff83838d5b4",
+    "scripts\\verify_phase5.py": "89deb07ec0eb4b688575cdd88e0720eb49cc5927e8ccd107ece617e661ceb129",
+    "tests\\test_phase5_analysis.py": "3f54c2555da7e073d8b568a28be490285dfa78af6d7ad1954ed5150241bcc48f",
+    "tests\\test_phase5_online_saturation.py": "24ec8348479671e3cb082ec11f9437a337d0057185350ba3bb24f4b226dc5c6f"
+  },
+  "rules": {
+    "historical_test_not_used_for_tuning": true,
+    "no_post_freeze_rule_changes": true,
+    "phase4_freeze_preserved": true
+  }
+}

@@ -1,0 +1,144 @@
+     rule  target  direction detector  n_episodes          mae  dropout_rate
+geometric      51         -1 plateau5          78 6.410256e-02      0.064103
+geometric      51         -1    speed          78 8.113168e-17      0.000000
+geometric      51         -1 stable10          78 7.692308e-02      0.076923
+geometric      51         -1  stable5          78 6.410256e-02      0.064103
+geometric      51          1 plateau5          77 5.194805e-02      0.051948
+geometric      51          1    speed          77 8.434811e-17      0.000000
+geometric      51          1 stable10          77 5.194805e-02      0.051948
+geometric      51          1  stable5          77 5.194805e-02      0.051948
+geometric      52         -1 plateau5          98 1.530612e-01      0.153061
+geometric      52         -1    speed          98 6.259166e-17      0.000000
+geometric      52         -1 stable10          98 2.448980e-01      0.244898
+geometric      52         -1  stable5          98 1.530612e-01      0.153061
+geometric      52          1 plateau5         102 1.960784e-01      0.196078
+geometric      52          1    speed         102 6.313033e-17      0.000000
+geometric      52          1 stable10         102 2.549020e-01      0.254902
+geometric      52          1  stable5         102 1.960784e-01      0.196078
+geometric      53         -1 plateau5          83 7.228916e-02      0.072289
+geometric      53         -1    speed          83 8.293232e-17      0.000000
+geometric      53         -1 stable10          83 1.325301e-01      0.132530
+geometric      53         -1  stable5          83 7.228916e-02      0.072289
+geometric      53          1 plateau5          81 3.703704e-02      0.037037
+geometric      53          1    speed          81 8.258140e-17      0.000000
+geometric      53          1 stable10          81 1.111111e-01      0.111111
+geometric      53          1  stable5          81 3.703704e-02      0.037037
+      max      51         -1 plateau5          75 4.000000e-02      0.040000
+      max      51         -1    speed          75 1.036208e-16      0.000000
+      max      51         -1 stable10          75 4.000000e-02      0.040000
+      max      51         -1  stable5          75 4.000000e-02      0.040000
+      max      51          1 plateau5          77 5.194805e-02      0.051948
+      max      51          1    speed          77 9.948752e-17      0.000000
+      max      51          1 stable10          77 6.493506e-02      0.064935
+      max      51          1  stable5          77 5.194805e-02      0.051948
+      max      52         -1 plateau5          99 1.515152e-01      0.151515
+      max      52         -1    speed          99 7.233271e-17      0.000000
+      max      52         -1 stable10          99 2.323232e-01      0.232323
+      max      52         -1  stable5          99 1.515152e-01      0.151515
+      max      52          1 plateau5         100 1.400000e-01      0.140000
+      max      52          1    speed         100 7.216450e-17      0.000000
+      max      52          1 stable10         100 2.700000e-01      0.270000
+      max      52          1  stable5         100 1.400000e-01      0.140000
+      max      53         -1 plateau5          80 5.000000e-02      0.050000
+      max      53         -1    speed          80 9.298118e-17      0.000000
+      max      53         -1 stable10          80 1.000000e-01      0.100000
+      max      53         -1  stable5          80 5.000000e-02      0.050000
+      max      53          1 plateau5          82 6.097561e-02      0.060976
+      max      53          1    speed          82 9.139031e-17      0.000000
+      max      53          1 stable10          82 1.219512e-01      0.121951
+      max      53          1  stable5          82 6.097561e-02      0.060976
+
+target summary
+     rule  target  direction detector  n   target_mae  coverage  anchor_selection_rate  mean_selected_neighbors  safety_rate  collapse_rate
+geometric      51         -1 plateau5 24 1.723159e-16       NaN                    1.0                 3.041667          0.0            0.0
+geometric      51         -1    speed 24 1.723159e-16       NaN                    1.0                 3.250000          0.0            0.0
+geometric      51         -1 stable10 24 1.723159e-16       NaN                    1.0                 3.000000          0.0            0.0
+geometric      51         -1  stable5 24 1.723159e-16       NaN                    1.0                 3.041667          0.0            0.0
+geometric      51          1 plateau5 24 1.653770e-16       NaN                    1.0                 3.041667          0.0            0.0
+geometric      51          1    speed 24 1.746288e-16       NaN                    1.0                 3.208333          0.0            0.0
+geometric      51          1 stable10 24 1.746288e-16       NaN                    1.0                 3.041667          0.0            0.0
+geometric      51          1  stable5 24 1.746288e-16       NaN                    1.0                 3.041667          0.0            0.0
+geometric      52         -1 plateau5 24 1.341519e-16       NaN                    1.0                 3.458333          0.0            0.0
+geometric      52         -1    speed 24 1.595946e-16       NaN                    1.0                 4.083333          0.0            0.0
+geometric      52         -1 stable10 24 1.341519e-16       NaN                    1.0                 3.083333          0.0            0.0
+geometric      52         -1  stable5 24 1.341519e-16       NaN                    1.0                 3.458333          0.0            0.0
+geometric      52          1 plateau5 24 1.202742e-16       NaN                    1.0                 3.416667          0.0            0.0
+geometric      52          1    speed 24 1.480297e-16       NaN                    1.0                 4.250000          0.0            0.0
+geometric      52          1 stable10 24 1.202742e-16       NaN                    1.0                 3.166667          0.0            0.0
+geometric      52          1  stable5 24 1.202742e-16       NaN                    1.0                 3.416667          0.0            0.0
+geometric      53         -1 plateau5 24 1.584381e-16       NaN                    1.0                 3.208333          0.0            0.0
+geometric      53         -1    speed 24 1.653770e-16       NaN                    1.0                 3.458333          0.0            0.0
+geometric      53         -1 stable10 24 1.584381e-16       NaN                    1.0                 3.000000          0.0            0.0
+geometric      53         -1  stable5 24 1.584381e-16       NaN                    1.0                 3.208333          0.0            0.0
+geometric      53          1 plateau5 24 1.630640e-16       NaN                    1.0                 3.250000          0.0            0.0
+geometric      53          1    speed 24 1.746288e-16       NaN                    1.0                 3.375000          0.0            0.0
+geometric      53          1 stable10 24 1.630640e-16       NaN                    1.0                 3.000000          0.0            0.0
+geometric      53          1  stable5 24 1.630640e-16       NaN                    1.0                 3.250000          0.0            0.0
+      max      51         -1 plateau5 24 3.878089e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      51         -1    speed 24 3.878089e-02       1.0                    1.0                 3.125000          0.0            0.0
+      max      51         -1 stable10 24 3.878089e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      51         -1  stable5 24 3.878089e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      51          1 plateau5 24 3.878089e-02       1.0                    1.0                 3.041667          0.0            0.0
+      max      51          1    speed 24 3.878089e-02       1.0                    1.0                 3.208333          0.0            0.0
+      max      51          1 stable10 24 3.878089e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      51          1  stable5 24 3.878089e-02       1.0                    1.0                 3.041667          0.0            0.0
+      max      52         -1 plateau5 24 2.596334e-02       1.0                    1.0                 3.500000          0.0            0.0
+      max      52         -1    speed 24 2.596334e-02       1.0                    1.0                 4.125000          0.0            0.0
+      max      52         -1 stable10 24 2.937987e-02       1.0                    1.0                 3.166667          0.0            0.0
+      max      52         -1  stable5 24 2.596334e-02       1.0                    1.0                 3.500000          0.0            0.0
+      max      52          1 plateau5 24 2.586261e-02       1.0                    1.0                 3.583333          0.0            0.0
+      max      52          1    speed 24 2.586261e-02       1.0                    1.0                 4.166667          0.0            0.0
+      max      52          1 stable10 24 2.596334e-02       1.0                    1.0                 3.041667          0.0            0.0
+      max      52          1  stable5 24 2.586261e-02       1.0                    1.0                 3.583333          0.0            0.0
+      max      53         -1 plateau5 24 1.705690e-02       1.0                    1.0                 3.166667          0.0            0.0
+      max      53         -1    speed 24 1.705690e-02       1.0                    1.0                 3.333333          0.0            0.0
+      max      53         -1 stable10 24 2.198274e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      53         -1  stable5 24 1.705690e-02       1.0                    1.0                 3.166667          0.0            0.0
+      max      53          1 plateau5 24 1.705690e-02       1.0                    1.0                 3.208333          0.0            0.0
+      max      53          1    speed 24 1.589727e-02       1.0                    1.0                 3.416667          0.0            0.0
+      max      53          1 stable10 24 2.198274e-02       1.0                    1.0                 3.000000          0.0            0.0
+      max      53          1  stable5 24 1.705690e-02       1.0                    1.0                 3.208333          0.0            0.0
+
+paired detector gain
+     rule  target  extraction_direction detector baseline  n_pairs  mean_abs_error_difference        ci_low  ci_high  dropout_rate  p_value   p_holm comparison_direction
+geometric      51                    -1  stable5    speed       24                   0.052083  1.041667e-02 0.093750      0.052083 0.282649 1.000000         inconclusive
+geometric      51                    -1 stable10    speed       24                   0.062500  2.083333e-02 0.104167      0.062500 0.154084 1.000000         inconclusive
+geometric      51                    -1 plateau5    speed       24                   0.052083  1.041667e-02 0.093750      0.052083 0.283371 1.000000         inconclusive
+geometric      51                     1  stable5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.971988 1.000000         inconclusive
+geometric      51                     1 stable10    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.971988 1.000000         inconclusive
+geometric      51                     1 plateau5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.971988 1.000000         inconclusive
+geometric      52                    -1  stable5    speed       24                   0.143750  9.369792e-02 0.193750      0.143750 0.001230 0.034440          degradation
+geometric      52                    -1 stable10    speed       24                   0.231250  1.833333e-01 0.277083      0.231250 0.000050 0.001785          degradation
+geometric      52                    -1 plateau5    speed       24                   0.143750  9.369792e-02 0.193750      0.143750 0.001230 0.034440          degradation
+geometric      52                     1  stable5    speed       24                   0.189583  1.416667e-01 0.235417      0.189583 0.000149 0.004777          degradation
+geometric      52                     1 stable10    speed       24                   0.243750  1.916667e-01 0.291667      0.243750 0.000058 0.002039          degradation
+geometric      52                     1 plateau5    speed       24                   0.189583  1.416667e-01 0.235417      0.189583 0.000149 0.004777          degradation
+geometric      53                    -1  stable5    speed       24                   0.062500  2.083333e-02 0.104167      0.062500 0.219633 1.000000         inconclusive
+geometric      53                    -1 stable10    speed       24                   0.114583  6.250000e-02 0.166667      0.114583 0.003195 0.076687         inconclusive
+geometric      53                    -1 plateau5    speed       24                   0.062500  2.083333e-02 0.104167      0.062500 0.219633 1.000000         inconclusive
+geometric      53                     1  stable5    speed       24                   0.031250 -1.657625e-17 0.062500      0.031250 0.505312 1.000000         inconclusive
+geometric      53                     1 stable10    speed       24                   0.093750  5.208333e-02 0.145833      0.093750 0.037636 0.790353         inconclusive
+geometric      53                     1 plateau5    speed       24                   0.031250 -1.946745e-17 0.062500      0.031250 0.304568 1.000000         inconclusive
+      max      51                    -1  stable5    speed       24                   0.031250 -1.004212e-17 0.062500      0.031250 0.958284 1.000000         inconclusive
+      max      51                    -1 stable10    speed       24                   0.031250 -1.004212e-17 0.062500      0.031250 0.958284 1.000000         inconclusive
+      max      51                    -1 plateau5    speed       24                   0.031250 -1.387779e-17 0.062500      0.031250 0.626354 1.000000         inconclusive
+      max      51                     1  stable5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.811729 1.000000         inconclusive
+      max      51                     1 stable10    speed       24                   0.052083  1.041667e-02 0.093750      0.052083 0.382452 1.000000         inconclusive
+      max      51                     1 plateau5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.971910 1.000000         inconclusive
+      max      52                    -1  stable5    speed       24                   0.139583  9.166667e-02 0.189583      0.139583 0.000786 0.023585          degradation
+      max      52                    -1 stable10    speed       24                   0.216667  1.645833e-01 0.264583      0.216667 0.000081 0.002762          degradation
+      max      52                    -1 plateau5    speed       24                   0.139583  9.166667e-02 0.189583      0.139583 0.000789 0.023585          degradation
+      max      52                     1  stable5    speed       24                   0.127083  7.708333e-02 0.177083      0.127083 0.002828 0.073540         inconclusive
+      max      52                     1 stable10    speed       24                   0.247917  1.875000e-01 0.302083      0.247917 0.000082 0.002762          degradation
+      max      52                     1 plateau5    speed       24                   0.127083  7.708333e-02 0.177083      0.127083 0.002837 0.073540         inconclusive
+      max      53                    -1  stable5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.368312 1.000000         inconclusive
+      max      53                    -1 stable10    speed       24                   0.083333  4.166667e-02 0.135417      0.083333 0.014912 0.328065         inconclusive
+      max      53                    -1 plateau5    speed       24                   0.041667  1.041667e-02 0.083333      0.041667 0.503720 1.000000         inconclusive
+      max      53                     1  stable5    speed       24                   0.052083  1.041667e-02 0.093750      0.052083 0.284810 1.000000         inconclusive
+      max      53                     1 stable10    speed       24                   0.104167  5.208333e-02 0.156250      0.104167 0.007089 0.163038         inconclusive
+      max      53                     1 plateau5    speed       24                   0.052083  1.041667e-02 0.093750      0.052083 0.505574 1.000000         inconclusive
+
+direction summary
+comparison_direction  n
+         degradation 10
+        inconclusive 26
