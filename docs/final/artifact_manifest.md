@@ -5,6 +5,9 @@
 | Artifact | Path | Status |
 |---|---|---|
 | Main manuscript | `docs/final/paper.md` | Complete draft with six figures |
+| Rendered paper | `docs/final/paper.pdf` | 12-page PDF with six embedded figures |
+| PDF renderer | `scripts/render_final_pdf.py` | Markdown/ReportLab build script |
+| PDF dependencies | `requirements-pdf.txt` | Local Python dependencies |
 | Bibliography | `docs/final/references.bib` | 20 verified references |
 | Package guide | `docs/final/README.md` | This package |
 | Adversarial review | `docs/final/adversarial_review.md` | Independent review; P1/P2 repairs incorporated |

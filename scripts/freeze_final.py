@@ -34,7 +34,10 @@ def main() -> int:
     patterns = [
         "docs/final/*.md",
         "docs/final/*.bib",
+        "docs/final/*.pdf",
         "docs/final/freeze_manifest.json",
+        "requirements-pdf.txt",
+        "scripts/render_final_pdf.py",
         "scripts/reproduce_final.py",
         "scripts/freeze_final.py",
         "scripts/verify_final.py",

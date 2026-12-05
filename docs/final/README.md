@@ -5,6 +5,7 @@ This directory contains the converged manuscript rather than a phase-by-phase na
 ## Main files
 
 - `paper.md` — complete manuscript draft.
+- `paper.pdf` — rendered 12-page PDF with six figures.
 - `references.bib` — 20 verified references used by the manuscript.
 - `artifact_manifest.md` — code, data, figure, review, and reproduction map.
 - `adversarial_review.md` — final independent adversarial review.

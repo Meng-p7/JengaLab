@@ -12,6 +12,7 @@ Date: 2026-12-05
 | `scripts/verify_phase6.py` | 37 files, 0 mismatch |
 | `scripts/verify_final.py` | 10 files, 0 mismatch |
 | Final manuscript figure links | 6/6 resolve |
+| PDF validation | 12 pages; 6 figures embedded; text extraction checked; homepage/figure/reference pages visually inspected |
 | Bibliography | 20 unique entries |
 
 ## Pipeline execution
