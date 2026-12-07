@@ -12,8 +12,19 @@ Date: 2026-12-05
 | `scripts/verify_phase6.py` | 37 files, 0 mismatch |
 | `scripts/verify_final.py` | 10 files, 0 mismatch |
 | Final manuscript figure links | 6/6 resolve |
-| PDF validation | 12 pages; 6 figures embedded; text extraction checked; homepage/figure/reference pages visually inspected |
+| PDF validation | 12 pages; text extraction checked; homepage/figure/reference pages visually inspected |
 | Bibliography | 20 unique entries |
+
+> **Correction, 2026-12-07.** This table originally recorded "6 figures embedded"
+> on the PDF validation row. That claim was wrong: the 2026-12-05 `paper.pdf`
+> contained **zero** embedded images. Python-Markdown wraps `![alt](src)` in
+> `<p><img></p>`, and `scripts/render_final_pdf.py` only looked for top-level
+> `<img>` elements, so all six figures were silently dropped while the build
+> still reported success. The "6/6 resolve" figure-link check above was and
+> remains correct — it verifies that the Markdown links point at existing files,
+> not that the images reach the PDF. The manuscript now uses a
+> manuscript-specific renderer at `docs/final/render_paper_pdf.py`; the current
+> `paper.pdf` is 18 pages with 12 embedded figures and 12 captions.
 
 ## Pipeline execution
 

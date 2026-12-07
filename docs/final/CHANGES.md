@@ -106,36 +106,64 @@ artifact.
 
 ---
 
-## 3. MuJoCo screenshot
+## 3. MuJoCo screenshot — slot filled
 
-One slot is reserved, in **Figure 4 panel (c)**, drawn as an empty dashed frame
-carrying the required camera specification. See `MUJOCO_SCREENSHOT_GUIDE.md`
-for the exact view, the file name (`docs/final/figures/mujoco_tower.png`) and
-the two ways to install it.
+**Figure 4 panel (c) now carries a real MuJoCo render** of the settled initial
+state. It is produced by `docs/final/figures/src/capture_mujoco_tower.py`, which
+builds the environment from `jengalab.simulation.JengaEnvironment`, resets to
+seed 0, settles for 1.0 s — the same default `scripts/run_benchmark.py` uses —
+and renders offscreen with MuJoCo 4.1.0 at 1720 x 2400 px.
 
-No MuJoCo process was started. No new simulation was run. No image was generated
-by a model.
+No new experiment was run and no result file was read or written: the capture
+touches only `docs/final/figures/`. The script refuses to publish a frame if the
+tower is not at rest. Measured state of the captured frame: residual speed
+1.51e-6 m/s, 624 active contacts, maximum tilt 0.004 deg, 0 fallen blocks,
+tower height 0.2675 m.
+
+Two deviations from a plain viewer screenshot, both recorded in
+`MUJOCO_SCREENSHOT_GUIDE.md`:
+
+1. The headlight is raised from the default (diffuse 0.4, ambient 0.1) to
+   (0.90, 0.15). The MJCF declares one downward light, so with the default
+   headlight every vertical face renders almost black and the layer boundaries
+   are unreadable at print size. `vis.headlight` is a `<visual>` rendering
+   setting; geometry, mass, friction, contacts, solver and integrator are
+   untouched.
+2. Target block 51 is tinted blue and anchor 48 green, matching the colour key
+   already used by Figure 4a. This is a geom material override applied before
+   rendering, not an overlay. `mujoco_tower_plain.png` is the identical frame
+   with the model's own wood colours.
 
 ---
 
 ## 4. Contradictions and observations found
 
-These are **reported, not fixed**. No research result, report or record was
-altered.
+These are **reported, not silently fixed**. No research result or experimental
+record was altered.
 
-### 4.1 The PDF validation claim in two frozen documents is false
+### 4.1 The PDF validation claim in two frozen documents was false — now corrected
 
-| Document | Claim | Verified state |
+| Document | Original claim | Verified state |
 |---|---|---|
-| `docs/final/reproduction_check.md` | "PDF validation \| 12 pages; 6 figures embedded" | The committed `paper.pdf` had **0** embedded images |
+| `docs/final/reproduction_check.md` | "PDF validation \| 12 pages; 6 figures embedded" | The 2026-12-05 `paper.pdf` had **0** embedded images |
 | `docs/final/artifact_manifest.md` | "Rendered paper \| `docs/final/paper.pdf` \| 12-page PDF with six embedded figures" | same |
 
 Both documents also state "Final manuscript figure links \| 6/6 resolve", which
 **is** true: the six Markdown links resolved to real files. The failure was
 purely in the renderer. The link check appears to have been mistaken for an
-embedding check. This is a documentation defect in two frozen records, not a
-scientific one, and it is now moot for the delivered PDF — but the two documents
-should be corrected by the author.
+embedding check.
+
+**Corrected on 2026-12-07 at the author's request.** Both documents now state
+the verified finding and carry a dated correction note that preserves the
+original claim rather than silently rewriting it. `artifact_manifest.md` also
+records that the six phase figures are retained but no longer referenced by the
+manuscript, and that `scripts/render_final_pdf.py` is superseded for the
+manuscript by `docs/final/render_paper_pdf.py`.
+
+Both files are hash-frozen in `docs/final/freeze_manifest.json`, so
+`scripts/verify_final.py` now reports four mismatches: `paper.md` and
+`paper.pdf` (changed by the figure rebuild) plus these two documents. The
+manifest was deliberately **not** refreshed — see section 7.
 
 ### 4.2 `plateau5` and `stable5` produce identical selections on all 12 Phase-5 configurations
 
@@ -184,31 +212,47 @@ docs/final/MUJOCO_SCREENSHOT_GUIDE.md            new
 docs/final/render_paper_pdf.py                   new
 docs/final/figures/fig01..fig12  (svg/pdf/png)   new, 36 files
 docs/final/figures/data/*.csv                    new, 4 derived tables
-docs/final/figures/src/*.py                      new, 15 modules
+docs/final/figures/src/*.py                      new, 16 modules
+docs/final/figures/mujoco_tower.png              new, real MuJoCo render (Figure 4c)
+docs/final/figures/mujoco_tower_plain.png        new, same frame untinted
 ```
 
 ## 6. Files modified
 
 | File | Change |
 |---|---|
-| `docs/final/paper.md` | Six old figure references replaced by twelve new ones, each with a caption. **No body text, no number, no claim and no reference entry was changed.** |
+| `docs/final/paper.md` | Six old figure references replaced by twelve new ones, each with a caption; the Figure 4 caption now describes panel (c) as a real render. **No body text, no number, no claim and no reference entry was changed.** |
 | `docs/final/paper.pdf` | Regenerated from the updated `paper.md`. |
+| `docs/final/figure_plan.md` | Figure 4 entry and the screenshot section updated for the filled slot. |
+| `docs/final/MUJOCO_SCREENSHOT_GUIDE.md` | Rewritten: the slot is filled, with the capture specification and both deviations. |
+| `docs/final/reproduction_check.md` | False "6 figures embedded" claim corrected, with a dated note preserving the original. |
+| `docs/final/artifact_manifest.md` | Manuscript and figure counts corrected, renderer superseded, phase figures marked retained but unreferenced. |
 
 ## 7. Files deliberately not touched
 
 `results/**`, `docs/phase2/**` … `docs/phase6/**`, `jengalab/**`, `scripts/**`,
 `tests/**`, `configs/**`, `artifacts/**`, `docs/final/references.bib`,
 `docs/final/freeze_manifest.json`, `docs/final/adversarial_review.md`,
-`docs/final/adversarial_review_resolution.md`, `docs/final/reproduction_check.md`,
-`docs/final/artifact_manifest.md`, `docs/final/README.md`, and the repository
-`README.md`.
+`docs/final/adversarial_review_resolution.md`, `docs/final/README.md`, and the
+repository `README.md`.
+
+`docs/final/freeze_manifest.json` is the one file that is now knowingly stale.
+It pins hashes for `paper.md`, `paper.pdf`, `reproduction_check.md` and
+`artifact_manifest.md`, all four of which changed for the reasons above.
+Refreshing a freeze manifest is a research-integrity decision, so it was left
+for the author: re-running `scripts/freeze_final.py` would clear all four
+mismatches.
 
 ## 8. Rebuilding
 
 ```powershell
+.\.venv\Scripts\python.exe docs/final/figures/src/capture_mujoco_tower.py
 .\.venv\Scripts\python.exe docs/final/figures/src/build_all_figures.py
 .\.venv\Scripts\python.exe docs/final/render_paper_pdf.py
 ```
+
+The first line is only needed to re-render Figure 4c; `build_all_figures.py`
+picks up whatever is already at `docs/final/figures/mujoco_tower.png`.
 
 ## 9. Skill attribution
 

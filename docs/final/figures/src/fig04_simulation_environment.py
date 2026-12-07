@@ -9,21 +9,24 @@ Panel (a) uses an oblique projection of the top two layers rather than a flat
 elevation, because a flat elevation collapses one of the two alternating block
 orientations into a single band and would misattribute the anchor block.
 
-Panel (c) is a **reserved slot for a real MuJoCo screenshot**.  It is drawn as
-an empty dashed frame with the required camera view written inside it.  No
-generated or simulated imagery is placed anywhere in this figure set.
+Panel (c) is a **real MuJoCo render** of the settled initial state, produced by
+``capture_mujoco_tower.py`` from the repository's own environment.  It is the
+only rendered simulation frame in this figure set; if the PNG is missing the
+panel falls back to a dashed placeholder carrying the required camera view.
 """
 
 from __future__ import annotations
 
+import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
-from matplotlib.patches import Polygon
+from matplotlib.patches import Polygon, Rectangle
 
 from jengalab_figstyle import (
     AMBER,
     BLUE,
     DATA_DIR,
+    FIGURE_DIR,
     GREEN,
     HAIRLINE,
     INK,
@@ -66,6 +69,8 @@ TOP_SCALE = 0.55
 
 # ---- screenshot slot ---------------------------------------------------------
 SHOT_X0, SHOT_Y0, SHOT_W, SHOT_H = 126.0, 48.0, 43.0, 60.0
+#: Real MuJoCo render, written by capture_mujoco_tower.py.
+SHOT_PATH = FIGURE_DIR / "mujoco_tower.png"
 
 # ---- ramp panel --------------------------------------------------------------
 RAMP_BOX = (3.0, 3.6, W - 6.0, 29.0)
@@ -227,30 +232,63 @@ def draw_top_view(ax) -> None:
     label(ax, cx, cy - 40 * TOP_SCALE, "amber: contact patches of block 51", size=5.6, color=AMBER)
 
 
-def draw_screenshot_slot(ax) -> None:
-    dashed_frame(ax, SHOT_X0, SHOT_Y0, SHOT_W, SHOT_H)
-    label(
-        ax,
-        SHOT_X0 + SHOT_W / 2,
-        SHOT_Y0 + SHOT_H - 8.0,
-        "Reserved for a real\nMuJoCo screenshot",
-        size=6.6,
-        weight="bold",
-        color=INK,
+def draw_screenshot_slot(fig, ax) -> None:
+    """Place the real MuJoCo render of the settled initial state in panel (c).
+
+    ``mujoco_tower.png`` is produced by ``capture_mujoco_tower.py`` from the
+    repository's own environment. If the file is absent the slot falls back to
+    the dashed placeholder, so the figure still builds.
+    """
+    if not SHOT_PATH.exists():
+        dashed_frame(ax, SHOT_X0, SHOT_Y0, SHOT_W, SHOT_H)
+        label(
+            ax,
+            SHOT_X0 + SHOT_W / 2,
+            SHOT_Y0 + SHOT_H - 8.0,
+            "Reserved for a real\nMuJoCo screenshot",
+            size=6.6,
+            weight="bold",
+            color=INK,
+        )
+        label(
+            ax,
+            SHOT_X0 + SHOT_W / 2,
+            SHOT_Y0 + SHOT_H / 2 - 4.0,
+            "Required view\n\n"
+            "elevated 3/4 view of the\n"
+            "54-block tower;\n"
+            "target 51 and layer-16\n"
+            "anchor 48 both visible.\n\n"
+            "figures/mujoco_tower.png",
+            size=5.6,
+            color=INK_MUTED,
+        )
+        return
+
+    ax_img = fig.add_axes(
+        [SHOT_X0 / W, SHOT_Y0 / H, SHOT_W / W, SHOT_H / H]
+    )
+    ax_img.imshow(plt.imread(SHOT_PATH))
+    ax_img.set_axis_off()
+    ax_img.set_zorder(2)
+    # hairline frame, drawn on the canvas so it stays a vector object
+    ax.add_patch(
+        Rectangle(
+            (SHOT_X0, SHOT_Y0),
+            SHOT_W,
+            SHOT_H,
+            fill=False,
+            edgecolor=INK,
+            linewidth=0.6,
+            zorder=6,
+        )
     )
     label(
         ax,
         SHOT_X0 + SHOT_W / 2,
-        SHOT_Y0 + SHOT_H / 2 - 4.0,
-        "Required view\n\n"
-        "elevated 3/4 view of the\n"
-        "54-block tower;\n"
-        "target 51 and layer-16\n"
-        "anchor 48 both visible;\n"
-        "probe arrow along the\n"
-        "target's long axis.\n\n"
-        "figures/mujoco_tower.png",
-        size=5.6,
+        SHOT_Y0 - 2.6,
+        "target 51 blue, anchor 48 green",
+        size=5.3,
         color=INK_MUTED,
     )
 
@@ -322,7 +360,7 @@ def build():
     draw_silhouette(ax)
     draw_oblique(ax)
     draw_top_view(ax)
-    draw_screenshot_slot(ax)
+    draw_screenshot_slot(fig, ax)
     draw_legend(ax)
     draw_ramp(fig, ax)
 

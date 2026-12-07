@@ -4,9 +4,10 @@
 
 | Artifact | Path | Status |
 |---|---|---|
-| Main manuscript | `docs/final/paper.md` | Complete draft with six figures |
-| Rendered paper | `docs/final/paper.pdf` | 12-page PDF with six embedded figures |
-| PDF renderer | `scripts/render_final_pdf.py` | Markdown/ReportLab build script |
+| Main manuscript | `docs/final/paper.md` | Complete draft with twelve figures |
+| Rendered paper | `docs/final/paper.pdf` | 18-page PDF with twelve embedded figures |
+| PDF renderer | `scripts/render_final_pdf.py` | Markdown/ReportLab build script; superseded for the manuscript |
+| Manuscript renderer | `docs/final/render_paper_pdf.py` | Builds `paper.pdf`; fixes the dropped-image defect |
 | PDF dependencies | `requirements-pdf.txt` | Local Python dependencies |
 | Bibliography | `docs/final/references.bib` | 20 verified references |
 | Package guide | `docs/final/README.md` | This package |
@@ -38,6 +39,16 @@
 
 ## Figures
 
+The final manuscript uses the twelve-figure system in `docs/final/figures/`,
+built by `docs/final/figures/src/build_all_figures.py`. Every figure is
+exported as editable SVG, vector PDF and 300 dpi PNG. Figure 4c is a real
+MuJoCo render of the settled initial state, produced by
+`docs/final/figures/src/capture_mujoco_tower.py`.
+
+The six phase figures below are frozen phase artifacts. They are retained and
+still verified by their phase manifests, but the final manuscript no longer
+references them.
+
 - `results/phase4_figures/graph_identifiability.png`
 - `results/phase4_figures/saturated_recovery.png`
 - `results/phase5_figures/speed_generalization.png`
@@ -46,6 +57,10 @@
 - `results/phase6_figures/max_coverage_noise.png`
 
 SVG versions are stored beside each PNG.
+
+> **Correction, 2026-12-07.** This manifest previously described `paper.pdf` as
+> a "12-page PDF with six embedded figures". The 2026-12-05 file embedded no
+> images at all; see the correction note in `docs/final/reproduction_check.md`.
 
 ## Reviews and freezes
 

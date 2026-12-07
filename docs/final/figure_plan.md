@@ -134,20 +134,25 @@ pipeline (5), then the six results figures (6–12).
 
 ### Figure 4 — Simulation environment and probe
 
-- **Purpose.** Show the physical setting that the audit is about, and reserve an explicit
-  slot for the real MuJoCo screenshot.
+- **Purpose.** Show the physical setting that the audit is about, with a real
+  MuJoCo render of the scene alongside the schematic.
 - **Content.**
   - (a) Tower schematic: 18 layers × 3 blocks with alternating yaw, drawn to scale from
     `configs/physics_default.yaml` (75 × 25 × 15 mm blocks, 0.1 mm layer gap, 0.2 mm
     in-layer gap). Target block 51, predefined anchor 48, neighbours 49/50/52 highlighted.
-  - (b) **Reserved frame for the real MuJoCo screenshot**, drawn as a dashed placeholder
-    with the required camera view written inside it. Never filled with generated imagery.
-  - (c) Probe force ramp: 0 → 0.22 N over 0.45 s along the target's long axis, with the
+  - (b) Top view of layer 17 over layer 16, showing that block 51 crosses all three blocks
+    beneath it and touches block 52 beside it — four neighbour contacts.
+  - (c) **Real MuJoCo render** of the settled initial state, produced by
+    `docs/final/figures/src/capture_mujoco_tower.py` from the repository's own
+    environment. Target 51 tinted blue, anchor 48 green, matching panel (a).
+  - (d) Probe force ramp: 0 → 0.22 N over 0.45 s along the target's long axis, with the
     10 mm target-displacement cap and 15 mm non-target cap marked.
 - **Position.** §4.1 (Figure 4).
 - **Data source.** `configs/physics_default.yaml`; `results/phase4_contact_trace_audit.jsonl`
-  → `metadata.action`; manuscript §4.1–§4.2.
-- **Method.** Vector diagram drawn to scale; the ramp uses the recorded action parameters.
+  → `metadata.action`; manuscript §4.1–§4.2; panel (c) is rendered live from
+  `jengalab/simulation.py`.
+- **Method.** Vector diagram drawn to scale; the ramp uses the recorded action parameters;
+  panel (c) is an offscreen MuJoCo render, not a redrawn illustration.
 
 ### Figure 5 — Measurement pipeline and the observable/oracle boundary
 
@@ -281,11 +286,12 @@ pipeline (5), then the six results figures (6–12).
 
 ## 4. MuJoCo screenshot slots
 
-Exactly **one** real-screenshot slot is reserved, in Figure 2 panel (b). It is rendered as a
-dashed placeholder frame with the required view written inside it, and the manuscript
-renderer will substitute the image once supplied. No generated or simulated imagery is used
-anywhere in the figure set. See `MUJOCO_SCREENSHOT_GUIDE.md` for the exact camera
-specification and file name.
+Exactly **one** real-simulation slot exists, in Figure 4 panel (c). It is **filled**: the
+panel shows a real MuJoCo render of the settled initial state, produced by
+`docs/final/figures/src/capture_mujoco_tower.py` from the repository's own environment.
+No generated or simulated-for-display imagery is used anywhere in the figure set. See
+`MUJOCO_SCREENSHOT_GUIDE.md` for the capture specification, the one lighting deviation and
+how to replace the image.
 
 ---
 
@@ -295,7 +301,7 @@ specification and file name.
 docs/final/
 ├── figure_plan.md                    # this file
 ├── CHANGES.md                        # change notes + contradiction log
-├── MUJOCO_SCREENSHOT_GUIDE.md        # what to capture, where it goes
+├── MUJOCO_SCREENSHOT_GUIDE.md        # capture spec for Figure 4c; slot now filled
 ├── render_paper_pdf.py               # paper-specific renderer (fixes the image bug)
 ├── figures/
 │   ├── fig01_measurement_framework.{svg,pdf,png}
@@ -310,11 +316,14 @@ docs/final/
 │   ├── fig10_phase5_generalization_dropout.{svg,pdf,png}
 │   ├── fig11_phase6_noise_coverage.{svg,pdf,png}
 │   ├── fig12_decision_relevance.{svg,pdf,png}
+│   ├── mujoco_tower.png              # real MuJoCo render, Figure 4c
+│   ├── mujoco_tower_plain.png        # same frame, untinted
 │   ├── data/                         # figure source data, derived read-only from results/
 │   └── src/                          # all plotting code
 │       ├── jengalab_figstyle.py      # shared palette, typography, export helpers
 │       ├── extract_figure_data.py    # results/ -> figures/data/ (read-only derivation)
 │       ├── fig01_*.py … fig12_*.py
+│       ├── capture_mujoco_tower.py   # renders Figure 4c from jengalab/simulation.py
 │       └── build_all_figures.py
 ```
 

@@ -139,7 +139,7 @@ The benchmark distinguishes target displacement, non-target displacement, tower-
 
 ![Figure 4. Simulation environment, target block, probe action and contact neighbourhood.](figures/fig04_simulation_environment.png)
 
-**Figure 4.** Simulation environment and probe. (a) The 54-block tower with the two detailed layers: target block 51 in the top layer and the predefined anchor 48 in the layer beneath, drawn to scale from the recorded block geometry. (b) Top view of layer 17 over layer 16; block 51 crosses all three blocks beneath it and touches block 52 beside it, so the target has four neighbour contacts. (c) Reserved slot for a real MuJoCo screenshot of the settled initial state; see `MUJOCO_SCREENSHOT_GUIDE.md`. (d) The recorded probe action: a linear ramp to 0.22 N over 0.45 s, terminated early when the target reaches its 10 mm displacement cap.
+**Figure 4.** Simulation environment and probe. (a) The 54-block tower with the two detailed layers: target block 51 in the top layer and the predefined anchor 48 in the layer beneath, drawn to scale from the recorded block geometry. (b) Top view of layer 17 over layer 16; block 51 crosses all three blocks beneath it and touches block 52 beside it, so the target has four neighbour contacts. (c) MuJoCo render of the settled initial state, produced from the repository's own environment by `docs/final/figures/src/capture_mujoco_tower.py`; the target block 51 is tinted blue and the anchor block 48 green to match panel (a). (d) The recorded probe action: a linear ramp to 0.22 N over 0.45 s, terminated early when the target reaches its 10 mm displacement cap.
 
 ### 4.2 Probe and contact trace
 

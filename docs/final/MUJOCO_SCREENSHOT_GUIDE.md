@@ -1,73 +1,81 @@
-# MuJoCo screenshot guide
+# MuJoCo screenshot slot — now filled
 
-The manuscript reserves **exactly one** slot for a real MuJoCo screenshot:
-**Figure 2, panel (c)**.
+**Status: filled on 2026-12-07.** Figure 4, panel (c) now carries a real MuJoCo
+render of the settled initial state. Nothing in this figure set is generated,
+simulated-for-display or AI-produced imagery: the panel is the simulator's own
+render of the repository's own model.
 
-No generated, simulated or AI-produced imagery is used anywhere in this figure
-set. The slot is currently rendered as an empty dashed frame carrying the
-required camera specification, so the figure is complete and readable without
-it. Supplying the screenshot replaces that frame.
-
----
-
-## What to capture
-
-| Item | Requirement |
+| Item | Value |
 |---|---|
-| Subject | The full 54-block Jenga tower from `jengalab/simulation.py`, in its settled initial state |
-| Blocks visible | All 18 layers; the two top layers (16 and 17) must be clearly resolved |
-| Target block | Block **51** (top layer, slot 0) — highlight it if the viewer allows a colour override |
-| Anchor block | Block **48** (layer 16, slot 0) — must be visible, not hidden behind layer 17 |
-| Probe | If the run includes the probe, show the applied force arrow along block 51's long axis |
-| Camera | Elevated three-quarter view, roughly 30–40° above horizontal, azimuth about 35–45° off the tower's long axis, so both the top face of layer 17 and the side faces of layers 16–17 are visible |
-| Framing | Tower fills about 80 % of the frame height; leave a small margin so no block is cropped |
-| Lighting | Default viewer lighting; no post-processing, no colour grading, no sharpening |
-| Background | Default viewer background; do not replace it with a gradient or a studio backdrop |
+| Panel | Figure 4, panel (c) |
+| Installed file | `docs/final/figures/mujoco_tower.png` |
+| Untinted alternative | `docs/final/figures/mujoco_tower_plain.png` |
+| Produced by | `docs/final/figures/src/capture_mujoco_tower.py` |
+| Rendered with | MuJoCo 4.1.0 offscreen renderer, 1720 x 2400 px, RGB |
+| Captured from | `jengalab.simulation.JengaEnvironment`, seed 0, settled 1.0 s |
 
-## What not to do
+## What was captured
 
-- Do **not** composite annotations, arrows, scale bars or labels into the image.
-  The figure already carries those as editable vector objects.
-- Do **not** upscale, denoise, sharpen or resample the screenshot.
-- Do **not** capture a mid-collapse or mid-extraction frame and present it as the
-  initial state. The figure caption describes the settled initial configuration.
-- Do **not** use a different tower geometry, mass or friction setting. The figure
-  states 75 × 25 × 15 mm blocks, 18 layers of three, 20 g each.
+| Item | Requirement | Actual |
+|---|---|---|
+| Subject | 54-block tower from `jengalab/simulation.py`, settled initial state | same |
+| Blocks visible | all 18 layers; layers 16 and 17 clearly resolved | yes |
+| Target block | 51 (top layer, slot 0) highlighted | tinted blue |
+| Anchor block | 48 (layer 16, slot 0) visible, not hidden behind layer 17 | visible on both side faces, tinted green |
+| Probe | force arrow shown if the run includes the probe | not shown; the frame is the settled initial state, as the caption states. The probe action is panel (d). |
+| Camera | elevated three-quarter, 30–40° above horizontal, azimuth 35–45° off axis | azimuth 40°, elevation 35° |
+| Framing | tower fills about 80 % of frame height, small margin | 80 %, solved numerically in `frame_camera` |
+| Lighting | default viewer lighting, no post-processing | default render flags; headlight raised, see below |
+| Background | default viewer background | model default (the MJCF ships no skybox asset) |
 
-## File to produce
+## The one lighting deviation
+
+The MJCF declares a single downward light at `z = 0.8`. With MuJoCo's default
+headlight (diffuse 0.4, ambient 0.1) every vertical face renders almost black
+and the 18 layer boundaries cannot be read at print size. The capture therefore
+sets:
 
 ```text
-docs/final/figures/mujoco_tower.png
+model.vis.headlight.diffuse = 0.90
+model.vis.headlight.ambient = 0.15
 ```
 
-- PNG, RGB, no alpha channel
-- At least 1600 px on the long edge (the manuscript column is 174 mm wide, so
-  1600 px gives about 233 dpi at print width; 2400 px or more is better)
-- sRGB
+`vis.headlight` is a `<visual>` rendering setting. Body geometry, mass, inertia,
+friction, contact parameters, solver settings and integrator are untouched, and
+the physics is identical with or without the change. No image is resized,
+denoised, sharpened, recoloured in post or composited with annotations.
 
-## How it is picked up
+## The colour override
 
-`docs/final/render_paper_pdf.py` resolves the image path from the Markdown
-source. Figure 2 panel (c) is currently a placeholder drawn by
-`docs/final/figures/src/fig02_simulation_environment.py`.
+The installed panel tints exactly two geoms — `g_b051` blue and `g_b048` green —
+to match the colour key already used by Figure 4a. This is a geom material
+override applied before rendering, not an overlay. `mujoco_tower_plain.png` is
+the identical frame with the model's own wood colours, in case you prefer an
+untinted panel; swap the two filenames and rebuild.
 
-Two ways to install the screenshot:
+## Re-running the capture
 
-1. **Keep the schematic panel.** Leave Figure 2 as it is. The dashed frame
-   documents the intended view and the manuscript remains internally consistent.
-   This is the safe default.
-2. **Replace the panel.** Drop the PNG at the path above, then in
-   `fig02_simulation_environment.py` replace the body of `draw_screenshot_slot`
-   with an image placement at the same rectangle
-   (`SHOT_X0, SHOT_Y0, SHOT_W, SHOT_H` = 126, 48, 43, 60 mm), rebuild with
-   `build_all_figures.py`, and re-render the PDF.
+```powershell
+.\.venv\Scripts\python.exe docs\final\figures\src\capture_mujoco_tower.py
+.\.venv\Scripts\python.exe docs\final\figures\src\build_all_figures.py
+.\.venv\Scripts\python.exe docs\final\render_paper_pdf.py
+```
 
-If you choose option 2, also update the Figure 2 caption in `paper.md` to say
-that panel (c) is a MuJoCo viewer screenshot of the settled initial state, and
-record the capture date and viewer version in `CHANGES.md`.
+The capture script settles the tower with the same 1.0 s default that
+`scripts/run_benchmark.py` uses, and refuses to write a frame if the tower is
+not at rest. It reads no result file and writes nothing outside
+`docs/final/figures/`.
+
+## If you want to replace it with your own viewer screenshot
+
+Drop a PNG at `docs/final/figures/mujoco_tower.png`, keep the same aspect ratio
+(43 x 60 mm, so about 0.717 width/height), then rebuild the figures and the
+PDF. Nothing else changes: `fig04_simulation_environment.py` places whatever is
+at that path into panel (c), and falls back to the dashed placeholder if the
+file is absent.
 
 ## Other figures
 
 No other figure needs a screenshot. Figures 3, 5, 9 and 10 use real recorded
-contact traces and analysis tables, not rendered simulation frames. Figure 4 is
+contact traces and analysis tables, not rendered simulation frames. Figure 5 is
 a vector pipeline diagram. Figures 6, 7, 8, 11 and 12 are pure data plots.

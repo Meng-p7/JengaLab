@@ -232,7 +232,11 @@ def inline_markup(node: Tag) -> str:
             elif child.name in ("em", "i"):
                 pieces.append(f"<i>{inner}</i>")
             elif child.name == "code":
-                pieces.append(f'<font name="Courier" size="8.2">{inner}</font>')
+                # Verbatim: latex_to_rich would turn the underscores of
+                # ``mj_forward`` into subscripts.
+                pieces.append(
+                    f'<font name="Courier" size="8.2">{html.escape(child.get_text())}</font>'
+                )
             elif child.name == "a":
                 href = html.escape(child.get("href", ""), quote=True)
                 pieces.append(f'<link href="{href}" color="#0072B2">{inner}</link>')
