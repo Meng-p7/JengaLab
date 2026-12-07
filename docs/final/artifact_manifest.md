@@ -5,7 +5,7 @@
 | Artifact | Path | Status |
 |---|---|---|
 | Main manuscript | `docs/final/paper.md` | Complete draft with twelve figures |
-| Rendered paper | `docs/final/paper.pdf` | 18-page PDF with twelve embedded figures |
+| Rendered paper | `docs/final/paper.pdf` | 19-page PDF with twelve embedded figures; references start on page 18 |
 | PDF renderer | `scripts/render_final_pdf.py` | Markdown/ReportLab build script; superseded for the manuscript |
 | Manuscript renderer | `docs/final/render_paper_pdf.py` | Builds `paper.pdf`; fixes the dropped-image defect |
 | PDF dependencies | `requirements-pdf.txt` | Local Python dependencies |
@@ -70,7 +70,7 @@ SVG versions are stored beside each PNG.
 | Phase-4 | theory, reproducibility, simulator, publication, final audits | `docs/phase4/freeze_manifest.json` | 103 | 0 mismatch |
 | Phase-5 | `docs/phase5/independent_review.md`, `independent_review_resolution.md` | `docs/phase5/freeze_manifest.json` | 49 | 0 mismatch |
 | Phase-6 | final adversarial review in `docs/final/adversarial_review.md` | `docs/phase6/freeze_manifest.json` | 37 | 0 mismatch |
-| Final package | `docs/final/adversarial_review_resolution.md` | `docs/final/freeze_manifest.json` | 10 | 0 mismatch |
+| Final package | `docs/final/adversarial_review_resolution.md` | `docs/final/freeze_manifest.json` | 17 | 0 mismatch |
 
 ## Reproduction
 

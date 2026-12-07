@@ -1,0 +1,186 @@
+\begin{thebibliography}{20}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2021)Agarwal, Schwarzer, Castro, Courville, and
+  Bellemare]{agarwal2021precipice}
+Rishabh Agarwal, Max Schwarzer, Philip~S. Castro, Aaron Courville, and Marc~G.
+  Bellemare.
+\newblock Deep reinforcement learning at the edge of the statistical precipice.
+\newblock arXiv:2108.13264 [cs.LG], 2021.
+\newblock URL \url{https://arxiv.org/abs/2108.13264}.
+
+\bibitem[Chen et~al.(2018)Chen, Khamis, Birznieks, Lepora, and
+  Redmond]{chen2018tactile}
+Wei Chen, Heba Khamis, Ingvars Birznieks, Nathan~F. Lepora, and Stephen~J.
+  Redmond.
+\newblock Tactile sensors for friction estimation and incipient slip
+  detection---toward dexterous robotic manipulation: A review.
+\newblock \emph{IEEE Sensors Journal}, 18\penalty0 (22):\penalty0 9049--9064,
+  2018.
+\newblock \doi{10.1109/JSEN.2018.2868340}.
+\newblock URL \url{https://doi.org/10.1109/JSEN.2018.2868340}.
+
+\bibitem[Colas et~al.(2018)Colas, Sigaud, and Oudeyer]{colas2018seeds}
+C{\'e}dric Colas, Olivier Sigaud, and Pierre-Yves Oudeyer.
+\newblock How many random seeds? statistical power analysis in deep
+  reinforcement learning experiments.
+\newblock arXiv:1806.08295v2 [cs.LG], 2018.
+\newblock URL \url{https://arxiv.org/abs/1806.08295}.
+\newblock Preprint; accessed 2026-12-05.
+
+\bibitem[Fazeli et~al.(2017{\natexlab{a}})Fazeli, Kolbert, Tedrake, and
+  Rodriguez]{fazeli2017parameter}
+Nima Fazeli, Roman Kolbert, Russ Tedrake, and Alberto Rodriguez.
+\newblock Parameter and contact force estimation of planar rigid-bodies
+  undergoing frictional contact.
+\newblock \emph{The International Journal of Robotics Research}, 36\penalty0
+  (13--14):\penalty0 1437--1454, 2017{\natexlab{a}}.
+\newblock \doi{10.1177/0278364917698749}.
+\newblock URL \url{https://doi.org/10.1177/0278364917698749}.
+
+\bibitem[Fazeli et~al.(2017{\natexlab{b}})Fazeli, Tedrake, and
+  Rodriguez]{fazeli2017identifiability}
+Nima Fazeli, Russ Tedrake, and Alberto Rodriguez.
+\newblock Identifiability analysis of planar rigid-body frictional contact.
+\newblock In \emph{Robotics Research}, Springer Proceedings in Advanced
+  Robotics, pages 665--682. Springer, 2017{\natexlab{b}}.
+\newblock \doi{10.1007/978-3-319-60916-4_38}.
+\newblock URL \url{https://doi.org/10.1007/978-3-319-60916-4_38}.
+
+\bibitem[Fazeli et~al.(2019)Fazeli, Oller, Wu, Wu, Tenenbaum, and
+  Rodriguez]{fazeli2019see}
+Nima Fazeli, Miquel Oller, Jiajun Wu, Zheng Wu, Joshua~B. Tenenbaum, and
+  Alberto Rodriguez.
+\newblock See, feel, act: Hierarchical learning for complex manipulation skills
+  with multisensory fusion.
+\newblock \emph{Science Robotics}, 4\penalty0 (26):\penalty0 eaav3123, 2019.
+\newblock \doi{10.1126/scirobotics.aav3123}.
+\newblock URL \url{https://doi.org/10.1126/scirobotics.aav3123}.
+
+\bibitem[Gopalan and Ramasubramanian(2013)]{gopalan2013maximum}
+Aditya Gopalan and Srinivasan Ramasubramanian.
+\newblock On the maximum number of linearly independent cycles and paths in a
+  network.
+\newblock \emph{IEEE/ACM Transactions on Networking}, 21\penalty0 (3):\penalty0
+  932--941, 2013.
+\newblock \doi{10.1109/TNET.2013.2291208}.
+\newblock URL \url{https://doi.org/10.1109/TNET.2013.2291208}.
+
+\bibitem[Henderson et~al.(2018)Henderson, Islam, Bachman, Pineau, Precup, and
+  Meger]{henderson2018deep}
+Peter Henderson, Riashat Islam, Philip Bachman, Joelle Pineau, Doina Precup,
+  and David Meger.
+\newblock Deep reinforcement learning that matters.
+\newblock In \emph{Proceedings of the AAAI Conference on Artificial
+  Intelligence}, 2018.
+\newblock \doi{10.1609/aaai.v32i1.11694}.
+\newblock URL \url{https://doi.org/10.1609/aaai.v32i1.11694}.
+
+\bibitem[Kolev and Todorov(2015)]{kolev2015physically}
+Svetoslav Kolev and Emanuel Todorov.
+\newblock Physically consistent state estimation and system identification for
+  contacts.
+\newblock In \emph{2015 IEEE-RAS 15th International Conference on Humanoid
+  Robots (Humanoids)}, pages 1036--1043, 2015.
+\newblock \doi{10.1109/Humanoids.2015.7363481}.
+\newblock URL \url{https://doi.org/10.1109/Humanoids.2015.7363481}.
+
+\bibitem[{MuJoCo developers}(n.d.)]{mujoco410docs}
+{MuJoCo developers}.
+\newblock {MuJoCo} 4.1.0 official documentation: Modeling, contact, friction,
+  and solver parameters.
+\newblock Versioned official documentation source, n.d.
+\newblock URL
+  \url{https://github.com/google-deepmind/mujoco/blob/4.1.0/doc/modeling.rst}.
+\newblock Version 4.1.0; accessed 2026-12-05.
+
+\bibitem[Puthuveetil et~al.(2025)Puthuveetil, Zhang, Yokoyama, and
+  Narita]{puthuveetil2025strategic}
+Kavya Puthuveetil, Xinyi Zhang, Kazuto Yokoyama, and Tetsuya Narita.
+\newblock Strategic {Jenga} play via graph based dynamics modeling.
+\newblock arXiv:2505.09377v1 [cs.RO], 2025.
+\newblock URL \url{https://arxiv.org/abs/2505.09377}.
+\newblock Preprint; not peer-reviewed at the time of this review.
+
+\bibitem[Raue et~al.(2009)Raue, Kreutz, Maiwald, Bachmann, Schilling,
+  Klingm{\"u}ller, and Timmer]{raue2009structural}
+Andreas Raue, Clemens Kreutz, Thomas Maiwald, Jens Bachmann, Marcel Schilling,
+  Ursula Klingm{\"u}ller, and Jens Timmer.
+\newblock Structural and practical identifiability analysis of partially
+  observed dynamical models by exploiting the profile likelihood.
+\newblock \emph{Bioinformatics}, 25\penalty0 (15):\penalty0 1923--1929, 2009.
+\newblock \doi{10.1093/bioinformatics/btp358}.
+\newblock URL \url{https://doi.org/10.1093/bioinformatics/btp358}.
+
+\bibitem[Stewart(2000)]{stewart2000rigid}
+David~E. Stewart.
+\newblock Rigid-body dynamics with friction and impact.
+\newblock \emph{SIAM Review}, 42\penalty0 (1):\penalty0 3--39, 2000.
+\newblock \doi{10.1137/S0036144599360110}.
+\newblock URL \url{https://doi.org/10.1137/S0036144599360110}.
+
+\bibitem[Sundaralingam and Hermans(2021)]{sundaralingam2021inhand}
+Balakumar Sundaralingam and Tucker Hermans.
+\newblock In-hand object-dynamics inference using tactile fingertips.
+\newblock \emph{IEEE Transactions on Robotics}, 37\penalty0 (4):\penalty0
+  1115--1126, 2021.
+\newblock \doi{10.1109/TRO.2020.3043675}.
+\newblock URL \url{https://doi.org/10.1109/TRO.2020.3043675}.
+
+\bibitem[Todorov et~al.(2012)Todorov, Erez, and Tassa]{todorov2012mujoco}
+Emanuel Todorov, Tom Erez, and Yuval Tassa.
+\newblock {MuJoCo}: A physics engine for model-based control.
+\newblock In \emph{2012 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, pages 5026--5033, 2012.
+\newblock \doi{10.1109/IROS.2012.6386109}.
+\newblock URL \url{https://doi.org/10.1109/IROS.2012.6386109}.
+
+\bibitem[Verscheure et~al.(2009)Verscheure, Sharf, Bruyninckx, Swevers, and
+  De~Schutter]{verscheure2009multipoint}
+Diederik Verscheure, Inna Sharf, Herman Bruyninckx, Jan Swevers, and Joris
+  De~Schutter.
+\newblock Identification of contact parameters from stiff multi-point contact
+  robotic operations.
+\newblock \emph{The International Journal of Robotics Research}, 29\penalty0
+  (4):\penalty0 367--385, 2009.
+\newblock \doi{10.1177/0278364909336805}.
+\newblock URL \url{https://doi.org/10.1177/0278364909336805}.
+
+\bibitem[Wang et~al.(2009)Wang, Rogers, Parker, Brooks, and
+  Stilman]{wang2009robot}
+Jiuguang Wang, Philip Rogers, Lonnie Parker, Douglas Brooks, and Mike Stilman.
+\newblock Robot {Jenga}: Autonomous and strategic block extraction.
+\newblock In \emph{2009 IEEE/RSJ International Conference on Intelligent Robots
+  and Systems}, 2009.
+\newblock \doi{10.1109/IROS.2009.5354303}.
+\newblock URL \url{https://doi.org/10.1109/IROS.2009.5354303}.
+
+\bibitem[Wieland et~al.(2021)Wieland, Hauber, Rosenblatt, T{\"o}nsing, and
+  Timmer]{wieland2021identifiability}
+Franz-Georg Wieland, Adrian~L. Hauber, Marcus Rosenblatt, Christian
+  T{\"o}nsing, and Jens Timmer.
+\newblock On structural and practical identifiability.
+\newblock \emph{Current Opinion in Systems Biology}, 25:\penalty0 60--69, 2021.
+\newblock \doi{10.1016/j.coisb.2021.03.005}.
+\newblock URL \url{https://doi.org/10.1016/j.coisb.2021.03.005}.
+
+\bibitem[Yoon et~al.(2023)Yoon, Son, and Lee]{yoon2023comparative}
+Jaemin Yoon, Bukun Son, and Dongjun Lee.
+\newblock Comparative study of physics engines for robot simulation with
+  mechanical interaction.
+\newblock \emph{Applied Sciences}, 13\penalty0 (2):\penalty0 680, 2023.
+\newblock \doi{10.3390/app13020680}.
+\newblock URL \url{https://doi.org/10.3390/app13020680}.
+
+\bibitem[Zaslavsky(2013)]{zaslavsky2013matrices}
+Thomas Zaslavsky.
+\newblock Matrices in the theory of signed simple graphs.
+\newblock arXiv:1303.3083v1 [math.CO], 2013.
+\newblock URL \url{https://arxiv.org/abs/1303.3083}.
+\newblock Signed incidence matrices and switching prior art.
+
+\end{thebibliography}

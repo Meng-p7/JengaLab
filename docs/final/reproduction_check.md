@@ -10,9 +10,9 @@ Date: 2026-12-05
 | `scripts/verify_phase4.py` | 103 files, 0 mismatch |
 | `scripts/verify_phase5.py` | 49 files, 0 mismatch |
 | `scripts/verify_phase6.py` | 37 files, 0 mismatch |
-| `scripts/verify_final.py` | 10 files, 0 mismatch |
-| Final manuscript figure links | 6/6 resolve |
-| PDF validation | 12 pages; text extraction checked; homepage/figure/reference pages visually inspected |
+| `scripts/verify_final.py` | 17 files, 0 mismatch |
+| Final manuscript figure links | 12/12 resolve |
+| PDF validation | 19 pages; 12 figures embedded; references start on page 18 with no figures on reference pages; text extraction and page renders checked |
 | Bibliography | 20 unique entries |
 
 > **Correction, 2026-12-07.** This table originally recorded "6 figures embedded"
@@ -24,7 +24,7 @@ Date: 2026-12-05
 > remains correct — it verifies that the Markdown links point at existing files,
 > not that the images reach the PDF. The manuscript now uses a
 > manuscript-specific renderer at `docs/final/render_paper_pdf.py`; the current
-> `paper.pdf` is 18 pages with 12 embedded figures and 12 captions.
+> `paper.pdf` is 19 pages with 12 embedded figures and 12 captions. A later LaTeX float fix inserted `\clearpage` before the bibliography, so Figure 12 remains on page 17 and references start on page 18 without figures.
 
 ## Pipeline execution
 
