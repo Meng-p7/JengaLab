@@ -40,6 +40,10 @@ This paper organizes a multi-phase empirical and theoretical audit around those 
 - A common-state task experiment and decision-transfer study that separate measurement validity from operational utility.
 - A reproducible artifact bundle containing code, raw observations, statistical tables, figures, reviews, and freeze manifests.
 
+![Figure 1. The measurement-validity audit: the question, the four claims it separates, the evidence that tests each claim, and the verdict each claim received.](figures/fig01_measurement_framework.png)
+
+**Figure 1.** The measurement-validity audit. The paper separates four claims that probe-based friction estimation usually conflates, and none of them implies the next. The verdicts are those of the hypothesis audit in Section 5.7.
+
 ## 2. Related work
 
 ### 2.1 Friction and contact identification
@@ -106,6 +110,10 @@ The Euclidean norm is therefore not a valid substitute for the pyramidal scalar.
 
 Slip speed is a useful state diagnostic, but it is not a general proof of force saturation. A temporal maximum may reach the cone boundary empirically without establishing a theorem for all probes, contact configurations, or engines.
 
+![Figure 2. Why a contact force ratio is not a per-body friction coefficient: the mixing rule, the cone geometry and the contact state.](figures/fig02_contact_mechanism.png)
+
+**Figure 2.** Why a contact force ratio is not a per-body friction coefficient. (a) The simulator combines two per-body coefficients into one contact coefficient, so the observable belongs to the pair; the values shown are those of one recorded contact. (b) The cone geometry decides which tangential scalar is the boundary scalar; the table gives the three candidate scalars at the idealised 45-degree boundary point of each cone. (c) The contact state decides whether the ratio reaches the boundary at all; both traces are recorded contacts from the same probe and share the same theoretical mixed friction.
+
 ### 3.4 Structural, practical, and decision validity
 
 We separate four claims:
@@ -117,6 +125,10 @@ We separate four claims:
 
 None of these implies the next. The rest of the paper evaluates them separately.
 
+![Figure 3. How contact state, observation noise and contact dropout change what a friction probe reports.](figures/fig03_measurement_regimes.png)
+
+**Figure 3.** Four regimes of a friction-probe measurement, all on recorded data. (a) Contact state: across the 48 recorded Phase-4 probes, a substantial fraction of target contacts never reach the cone boundary, so their ratio is not a friction coefficient. (b) Observation noise: mean neighbour absolute error against force-noise coefficient of variation for the five temporal aggregators, with no contact dropout. (c) Contact dropout: neighbour dropout rate by causal online detector and target block. (d) The divergence between measurement level and target level: neighbour dropout reaches 27.5 % while target-level coverage loss is zero for every detector. The full results appear in Figures 10 and 11.
+
 ## 4. Experimental methods
 
 ### 4.1 Simulator and benchmark
@@ -125,11 +137,19 @@ All Jenga experiments use MuJoCo 4.1.0 and a deterministic 54-block tower with 1
 
 The benchmark distinguishes target displacement, non-target displacement, tower-height loss, tilt, and structural collapse. A safety violation is not treated as synonymous with target-limit termination. This distinction was essential in earlier phases, where the target reaching its displacement limit was incorrectly conflated with a non-target safety event.
 
+![Figure 4. Simulation environment, target block, probe action and contact neighbourhood.](figures/fig04_simulation_environment.png)
+
+**Figure 4.** Simulation environment and probe. (a) The 54-block tower with the two detailed layers: target block 51 in the top layer and the predefined anchor 48 in the layer beneath, drawn to scale from the recorded block geometry. (b) Top view of layer 17 over layer 16; block 51 crosses all three blocks beneath it and touches block 52 beside it, so the target has four neighbour contacts. (c) Reserved slot for a real MuJoCo screenshot of the settled initial state; see `MUJOCO_SCREENSHOT_GUIDE.md`. (d) The recorded probe action: a linear ramp to 0.22 N over 0.45 s, terminated early when the target reaches its 10 mm displacement cap.
+
 ### 4.2 Probe and contact trace
 
 A bounded force ramp is applied along the target block's long axis. The primary action uses a peak force of 0.22 N, a nominal duration of 0.45 s, a target displacement cap of 0.010 m, and a non-target displacement cap of 0.015 m. After each integration step, `mj_forward` is called so that contact geometry, contact force, body position, and body velocity are evaluated at the same integrated state.
 
 For every target contact we record the contact ID, partner block, contact position and frame, effective friction reported by the contact, normal force, both tangential force components, pyramidal L1 ratio, elliptic L2 ratio, maximum tangential component, and tangential slip speed. Oracle fields—true per-body frictions and theoretical mixed frictions—are stored separately and are never inputs to the measurement detectors.
+
+![Figure 5. The measurement pipeline and the observable / oracle boundary.](figures/fig05_measurement_pipeline.png)
+
+**Figure 5.** The measurement pipeline and the observable / oracle boundary. The estimate is produced entirely inside the observable namespace: probe input, synchronized simulator state, contact trace, causal state selection, temporal aggregation and neighbour reduction. The oracle fields reach only the evaluation stage, so no detector or aggregator can consume them.
 
 ### 4.3 Graph and feasible-set experiments
 
@@ -171,17 +191,25 @@ Early extraction comparisons confounded mixing semantics with settling state and
 
 The supported conclusion is therefore narrow: mixing semantics affect safety outcomes in this benchmark, while a success-rate ranking is not confirmed. The earlier, larger confounded effects are not used as evidence.
 
+![Figure 6. Mixing semantics change task safety, not a confirmed success ranking.](figures/fig06_mixing_task_safety.png)
+
+**Figure 6.** Mixing semantics change task safety, not a confirmed success ranking. (a) Success and safety-violation rates per mixing rule under restored common initial states, 48 paired seeds, with Wilson 95 % intervals for n = 48. (b) Paired contrasts with the frozen confidence intervals and Holm-adjusted p-values. Only the max − min safety-violation contrast survives correction; no success contrast does.
+
 ### 5.2 Geometric graph recovery is exact under strong assumptions; max/min are generally partial
 
 The componentwise implementation matches the independent oracle on all 33,860 graphs. This supports the standard incidence-matrix classification and its correct application to disconnected and mixed component types.
 
 The exact max/min solver shows why point identification is the exception rather than the rule. A hidden strict local maximum is not observable: a star with center friction 1 and leaf frictions 0.1 produces the same edge ratios as a center 0.5 and leaves 1. Anchors can shrink the feasible set but do not guarantee identification.
 
+![Figure 7. Structural identifiability: graph structure, anchors and feasible sets.](figures/fig07_graph_identifiability.png)
+
+**Figure 7.** Structural identifiability. (a) The five graph families and the anchors each requires. (b) Geometric mixing under exact observations: target-friction MAE by family and anchor condition. Hatched red cells are not structurally identifiable, so their MAE is a gauge choice and not recovery evidence. (c) Under maximum and minimum mixing, point identification is the exception: no cell reaches full identification. (d) The feasible-set width under maximum mixing; under minimum mixing the feasible set is unbounded above in every cell. Bound coverage is 1.0 in every maximum and minimum cell.
+
 In the practical graph study, graph least squares has 29 Holm-significant improvements, two significant degradations, and one inconclusive result across 32 graph-condition comparisons. Restricting to the 26 structurally identifiable, correctly specified cells gives 26 improvements. Missing-edge chain and star fits are gauge solutions and are not counted as recovery evidence. Under a wrong mixing rule, chain and star estimates degrade significantly even though cyclic graphs can remain robust. Exact algebraic recovery is therefore conditional on both structure and model correctness.
 
-![Figure 1. Geometric graph recovery under exact observations. Anchors remove the bipartite gauge; unanchored nonbipartite components remain identifiable.](../../results/phase4_figures/graph_identifiability.png)
+![Figure 8. Practical identifiability: recovery is conditional on structure and model.](figures/fig08_practical_identifiability.png)
 
-**Figure 1.** Geometric graph recovery under exact observations. Anchors remove the bipartite gauge; unanchored nonbipartite components remain identifiable. MAE bars for unidentifiable cells are gauge-dependent diagnostics, not recovery evidence.
+**Figure 8.** Practical identifiability across 32 graph-condition cells, 200 seeds per cell. (a) All 32 paired comparisons of graph least squares against the aggregate max-incident estimator; green cells are recovery-eligible, red cells are not. (b) Estimator MAE by condition for each family. A wrong mixing rule degrades the chain and star fits but not the cyclic graphs, and a missing edge leaves the chain and star fits as gauge solutions.
 
 ### 5.3 The cone scalar and state synchronization change the measurement
 
@@ -189,9 +217,9 @@ A default-pyramidal two-body experiment checks the documented maximum, geometric
 
 The same issue reverses the interpretation of an early Jenga counterexample. For seed 44007, the rotated contact has pyramidal L1 ratio equal to the theoretical mixed friction while its Euclidean norm is below it. The apparent 23/24 maximum-bound failure was a metric artifact, not a saturation failure. With the corrected scalar and forward-synchronized state, speed-only maximum aggregation covers all 24 seeds per mixing rule (48 probe runs), and geometric anchor recovery is exact to floating-point precision.
 
-![Figure 2. Cone-aware speed-only observables in the initial Jenga audit.](../../results/phase4_figures/saturated_recovery.png)
+![Figure 9. The cone scalar and state synchronization change the measurement.](figures/fig09_cone_scalar.png)
 
-**Figure 2.** Cone-aware speed-only observables in the initial Jenga audit. Geometric anchor recovery is at machine precision and maximum-rule upper-bound coverage is 100%.
+**Figure 9.** The cone scalar and state synchronization. (a) The three candidate tangential scalars against the true friction in the controlled two-body cone experiment; only the L1 ratio is the pyramidal boundary scalar and only the Euclidean norm is the elliptic one. (b) The recorded seed-44007 contact: the pyramidal L1 ratio equals the theoretical mixed friction while the Euclidean norm does not, so the earlier 23/24 failure was a metric artifact. (c) The corrected initial audit: 24/24 upper-bound coverage per mixing rule and geometric anchor recovery at machine precision.
 
 This is an empirical regularity in the recorded simulator configuration, not a general theorem that slip speed proves saturation.
 
@@ -203,13 +231,9 @@ The preregistered online filters fail to improve the primary measurement endpoin
 
 At the target level, every detector still selects the predefined anchor and maintains 100% maximum-rule coverage. This is not evidence that the filters succeeded: redundant neighbors mask the neighbor-level dropouts that the primary endpoint was designed to detect. The result shows why a measurement audit must report selection and dropout rates, not only final target estimates.
 
-![Figure 3. Speed-only generalization across top-layer targets and directions.](../../results/phase5_figures/speed_generalization.png)
+![Figure 10. Speed-only generalization and online-filter dropout.](figures/fig10_phase5_generalization_dropout.png)
 
-**Figure 3.** Speed-only generalization across top-layer targets and directions. Geometric anchor recovery remains at machine precision and maximum-rule coverage remains 100%.
-
-![Figure 4. Neighbor dropout introduced by causal online filters.](../../results/phase5_figures/online_detector_dropout.png)
-
-**Figure 4.** Neighbor dropout introduced by causal online filters. Target-level redundancy hides these measurement-level losses.
+**Figure 10.** Speed-only generalization and online-filter dropout, 288 confirmatory probes over 12 target × direction × rule configurations. (a) Speed-only neighbour MAE and geometric anchor-recovery MAE remain at machine precision in every configuration. (b) The 36 paired online-detector comparisons against slip speed: no improvement, eight significant degradations, 28 inconclusive. (c) Neighbour dropout rate by detector, target and mixing rule; every significant degradation occurs for target 52. (d) The target-level metrics stay invariant: anchor selection and maximum-rule coverage are 1.0 for every detector while the mean number of selected neighbours falls.
 
 ### 5.5 Noise and dropout expose a bias–coverage tradeoff
 
@@ -219,19 +243,19 @@ At 10% force noise without dropout, mean neighbor error is 0.215 for the maximum
 
 Under nonzero force noise, adding contact dropout leaves q95 coverage in approximately the 94.4%–95.0% range. It reduces error and excess but does not uniformly meet the preregistered 95% coverage criterion. Top-k aggregators trade more coverage for lower error. The supported conclusion is a bias–coverage tradeoff, not a guaranteed or universally robust upper bound.
 
-![Figure 5. Neighbor error under force noise and contact dropout.](../../results/phase6_figures/neighbor_error_noise.png)
+![Figure 11. Noise and dropout expose a bias-coverage tradeoff.](figures/fig11_phase6_noise_coverage.png)
 
-**Figure 5.** Neighbor error under force noise and contact dropout. q95 and top-k aggregators reduce error relative to max, while stable5-max discards too many contacts.
-
-![Figure 6. Maximum-rule target coverage under noise and dropout.](../../results/phase6_figures/max_coverage_noise.png)
-
-**Figure 6.** Maximum-rule target coverage under noise and dropout. Robust order statistics reduce upward bias but do not uniformly preserve the preregistered 95% coverage level.
+**Figure 11.** Noise and dropout expose a bias–coverage tradeoff, 288 confirmatory probes across 12 force-noise × contact-dropout conditions with 50 noise replicates each. (a) Mean neighbour absolute error against force-noise coefficient of variation, one panel per dropout level, on a log axis. (b) Maximum-rule target coverage against the preregistered 95 % criterion. (c) The tradeoff at 10 % force noise: q95 reduces error while holding coverage, whereas stable5-max collapses coverage rather than succeeding. (d) The 48 Holm-corrected paired outcomes, separating the nine zero-noise numerical differences from the 27 nonzero-noise improvements and the 12 degradations.
 
 ### 5.6 Accurate identification has not established decision benefit
 
 The original active-probing hypothesis was rejected in the formal Phase-2 test: the risk-aware policy did not outperform the no-probe baseline under the declared utility. Later target-level identification work did not repair that gap. In the corrected exploratory decision test, anchor-assisted abstention yields 9/24 successes and seven safety violations, compared with 7/24 and ten for no probing, and 4/24 and eight for oracle abstention. Neither success nor safety differences survive Holm correction, and the dev direction is unfavorable.
 
 The conclusion is not that identification is useless. It is that, for the tested controller, threshold, and utility, measurement accuracy has not been shown to improve decisions. Decision relevance requires a separate equal-budget experiment and cannot be inferred from low estimation error.
+
+![Figure 12. Decision relevance has not been established.](figures/fig12_decision_relevance.png)
+
+**Figure 12.** Decision relevance has not been established. (a) The Phase-2 formal test: paired differences against the no-probe baseline over 24 paired scenarios, with the frozen intervals and Holm-adjusted p-values. (b) The corrected exploratory decision rerun: success and safety-violation rates for the three policies on the dev and test seed sets. (c) The same rerun's risk-adjusted utility, where the dev and test orderings disagree. No success or safety contrast in either experiment survives Holm correction.
 
 ### 5.7 Hypothesis audit
 

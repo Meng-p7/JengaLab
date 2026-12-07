@@ -1,0 +1,2 @@
+tag,seed,rule,target_block,other_block,contact_id,time_s,normal_force_n,tangent_1_n,tangent_2_n,tangent_l1_ratio,tangent_norm_ratio,tangent_max_component_ratio,slip_speed_mps,expected_mixed_friction,other_true_friction,cone_type
+seed44007_block52,44007,max,51,52,567,0.8340000000000006,0.04521429619873592,0.02458021923404488,-0.004307625435713056,0.6389095285876765,0.5519231206699888,0.5436382140286877,0.1167995868600354,0.6389095285876765,0.6389095285876765,pyramidal
